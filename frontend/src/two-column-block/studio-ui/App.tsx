@@ -2,16 +2,9 @@ import { useState, type ReactElement } from 'react';
 import type { ChangeEvent } from 'react';
 import { type ColumnOrder, type Data, type Ratio } from '../apiTypes.ts';
 import { type LayoutData, LayoutType, defaultLayout } from '../types.ts';
-import {
-  ActionRow,
-  Button,
-  Col,
-  ColorPicker,
-  Form,
-  Row,
-  Sticky,
-} from '@openedx/paragon';
+import { ActionRow, Button, Col, Form, Row, Sticky } from '@openedx/paragon';
 import { CompareArrows } from '@openedx/paragon/icons';
+import ColorPicker from '@/shared/components/ColorPicker';
 import { TextLayoutEditor } from './components/TextLayoutEditor.tsx';
 import { ImageGridLayoutEditor } from './components/ImageGridLayoutEditor.tsx';
 import { LessonIntroLayoutEditor } from './components/LessonIntroLayoutEditor.tsx';

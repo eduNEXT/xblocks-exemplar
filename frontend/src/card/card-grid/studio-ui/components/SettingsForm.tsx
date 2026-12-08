@@ -1,7 +1,7 @@
 import Button from '@openedx/paragon/dist/Button';
 import Form from '@openedx/paragon/dist/Form';
 import Stack from '@openedx/paragon/dist/Stack';
-import ColorPicker from '@openedx/paragon/dist/ColorPicker';
+import ColorPicker from '@/shared/components/ColorPicker';
 
 import { useFormikContext } from 'formik';
 import type { InitData } from '@/card/card-grid/types';

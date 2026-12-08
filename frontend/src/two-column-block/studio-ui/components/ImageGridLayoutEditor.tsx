@@ -1,11 +1,5 @@
-import {
-  Col,
-  ColorPicker,
-  Form,
-  Icon,
-  Row,
-  SelectableBox,
-} from '@openedx/paragon';
+import { Col, Form, Icon, Row, SelectableBox } from '@openedx/paragon';
+import ColorPicker from '@/shared/components/ColorPicker';
 import { URLFilePickerWrapper } from '../../../shared/components/URLFilePickerWrapper.tsx';
 import type { XBlockConfig } from '../../../types.ts';
 import type { Alignment, FontSize, ImageGridLayoutData } from '../../apiTypes';

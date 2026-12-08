@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   ActionRow,
   Button,
-  ColorPicker,
   Form,
   ModalDialog,
   Stack,
@@ -21,6 +20,7 @@ import {
 import { type XBlockConfig } from '@/types';
 import { EDITOR_TABS } from '@/shared/components/constants';
 import StudioHeader from '@/shared/components/StudioHeader';
+import ColorPicker from '@/shared/components/ColorPicker';
 import { useXBlockConfig } from '@/lib/context';
 import JsonImporter from '@/shared/components/JsonImporter';
 

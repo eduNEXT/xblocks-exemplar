@@ -1,5 +1,5 @@
 import Form from '@openedx/paragon/dist/Form';
-import ColorPicker from '@openedx/paragon/dist/ColorPicker';
+import ColorPicker from '@/shared/components/ColorPicker';
 import { useFormikContext } from 'formik';
 import type { InitData } from '@/card/card-carousel/types';
 

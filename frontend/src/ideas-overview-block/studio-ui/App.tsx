@@ -6,7 +6,6 @@ import {
   Button,
   Card,
   Col,
-  ColorPicker,
   Form,
   IconButton,
   Row,
@@ -15,6 +14,7 @@ import {
 } from '@openedx/paragon';
 import { Add, DeleteOutline } from '@openedx/paragon/icons';
 import { SimpleRichTextEditor } from '@/shared/components/TinyMCE.tsx';
+import ColorPicker from '@/shared/components/ColorPicker';
 
 interface AppProps {
   initialData: Data;
