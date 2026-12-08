@@ -15,8 +15,8 @@ export const MobileActivityHeader = ({
           current={Math.min(activeScenarioIndex + 1, totalScenarios)}
           total={totalScenarios}
         />
-        <div className="px-2 mx-1 flex-grow-1">
-          <h5 className="text-interact-headings">{title}</h5>
+        <div className="scenario-header-title px-2 mx-1 flex-grow-1">
+          <h5 className="text-interact-headings m-0">{title}</h5>
           {activeScenarioIndex >= totalScenarios && (
             <small className="text-interact-accent mt-n1">
               <strong>Completed!</strong>
@@ -41,19 +41,32 @@ const ProgressCircle = ({ current, total }: ProgressCircleProps) => {
   const cy = size / 2;
   const radius = cy - strokeWidth / 2;
   const circumference = 2 * radius * Math.PI;
-  const progress = circumference * (1 - current / total);
+  const fraction = total > 0 ? current / total : 0;
+  const progress = circumference * (1 - fraction);
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox={`0 0 ${size} ${size}`}
+      className="flex-shrink-0"
+      role="progressbar"
+      aria-label="Scenario progress"
+      aria-valuemin={0}
+      aria-valuemax={Math.max(total, 1)}
+      aria-valuenow={current}
+      aria-valuetext={`${current} of ${total}`}
+    >
       <circle
         r={radius}
         cx={cy}
         cy={cy}
         fill="none"
         stroke="var(--unfolding-scenario-color-interact-emphasis-inner)"
-        stroke-width={strokeWidth}
-        stroke-dashoffset={circumference - progress}
-        stroke-dasharray={circumference}
-        transform={`rotate(${360 * (current / total) - 90} ${cy} ${cy})`}
+        strokeWidth={strokeWidth}
+        strokeDashoffset={circumference - progress}
+        strokeDasharray={circumference}
+        transform={`rotate(${360 * fraction - 90} ${cy} ${cy})`}
       ></circle>
       <circle
         r={radius}
@@ -61,9 +74,9 @@ const ProgressCircle = ({ current, total }: ProgressCircleProps) => {
         cy={cy}
         fill="none"
         stroke="var(--unfolding-scenario-color-interact-raised-emphasis-inner)"
-        stroke-width={strokeWidth}
-        stroke-dashoffset={progress}
-        stroke-dasharray={circumference}
+        strokeWidth={strokeWidth}
+        strokeDashoffset={progress}
+        strokeDasharray={circumference}
         transform={`rotate(-90 ${cy} ${cy})`}
       ></circle>
       <foreignObject x="0" y="0" width={size} height={size}>

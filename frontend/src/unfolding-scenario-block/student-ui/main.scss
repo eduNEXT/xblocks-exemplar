@@ -3,6 +3,13 @@
 // win on specificity rather than on order alone.
 @import '../palettes';
 
+.unfolding-scenario-container {
+  box-sizing: border-box;
+  max-width: var(--pgn-exemplar-xblock-container-max-width, 1280px);
+  margin: 0 auto;
+  padding: var(--pgn-exemplar-xblock-container-padding, 32px);
+}
+
 .xblock-unfolding-scenario-wrapper {
   //////////// Declarations of all css variables (design tokens) referenced by the css for this block. /////
   // NOTE: the variables are expected to be provided by application tokens ( https://github.com/openedx/paragon/blob/release-23.x/tokens/README.md#application-tokens ),
@@ -144,6 +151,11 @@
 
   //////////// General styles for various components
 
+  .scenario-header-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .btn {
     border-radius: var(--unfolding-scenario-button-border-radius-inner);
   }
@@ -181,7 +193,7 @@
 
   // for OptionComponent
   .scenario-option-btn {
-    height: calc(
+    min-height: calc(
       var(--pgn-typography-line-height-base) *
         var(--pgn-typography-font-size-base) * 3 +
         var(--pgn-spacing-spacer-base) * 2
@@ -200,35 +212,53 @@
         var(--unfolding-scenario-color-border-interact-emphasis-inner);
     }
 
-    // the arrow that displays on hover over the large option choice buttons
+    // Reserve the arrow space so hover/focus never reflows the option text.
     .hover-arrow {
       display: flex;
       align-items: center;
-      min-width: 10px;
-      height: 100%;
-      background-color: var(
-        --unfolding-scenario-color-interact-raised-emphasis-inner
+      justify-content: center;
+      align-self: stretch;
+      flex: 0 0 calc(var(--pgn-spacing-spacer-base, 16px) * 3);
+      background-image: linear-gradient(
+        var(--unfolding-scenario-color-interact-raised-emphasis-inner),
+        var(--unfolding-scenario-color-interact-raised-emphasis-inner)
       );
+      background-position: right;
+      background-repeat: no-repeat;
+      background-size: 10px 100%;
 
       .pgn__icon {
-        display: none;
+        visibility: hidden;
         color: var(--unfolding-scenario-color-icon-inverse-inner);
-        margin: 0 var(--pgn-spacing-spacer-base);
       }
     }
 
     &:hover,
+    &:focus-visible,
     &.active {
       .hover-arrow {
+        background-size: 100% 100%;
+
         .pgn__icon {
-          display: block;
+          visibility: visible;
         }
       }
     }
 
     &:focus-visible {
       outline: 2px solid
-        var(--unfolding-scenario-color-option-focus-border-inner);
+        var(--unfolding-scenario-color-border-sec-action-focus-inner);
+      outline-offset: 2px;
+    }
+
+    @media (hover: none) {
+      .hover-arrow {
+        background-size: 100% 100%;
+
+        .pgn__icon {
+          visibility: visible;
+        }
+      }
     }
   }
 

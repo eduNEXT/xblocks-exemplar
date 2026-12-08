@@ -127,7 +127,9 @@ const MainApp = ({ data, usageId }: AppProps) => {
   }, []);
 
   return (
-    <div className={wrapperClass(data.scenarioData.colorVariant)}>
+    <div
+      className={`${wrapperClass(data.scenarioData.colorVariant)} unfolding-scenario-container`}
+    >
       <Intro
         name={data.scenarioData.name}
         introduction={data.scenarioData.introduction}

@@ -3,6 +3,11 @@
 @import '../common/ResourceThumbnail';
 
 .xblock-external-resources {
+  box-sizing: border-box;
+  max-width: var(--pgn-exemplar-xblock-container-max-width, 1280px);
+  margin: 0 auto;
+  padding: var(--pgn-exemplar-xblock-container-padding, 32px);
+
   .external-resources-title {
     color: var(--pgn-wgu-color-lake-800, var(--pgn-color-info-700));
     line-height: 1.5833;
@@ -18,6 +23,30 @@
     &:not(:last-child) {
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .external-resource-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      .external-resource-thumbnail {
+        width: 64px;
+        height: 64px;
+      }
+
+      .pgn__card-body {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        padding: var(--pgn-spacing-spacer-3, 16px) 0 0;
+      }
+
+      .pgn__card-footer {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 0;
+      }
     }
   }
 }
