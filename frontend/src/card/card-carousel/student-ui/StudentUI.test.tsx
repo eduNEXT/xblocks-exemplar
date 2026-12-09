@@ -149,34 +149,29 @@ describe('StudentUI', () => {
     expect(container.querySelector('.col-lg-10')).not.toBeInTheDocument();
   });
 
-  it('renders cards with position indicators', () => {
-    render(
-      <StudentUI
-        runtime={mockRuntime}
-        initData={{
-          cards: mockCards,
-          displayName: 'Test',
-        }}
-      />,
-    );
-    expect(screen.getByText('1 / 3')).toBeInTheDocument();
-    expect(screen.getByText('2 / 3')).toBeInTheDocument();
-    expect(screen.getByText('3 / 3')).toBeInTheDocument();
-  });
-
-  it('renders cards without position indicators when numbering is disabled', () => {
-    render(
-      <StudentUI
-        runtime={mockRuntime}
-        initData={{
-          cards: mockCards,
-          displayName: 'Test',
-          disableNumbering: true,
-        }}
-      />,
-    );
-    expect(screen.queryAllByText(/\d \/ \d/)).toHaveLength(0);
-  });
+  // The dot indicators show the current card, so cards carry no counter badge,
+  // whatever numbering setting older blocks have stored.
+  it.each([
+    ['unset', undefined],
+    ['false', false],
+    ['true', true],
+  ])(
+    'renders no card counter badge when disableNumbering is %s',
+    (_, disableNumbering) => {
+      render(
+        <StudentUI
+          runtime={mockRuntime}
+          initData={{
+            cards: mockCards,
+            displayName: 'Test',
+            disableNumbering,
+          }}
+        />,
+      );
+      expect(screen.queryAllByText(/\d+ \/ \d+/)).toHaveLength(0);
+      expect(screen.getAllByText(/Card \d/)).toHaveLength(3);
+    },
+  );
 
   it('renders no cards when cards array is empty', () => {
     render(
