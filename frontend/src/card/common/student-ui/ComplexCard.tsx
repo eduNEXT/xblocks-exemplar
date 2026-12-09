@@ -1,5 +1,4 @@
 import type { CSSProperties, PropsWithChildren } from 'react';
-import Badge from '@openedx/paragon/dist/Badge';
 import Button from '@openedx/paragon/dist/Button';
 // @ts-expect-error The Card component is defined in a JSX file & lacks types.
 import Card from '@openedx/paragon/dist/Card';
@@ -19,7 +18,6 @@ import { HoverList } from './HoverList';
 interface ComplexCardProps {
   orientation: Orientation;
   data: CardData;
-  position?: string;
 }
 
 interface ContentLayoutProps {
@@ -86,11 +84,7 @@ export const ContentLayout = ({
   );
 };
 
-export default function ComplexCard({
-  orientation,
-  data,
-  position,
-}: ComplexCardProps) {
+export default function ComplexCard({ orientation, data }: ComplexCardProps) {
   const imageContent =
     data.secondaryContent?.kind === 'IMAGE'
       ? (data.secondaryContent as ImageData)
@@ -124,17 +118,6 @@ export default function ComplexCard({
               : 'complex-card-body'
           }
         >
-          {position && (
-            <div className="card-badge">
-              <Badge
-                variant="primary"
-                aria-label={position}
-                className="rounded-pill"
-              >
-                {position}
-              </Badge>
-            </div>
-          )}
           <Card.Header title={data.title} subtitle={data.subtitle} />
           {data.description && <Card.Section>{data.description}</Card.Section>}
           {data.ctaLabel && data.ctaLink && (

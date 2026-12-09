@@ -1,14 +1,6 @@
 // The component was originally created inside the Card Carousel XBlock
 // and hence uses the --ccblk prefix for defining its custom variables.
 .complex-card {
-  --ccblk-spacing-badge-spacer-x: var(
-    --card-badge-spacer-x,
-    var(--pgn-spacing-card-spacer-x)
-  );
-  --ccblk-spacing-badge-spacer-y: var(
-    --card-badge-spacer-y,
-    var(--pgn-spacing-card-spacer-y)
-  );
   // Was a circular reference with --pgn-color-headings-base (which made both
   // invalid). Defaults to `inherit`, the colour cards render today, so the
   // hook only changes anything when a theme sets it.
@@ -36,27 +28,6 @@
     );
     color: var(--card-inverse-color, var(--pgn-color-light-100));
     background-image: unset;
-  }
-
-  .card-badge {
-    margin: 0 0 var(--card-inner-gap, var(--pgn-spacing-spacer-3, 16px));
-
-    .badge {
-      padding: var(--ccblk-spacing-badge-spacer-y)
-        var(--ccblk-spacing-badge-spacer-x);
-      font-family: var(
-        --card-heading-font-family,
-        var(--pgn-typography-headings-font-family)
-      );
-      font-size: var(
-        --card-badge-font-size,
-        var(--pgn-typography-font-size-h5-base)
-      );
-      font-weight: var(
-        --card-heading-font-weight,
-        var(--pgn-typography-headings-font-weight)
-      );
-    }
   }
 
   &.complex-card--image-background {

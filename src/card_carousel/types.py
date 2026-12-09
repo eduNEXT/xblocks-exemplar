@@ -68,8 +68,5 @@ class InitData(BaseModel):
             "cards": [normalize_card_orientation(card, fallback) for card in cards],
         }
 
-    # Flag to disable the pagination numbers on the cards
-    disableNumbering: bool = False
-
     # Background color for the block
     backgroundColor: str = "#FFFFFF"

@@ -13,7 +13,7 @@ from web_fragments.fragment import Fragment
 from webob.response import Response
 from xblock.core import XBlock
 from xblock.exceptions import JsonHandlerError
-from xblock.fields import Scope, String, List, Boolean
+from xblock.fields import Scope, String, List
 from xblock.utils.resources import ResourceLoader
 from xblock.utils.settings import XBlockWithSettingsMixin
 
@@ -86,12 +86,6 @@ class CardCarouselXBlock(XBlock, XBlockWithSettingsMixin):
         default=[DEFAULT_CARD.model_dump(exclude={"orientation"})],
         scope=Scope.content,
     )
-    disable_numbering = Boolean(
-        display_name="Disable Numbering",
-        help="Disable position labels (eg., 1/3) on the cards",
-        default=False,
-        scope=Scope.content,
-    )
     background_color = String(
         display_name="Background Color",
         help="HTML hex-code to be used as the background color.",
@@ -116,7 +110,6 @@ class CardCarouselXBlock(XBlock, XBlockWithSettingsMixin):
             # is migrated to the new per-card orientation format.
             "cards": [self._normalized_card(card).model_dump() for card in self.cards],
             "displayName": self.display_name,
-            "disableNumbering": self.disable_numbering,
             "backgroundColor": self.background_color,
         }
 
@@ -211,7 +204,6 @@ class CardCarouselXBlock(XBlock, XBlockWithSettingsMixin):
         # Once cards have per-card orientation, remove the legacy root field from
         # persisted data. If it was never stored, deletion is a no-op.
         del self.orientation
-        self.disable_numbering = carousel.disableNumbering
         self.background_color = carousel.backgroundColor
         logger.info("Successfully saved Card Carousel data.")
         return {"result": "success"}
@@ -265,7 +257,7 @@ class CardCarouselXBlock(XBlock, XBlockWithSettingsMixin):
             ),
             (
                 "CardCarouselXblock (Vertical Cards - Content Highlight only)",
-                f"""<card_carousel display_name="CardCarousel (Vertical)" cards='{vertical_cards}' disable_numbering="true" />
+                f"""<card_carousel display_name="CardCarousel (Vertical)" cards='{vertical_cards}' />
                 """,
             ),
             (

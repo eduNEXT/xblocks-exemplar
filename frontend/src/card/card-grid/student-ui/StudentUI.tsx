@@ -58,11 +58,7 @@ function StudentUI({
               {...(i === 0 && offset)}
               key={c.id ?? i}
             >
-              <ComplexCard
-                orientation={orientation}
-                data={c}
-                position="" // disable the numbering that appears in carousel
-              />
+              <ComplexCard orientation={orientation} data={c} />
             </Col>
           ))}
         </Row>
