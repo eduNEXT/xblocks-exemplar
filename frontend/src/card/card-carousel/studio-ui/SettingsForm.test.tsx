@@ -34,13 +34,6 @@ describe('Card Carousel > SettingsForm', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('does not offer a card numbers setting', () => {
-    render(<SettingsFormWithContext initData={makeInitData()} />);
-    expect(
-      screen.queryByRole('checkbox', { name: 'Add card numbers' }),
-    ).not.toBeInTheDocument();
-  });
-
   describe('Background color', () => {
     it('shows the color from the init data', () => {
       const { container } = render(

@@ -15,6 +15,5 @@ export interface CarouselCardData extends CardData {
 export interface InitData {
   cards: CarouselCardData[];
   displayName: string;
-  disableNumbering?: boolean;
   backgroundColor?: string;
 }

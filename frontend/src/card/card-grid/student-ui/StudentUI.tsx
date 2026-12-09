@@ -66,7 +66,6 @@ function StudentUI({
                 imageFit={orientation === 'HORIZONTAL' ? 'contain' : 'cover'}
                 orientation={orientation}
                 data={c}
-                position="" // disable the numbering that appears in carousel
               />
             </Col>
           ))}

@@ -1,6 +1,5 @@
 import type { CSSProperties, PropsWithChildren } from 'react';
 import { breakpoints, useMediaQuery } from '@openedx/paragon';
-import Badge from '@openedx/paragon/dist/Badge';
 import Button from '@openedx/paragon/dist/Button';
 // @ts-expect-error The Card component is defined in a JSX file & lacks types.
 import Card from '@openedx/paragon/dist/Card';
@@ -23,7 +22,6 @@ type ImageFit = 'cover' | 'contain';
 interface ComplexCardProps {
   orientation: Orientation;
   data: CardData;
-  position?: string;
   imageFit?: ImageFit;
 }
 
@@ -103,7 +101,6 @@ export const ContentLayout = ({
 export default function ComplexCard({
   orientation,
   data,
-  position,
   imageFit = 'cover',
 }: ComplexCardProps) {
   // Use minWidth so 768px matches Grid's tablet layout; small.maxWidth can include it.
@@ -147,17 +144,6 @@ export default function ComplexCard({
               : 'complex-card-body'
           }
         >
-          {position && (
-            <div className="card-badge">
-              <Badge
-                variant="primary"
-                aria-label={position}
-                className="rounded-pill"
-              >
-                {position}
-              </Badge>
-            </div>
-          )}
           <Card.Header title={data.title} subtitle={data.subtitle} />
           {data.description && <Card.Section>{data.description}</Card.Section>}
           {data.ctaLabel && data.ctaLink && (
