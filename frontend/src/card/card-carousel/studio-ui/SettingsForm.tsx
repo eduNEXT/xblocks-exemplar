@@ -19,21 +19,6 @@ export default function CreateCarouselForm() {
         />
       </Form.Group>
 
-      <Form.Group className="card-studio-field">
-        <Form.Checkbox
-          name="disableNumbering"
-          checked={!values.disableNumbering}
-          onChange={(e: React.InputEvent<HTMLInputElement>) =>
-            setFieldValue('disableNumbering', !e.currentTarget.checked)
-          }
-        >
-          Add card numbers
-        </Form.Checkbox>
-        <Form.Text className="card-carousel-studio-help-text">
-          Displays progress. For e.g., (2/4)
-        </Form.Text>
-      </Form.Group>
-
       <Form.Group className="card-studio-field card-studio-field--last">
         <Form.Label>Background Color</Form.Label>
         <ColorPicker

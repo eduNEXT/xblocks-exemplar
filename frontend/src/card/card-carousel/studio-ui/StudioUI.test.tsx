@@ -125,8 +125,8 @@ describe('Studio UI', () => {
       'Carousel Editor',
     );
     expect(
-      screen.getByRole('checkbox', { name: 'Add card numbers' }),
-    ).toBeInTheDocument();
+      screen.queryByRole('checkbox', { name: 'Add card numbers' }),
+    ).not.toBeInTheDocument();
     expect(screen.getByText('Background Color')).toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: /Add Card/i }),

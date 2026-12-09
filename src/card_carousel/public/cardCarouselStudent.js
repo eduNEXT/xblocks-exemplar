@@ -1255,21 +1255,21 @@ function Je() {
 	});
 }
 // src/card/card-carousel/student-ui/StudentUI.tsx
-function Ye({ initData: { cards: e, displayName: t, disableNumbering: n, backgroundColor: r } }) {
-	let i = {
+function Ye({ initData: { cards: e, displayName: t, backgroundColor: n } }) {
+	let r = {
 		sm: 12,
 		md: 8,
 		lg: 6,
 		xl: 6
-	}, a = {
+	}, i = {
 		sm: 12,
 		md: 10,
 		lg: 10,
 		xl: 11
-	}, o = { sm: 12 };
-	return e.length > 1 && (o = e.some((e) => e.orientation === "HORIZONTAL") ? a : i), /* @__PURE__ */ (0, Z.jsx)("div", {
+	}, a = { sm: 12 };
+	return e.length > 1 && (a = e.some((e) => e.orientation === "HORIZONTAL") ? i : r), /* @__PURE__ */ (0, Z.jsx)("div", {
 		className: "card-carousel-xblock",
-		style: { backgroundColor: r },
+		style: { backgroundColor: n },
 		children: /* @__PURE__ */ (0, Z.jsx)("div", {
 			className: "card-carousel-container",
 			children: /* @__PURE__ */ (0, Z.jsx)(He.Provider, {
@@ -1279,13 +1279,12 @@ function Ye({ initData: { cards: e, displayName: t, disableNumbering: n, backgro
 					title: t ? /* @__PURE__ */ (0, Z.jsx)("h3", { children: t }) : "",
 					canScrollHorizontal: !0,
 					disableOpacityMasks: !0,
-					columnSizes: o,
+					columnSizes: a,
 					CardCarouselControls: Je,
-					children: e.map((t, r) => /* @__PURE__ */ (0, Z.jsx)(Ve, {
-						orientation: t.orientation,
-						data: t,
-						position: n ? "" : `${r + 1} / ${e.length}`
-					}, r))
+					children: e.map((e, t) => /* @__PURE__ */ (0, Z.jsx)(Ve, {
+						orientation: e.orientation,
+						data: e
+					}, t))
 				})
 			})
 		})

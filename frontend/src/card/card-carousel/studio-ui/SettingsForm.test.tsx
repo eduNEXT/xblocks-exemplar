@@ -1,5 +1,4 @@
 import { render, screen } from '@opencraft/xblock-react-utils/testing';
-import userEvent from '@testing-library/user-event';
 import { describe, it, expect } from 'vitest';
 import { Formik } from 'formik';
 import { type InitData } from '@/card/card-carousel/types';
@@ -35,36 +34,11 @@ describe('Card Carousel > SettingsForm', () => {
     ).not.toBeInTheDocument();
   });
 
-  describe('Add card numbers checkbox', () => {
-    it('is checked by default when disableNumbering is not set', () => {
-      render(<SettingsFormWithContext initData={makeInitData()} />);
-      expect(
-        screen.getByRole('checkbox', { name: 'Add card numbers' }),
-      ).toBeChecked();
-    });
-
-    it('is unchecked when disableNumbering is true', () => {
-      render(
-        <SettingsFormWithContext
-          initData={makeInitData({ disableNumbering: true })}
-        />,
-      );
-      expect(
-        screen.getByRole('checkbox', { name: 'Add card numbers' }),
-      ).not.toBeChecked();
-    });
-
-    it('can be toggled off and back on', async () => {
-      const user = userEvent.setup();
-      render(<SettingsFormWithContext initData={makeInitData()} />);
-      const checkbox = screen.getByRole('checkbox', {
-        name: 'Add card numbers',
-      });
-      await user.click(checkbox);
-      expect(checkbox).not.toBeChecked();
-      await user.click(checkbox);
-      expect(checkbox).toBeChecked();
-    });
+  it('does not offer a card numbers setting', () => {
+    render(<SettingsFormWithContext initData={makeInitData()} />);
+    expect(
+      screen.queryByRole('checkbox', { name: 'Add card numbers' }),
+    ).not.toBeInTheDocument();
   });
 
   describe('Background color', () => {
