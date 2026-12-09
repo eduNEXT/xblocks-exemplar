@@ -13,8 +13,9 @@
  * Colors use --ccblk-color-nav-* variables, which a theme can override; the
  * block never defines them, so each use falls back to a Paragon design token.
  * Fallbacks use Paragon's semantic theme tokens (default, hover and background
- * states of primary), the same ones Paragon's buttons are built from, so hovers
- * darken the way buttons do across the platform. White has no semantic token.
+ * states of primary), the same ones Paragon's buttons are built from, so the
+ * arrow and current-dot hovers darken the way buttons do across the platform.
+ * White has no semantic token.
  */
 .card-carousel-xblock .card-carousel-container .pgn__card-carousel {
   display: flex;
@@ -100,7 +101,8 @@
   opacity: 0.4;
 }
 
-/* Dots: outlined rings; the current card's dot is filled. */
+/* Dots: outlined rings; the current card's dot is filled. Hovering another dot
+ * previews the selection: a half-filled dot in the current dot's color. */
 .card-carousel-xblock .card-carousel-navigation__dot {
   box-sizing: content-box;
   width: 0.875rem;
@@ -120,12 +122,17 @@
   .card-carousel-navigation__dot:hover:not([aria-current='true']) {
   background-color: var(
     --ccblk-color-nav-dot-bg-hover,
-    var(--pgn-color-theme-bg-primary)
+    color-mix(
+      in srgb,
+      var(--ccblk-color-nav-dot-active, var(--pgn-color-theme-default-primary))
+        50%,
+      transparent
+    )
   );
   box-shadow: inset 0 0 0 2px
     var(
       --ccblk-color-nav-dot-border-hover,
-      var(--pgn-color-theme-hover-primary)
+      var(--ccblk-color-nav-dot-active, var(--pgn-color-theme-default-primary))
     );
 }
 
@@ -158,7 +165,10 @@
     inset 0 0 0 2px
       var(
         --ccblk-color-nav-dot-border-hover,
-        var(--pgn-color-theme-hover-primary)
+        var(
+          --ccblk-color-nav-dot-active,
+          var(--pgn-color-theme-default-primary)
+        )
       ),
     0 0 0 6px
       var(
