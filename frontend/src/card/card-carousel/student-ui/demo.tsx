@@ -8,7 +8,7 @@ import { type InitData } from '@/card/card-carousel/types.ts';
 import './demo.css';
 // Load the same styles the XBlock injects into its shadow root so the dev
 // preview matches the rendered block.
-import '@/card/common/student-ui/main.css';
+import './main.css';
 
 const mockRuntime: XBlockRuntime = {
   handlerUrl: () => '',

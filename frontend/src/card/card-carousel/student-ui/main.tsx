@@ -5,7 +5,7 @@ import {
 } from '@opencraft/xblock-react-utils';
 import StudentUI from './StudentUI.tsx';
 import type { InitData } from '@/card/card-carousel/types.ts';
-import styles from '@/card/common/student-ui/main.css?inline';
+import styles from './main.css?inline';
 
 export const renderBlock = (
   element: Element,

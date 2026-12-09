@@ -1,0 +1,145 @@
+/*
+ * Card Carousel bottom navigation (arrows with dot indicators).
+ *
+ * Every rule is scoped under .card-carousel-xblock: in the learner view the
+ * Paragon stylesheets load after this one, so selectors that only tie with
+ * Paragon's (e.g. `.pgn__card-carousel .pgn__card-carousel-header`) would lose.
+ *
+ * Paragon renders the controls inside the carousel header, above the cards.
+ * Dissolving the header box lets its children join the carousel's flex column,
+ * so the controls can be placed after the cards visually while staying before
+ * them in the DOM (and in keyboard order).
+ *
+ * Colors use --ccblk-color-nav-* variables, which a theme can override; the
+ * block never defines them, so each use falls back to a Paragon design token.
+ */
+.card-carousel-xblock .card-carousel-container .pgn__card-carousel {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-carousel-xblock .card-carousel-container .pgn__card-carousel-header {
+  display: contents;
+}
+
+.card-carousel-xblock .card-carousel-container .pgn__card-deck {
+  order: 1;
+}
+
+.card-carousel-xblock .card-carousel-navigation {
+  order: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pgn-spacing-spacer-4-5, 2rem);
+  margin-top: var(--card-section-gap, var(--pgn-spacing-spacer-3, 1rem));
+}
+
+.card-carousel-xblock .card-carousel-navigation__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* Each dot already has a 24px target; the gap keeps neighbors apart. */
+  gap: var(--pgn-spacing-spacer-4, 1.5rem);
+}
+
+.card-carousel-xblock .card-carousel-navigation__arrow,
+.card-carousel-xblock .card-carousel-navigation__dot {
+  touch-action: manipulation;
+  transition:
+    box-shadow 150ms ease-out,
+    scale 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+.card-carousel-xblock .card-carousel-navigation__arrow:focus-visible,
+.card-carousel-xblock .card-carousel-navigation__dot:focus-visible {
+  /* Two-tone ring so focus stays visible on light and dark carousel backgrounds. */
+  outline: 2px solid var(--ccblk-color-nav-focus-ring, var(--pgn-color-white));
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px
+    var(--ccblk-color-nav-focus-ring-contrast, var(--pgn-color-primary-base));
+}
+
+/* Arrows: white circles with a dark arrow. */
+.card-carousel-xblock .card-carousel-navigation__arrow.btn-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--ccblk-color-nav-arrow-bg, var(--pgn-color-white));
+  color: var(--ccblk-color-nav-arrow-icon, var(--pgn-color-primary-base));
+}
+
+.card-carousel-xblock
+  .card-carousel-navigation__arrow.btn-icon:hover:not(:disabled) {
+  background-color: var(--ccblk-color-nav-arrow-bg, var(--pgn-color-white));
+  color: var(--ccblk-color-nav-arrow-icon, var(--pgn-color-primary-base));
+  box-shadow: 0 0 0 4px
+    color-mix(
+      in srgb,
+      var(--ccblk-color-nav-arrow-bg, var(--pgn-color-white)) 40%,
+      transparent
+    );
+}
+
+.card-carousel-xblock
+  .card-carousel-navigation__arrow.btn-icon:active:not(:disabled) {
+  scale: 0.94;
+}
+
+.card-carousel-xblock .card-carousel-navigation__arrow.btn-icon:disabled {
+  opacity: 0.4;
+}
+
+/* Dots: outlined rings; the current card's dot is filled. */
+.card-carousel-xblock .card-carousel-navigation__dot {
+  box-sizing: content-box;
+  width: 0.875rem;
+  height: 0.875rem;
+  padding: 0;
+  /* Transparent border enlarges the target past 24px without enlarging the dot. */
+  border: 0.375rem solid transparent;
+  border-radius: 50%;
+  background-clip: padding-box;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px
+    var(--ccblk-color-nav-dot-border, var(--pgn-color-white));
+  cursor: pointer;
+}
+
+.card-carousel-xblock .card-carousel-navigation__dot:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--ccblk-color-nav-dot-border, var(--pgn-color-white)) 35%,
+    transparent
+  );
+}
+
+.card-carousel-xblock .card-carousel-navigation__dot[aria-current='true'] {
+  background-color: var(
+    --ccblk-color-nav-dot-active,
+    var(--pgn-color-primary-base)
+  );
+  box-shadow: none;
+  scale: 1.15;
+}
+
+.card-carousel-xblock .card-carousel-navigation__dot:focus-visible {
+  box-shadow:
+    inset 0 0 0 2px var(--ccblk-color-nav-dot-border, var(--pgn-color-white)),
+    0 0 0 6px
+      var(--ccblk-color-nav-focus-ring-contrast, var(--pgn-color-primary-base));
+}
+
+.card-carousel-xblock
+  .card-carousel-navigation__dot[aria-current='true']:focus-visible {
+  box-shadow: 0 0 0 6px
+    var(--ccblk-color-nav-focus-ring-contrast, var(--pgn-color-primary-base));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-carousel-xblock .card-carousel-navigation__arrow,
+  .card-carousel-xblock .card-carousel-navigation__dot {
+    transition: none;
+  }
+}
