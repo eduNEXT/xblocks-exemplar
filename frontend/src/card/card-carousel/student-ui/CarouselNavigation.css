@@ -68,10 +68,8 @@
     );
 }
 
-/* Arrows: white circles with a dark arrow. */
+/* Arrows: white circles with a dark arrow, sized by Paragon's small icon button. */
 .card-carousel-xblock .card-carousel-navigation__arrow.btn-icon {
-  width: 2.25rem;
-  height: 2.25rem;
   border-radius: 50%;
   background-color: var(--ccblk-color-nav-arrow-bg, var(--pgn-color-white));
   color: var(

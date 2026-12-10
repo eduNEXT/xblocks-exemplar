@@ -168,6 +168,7 @@ function CarouselNavigation() {
       <IconButton
         ref={previousButtonRef}
         className="card-carousel-navigation__arrow"
+        size="sm"
         src={ArrowBack}
         iconAs={Icon}
         alt={intl.formatMessage(messages.previousCard)}
@@ -195,6 +196,7 @@ function CarouselNavigation() {
       <IconButton
         ref={nextButtonRef}
         className="card-carousel-navigation__arrow"
+        size="sm"
         src={ArrowForward}
         iconAs={Icon}
         alt={intl.formatMessage(messages.nextCard)}
