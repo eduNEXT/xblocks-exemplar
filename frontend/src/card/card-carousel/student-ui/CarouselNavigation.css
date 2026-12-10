@@ -1,22 +1,3 @@
-/*
- * Card Carousel bottom navigation (arrows with dot indicators).
- *
- * Every rule is scoped under .card-carousel-xblock: in the learner view the
- * Paragon stylesheets load after this one, so selectors that only tie with
- * Paragon's (e.g. `.pgn__card-carousel .pgn__card-carousel-header`) would lose.
- *
- * Paragon renders the controls inside the carousel header, above the cards.
- * Dissolving the header box lets its children join the carousel's flex column,
- * so the controls can be placed after the cards visually while staying before
- * them in the DOM (and in keyboard order).
- *
- * Colors use --ccblk-color-nav-* variables, which a theme can override; the
- * block never defines them, so each use falls back to a Paragon design token.
- * Fallbacks use Paragon's semantic theme tokens (default, hover and background
- * states of primary), the same ones Paragon's buttons are built from, so the
- * arrow and current-dot hovers darken the way buttons do across the platform.
- * White has no semantic token.
- */
 .card-carousel-xblock .card-carousel-container .pgn__card-carousel {
   display: flex;
   flex-direction: column;
@@ -68,7 +49,6 @@
     );
 }
 
-/* Arrows: white circles with a dark arrow, sized by Paragon's small icon button. */
 .card-carousel-xblock .card-carousel-navigation__arrow.btn-icon {
   border-radius: 50%;
   background-color: var(--ccblk-color-nav-arrow-bg, var(--pgn-color-white));
