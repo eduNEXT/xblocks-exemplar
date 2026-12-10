@@ -37,7 +37,10 @@ function StudentUI({
   }
 
   return (
-    <div className="card-grid-xblock" style={{ backgroundColor }}>
+    <div
+      className={`card-grid-xblock${orientation === 'VERTICAL' ? ' card-grid-xblock--vertical' : ''}`}
+      style={{ backgroundColor }}
+    >
       <div className="card-grid-container">
         <Row className="card-grid-description-row">
           <Col xs={12}>
@@ -51,7 +54,7 @@ function StudentUI({
           {cards.map((c, i) => (
             <Col
               {...sizes}
-              className="card-grid-card-column"
+              className={`card-grid-card-column${c.secondaryContent?.kind === 'CONTENT_HIGHLIGHT' ? ' card-grid-card-column--highlight' : ''}`}
               {...(i === 0 && offset)}
               key={c.id ?? i}
             >

@@ -53,6 +53,42 @@ const makeInitData = (overrides: Partial<InitData> = {}): InitData => ({
 });
 
 describe('StudentUI', () => {
+  it('marks highlights and updates the vertical layout scope when orientation changes', () => {
+    const highlight: CardData = {
+      id: 4,
+      name: 'Highlight card',
+      title: 'Highlight card',
+      secondaryContent: {
+        kind: 'CONTENT_HIGHLIGHT',
+        title: 'Highlighted detail',
+        subtitle: '',
+        description: '',
+      },
+    };
+    const initData = makeInitData({ cards: [...mockCards, highlight] });
+    const { container, rerender } = render(
+      <StudentUI runtime={mockRuntime} initData={initData} />,
+    );
+    expect(container.querySelector('.card-grid-xblock')).toHaveClass(
+      'card-grid-xblock--vertical',
+    );
+    const marked = container.querySelectorAll(
+      '.card-grid-card-column--highlight',
+    );
+    expect(marked).toHaveLength(1);
+    expect(marked[0]).toContainElement(screen.getByText('Highlighted detail'));
+    rerender(
+      <StudentUI
+        runtime={mockRuntime}
+        initData={{ ...initData, orientation: 'HORIZONTAL' }}
+      />,
+    );
+    expect(container.querySelector('.card-grid-xblock')).not.toHaveClass(
+      'card-grid-xblock--vertical',
+    );
+    expect(screen.getByText('Highlighted detail')).toBeInTheDocument();
+  });
+
   it('renders the description', () => {
     render(
       <StudentUI
