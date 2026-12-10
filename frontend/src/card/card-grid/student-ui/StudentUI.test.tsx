@@ -1,3 +1,4 @@
+import { ResponsiveContext } from '@openedx/paragon';
 import { render, screen } from '@opencraft/xblock-react-utils/testing';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import { describe, it, expect, vi } from 'vitest';
@@ -150,6 +151,30 @@ describe('StudentUI', () => {
     expect(container.querySelectorAll('.col-lg-6').length).toBeGreaterThan(0);
     expect(container.querySelector('.col-lg-4')).not.toBeInTheDocument();
   });
+
+  it.each([
+    ['HORIZONTAL', 1200, true, true],
+    ['HORIZONTAL', 390, true, false],
+    ['VERTICAL', 1200, false, false],
+    ['VERTICAL', 390, false, false],
+  ] as const)(
+    'preserves the %s image policy at %s px',
+    (orientation, width, contained, horizontal) => {
+      const { container } = render(
+        <ResponsiveContext.Provider value={{ width }}>
+          <StudentUI
+            runtime={mockRuntime}
+            initData={makeInitData({ orientation })}
+          />
+        </ResponsiveContext.Provider>,
+      );
+      const card = container.querySelector('.complex-card')!;
+      expect(card.classList.contains('complex-card--contained-image')).toBe(
+        contained,
+      );
+      expect(card.classList.contains('horizontal')).toBe(horizontal);
+    },
+  );
 
   it('renders no cards when the cards array is empty', () => {
     render(

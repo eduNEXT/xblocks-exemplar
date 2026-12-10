@@ -132,6 +132,56 @@
   }
 }
 
+/* Inset the image, not the panel, to keep fit measurements stable. */
+.complex-card.pgn__card.complex-card--contained-image
+  .pgn__card-wrapper-image-cap {
+  overflow: hidden;
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+}
+
+.complex-card.pgn__card.complex-card--contained-image
+  .pgn__card-wrapper-image-cap
+  .pgn__card-image-cap {
+  position: absolute;
+  --card-image-inset: 0px;
+  inset: var(--card-image-inset);
+  width: calc(100% - 2 * var(--card-image-inset));
+  max-width: 100%;
+  height: calc(100% - 2 * var(--card-image-inset));
+  object-fit: contain;
+  object-position: left center;
+  border-radius: 0;
+}
+
+/* Horizontal layout: inset only when the image leaves unused height. */
+.complex-card.pgn__card.complex-card--contained-image.horizontal
+  .complex-card-image-cap--inset
+  .pgn__card-image-cap {
+  --card-image-inset: var(--pgn-spacing-spacer-3, 16px);
+  object-position: center;
+}
+
+/* Reserve panel height for the absolutely positioned image. */
+.complex-card.pgn__card.complex-card--contained-image:not(.horizontal)
+  .pgn__card-wrapper-image-cap {
+  flex: 0 0 var(--pgn-size-card-image-vertical-max-height, 140px);
+  border-start-end-radius: inherit;
+  border-end-start-radius: 0;
+}
+
+.complex-card.pgn__card.complex-card--contained-image:not(.horizontal)
+  .pgn__card-image-cap {
+  object-position: center;
+}
+
+/* Stacked layout: inset only when the image leaves unused width. */
+.complex-card.pgn__card.complex-card--contained-image:not(.horizontal)
+  .complex-card-image-cap--side-space
+  .pgn__card-image-cap {
+  --card-image-inset: var(--pgn-spacing-spacer-3, 16px);
+}
+
 .card-grid-footer-row {
   margin-top: var(--card-section-gap, var(--pgn-spacing-spacer-4-5, 32px));
 }

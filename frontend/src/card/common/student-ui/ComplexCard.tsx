@@ -1,4 +1,5 @@
 import type { CSSProperties, PropsWithChildren } from 'react';
+import { breakpoints, useMediaQuery } from '@openedx/paragon';
 import Badge from '@openedx/paragon/dist/Badge';
 import Button from '@openedx/paragon/dist/Button';
 // @ts-expect-error The Card component is defined in a JSX file & lacks types.
@@ -15,21 +16,27 @@ import {
 import { ContentHighlight } from './ContentHighlight';
 import { RichList } from './RichList';
 import { HoverList } from './HoverList';
+import { ContainedImageCap } from './ContainedImageCap';
+
+type ImageFit = 'cover' | 'contain';
 
 interface ComplexCardProps {
   orientation: Orientation;
   data: CardData;
   position?: string;
+  imageFit?: ImageFit;
 }
 
 interface ContentLayoutProps {
   orientation: Orientation;
   secondaryContent: Card['secondaryContent'];
+  imageFit?: ImageFit;
 }
 
 export const ContentLayout = ({
   orientation,
   secondaryContent,
+  imageFit = 'cover',
   children,
 }: PropsWithChildren<ContentLayoutProps>) => {
   let secondaryContentElement = null;
@@ -42,10 +49,17 @@ export const ContentLayout = ({
       }
       return (
         <>
-          <Card.ImageCap
-            src={imageContent.location}
-            srcAlt={imageContent.altText}
-          />
+          {imageFit === 'contain' ? (
+            <ContainedImageCap
+              src={imageContent.location}
+              srcAlt={imageContent.altText}
+            />
+          ) : (
+            <Card.ImageCap
+              src={imageContent.location}
+              srcAlt={imageContent.altText}
+            />
+          )}
           {children}
         </>
       );
@@ -90,7 +104,12 @@ export default function ComplexCard({
   orientation,
   data,
   position,
+  imageFit = 'cover',
 }: ComplexCardProps) {
+  // Use minWidth so 768px matches Grid's tablet layout; small.maxWidth can include it.
+  const isTabletUp = useMediaQuery({ minWidth: breakpoints.medium.minWidth });
+  const layoutOrientation = isTabletUp ? orientation : 'VERTICAL';
+  const containImage = imageFit === 'contain';
   const imageContent =
     data.secondaryContent?.kind === 'IMAGE'
       ? (data.secondaryContent as ImageData)
@@ -104,21 +123,25 @@ export default function ComplexCard({
 
   return (
     <Card
-      orientation={orientation.toLowerCase()}
+      orientation={layoutOrientation.toLowerCase()}
       className={
         'complex-card' +
-        (useImageBackground ? ' complex-card--image-background' : '')
+        (useImageBackground ? ' complex-card--image-background' : '') +
+        (containImage && imageContent && !useImageBackground
+          ? ' complex-card--contained-image'
+          : '')
       }
       style={cardStyle}
     >
       <ContentLayout
-        orientation={orientation}
+        orientation={layoutOrientation}
         secondaryContent={data.secondaryContent}
+        imageFit={imageFit}
       >
         <Card.Body
           className={
             data.secondaryContent?.kind === 'IMAGE' &&
-            orientation === 'HORIZONTAL' &&
+            layoutOrientation === 'HORIZONTAL' &&
             !useImageBackground
               ? 'complex-card-body complex-card-body--horizontal-image'
               : 'complex-card-body'

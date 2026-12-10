@@ -1,3 +1,4 @@
+import { ResponsiveContext } from '@openedx/paragon';
 import { render, screen } from '@opencraft/xblock-react-utils/testing';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import { describe, it, expect, vi } from 'vitest';
@@ -104,15 +105,17 @@ describe('StudentUI', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders each card with its own orientation', () => {
+  it('renders each card with its own orientation on desktop', () => {
     const { container } = render(
-      <StudentUI
-        runtime={mockRuntime}
-        initData={{
-          cards: mockCards,
-          displayName: 'Test',
-        }}
-      />,
+      <ResponsiveContext.Provider value={{ width: 1200 }}>
+        <StudentUI
+          runtime={mockRuntime}
+          initData={{
+            cards: mockCards,
+            displayName: 'Test',
+          }}
+        />
+      </ResponsiveContext.Provider>,
     );
     expect(container.querySelectorAll('.pgn__card.horizontal')).toHaveLength(1);
   });

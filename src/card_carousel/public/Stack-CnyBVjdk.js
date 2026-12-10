@@ -11199,10 +11199,247 @@ var Ao = [
 	}, c), /*#__PURE__*/ R.createElement("div", z({ className: "arrow" }, s)), /*#__PURE__*/ R.createElement("div", { className: n + "-inner" }, o));
 });
 Mo.defaultProps = jo, Mo.displayName = "Tooltip";
-// node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/utils/newId.js
-var No = 0, Po = (e = "id") => (No += 1, `${e}${No}`);
+// node_modules/.pnpm/css-mediaquery@0.1.2/node_modules/css-mediaquery/index.js
+var No = /* @__PURE__ */ t(((e) => {
+	e.match = o, e.parse = s;
+	var t = /(?:(only|not)?\s*([^\s\(\)]+)(?:\s*and)?\s*)?(.+)?/i, n = /\(\s*([^\s\:\)]+)\s*(?:\:\s*([^\s\)]+))?\s*\)/, r = /^(?:(min|max)-)?(.+)/, i = /(em|rem|px|cm|mm|in|pt|pc)?$/, a = /(dpi|dpcm|dppx)?$/;
+	function o(e, t) {
+		return s(e).some(function(e) {
+			var n = e.inverse, r = e.type === "all" || t.type === e.type;
+			if (r && n || !(r || n)) return !1;
+			var i = e.expressions.every(function(e) {
+				var n = e.feature, r = e.modifier, i = e.value, a = t[n];
+				if (!a) return !1;
+				switch (n) {
+					case "orientation":
+					case "scan": return a.toLowerCase() === i.toLowerCase();
+					case "width":
+					case "height":
+					case "device-width":
+					case "device-height":
+						i = u(i), a = u(a);
+						break;
+					case "resolution":
+						i = l(i), a = l(a);
+						break;
+					case "aspect-ratio":
+					case "device-aspect-ratio":
+					case "device-pixel-ratio":
+						i = c(i), a = c(a);
+						break;
+					case "grid":
+					case "color":
+					case "color-index":
+					case "monochrome": i = parseInt(i, 10) || 1, a = parseInt(a, 10) || 0;
+				}
+				switch (r) {
+					case "min": return a >= i;
+					case "max": return a <= i;
+					default: return a === i;
+				}
+			});
+			return i && !n || !i && n;
+		});
+	}
+	function s(e) {
+		return e.split(",").map(function(e) {
+			e = e.trim();
+			var i = e.match(t), a = i[1], o = i[2], s = i[3] || "", c = {};
+			return c.inverse = !!a && a.toLowerCase() === "not", c.type = o ? o.toLowerCase() : "all", s = s.match(/\([^\)]+\)/g) || [], c.expressions = s.map(function(e) {
+				var t = e.match(n), i = t[1].toLowerCase().match(r);
+				return {
+					modifier: i[1],
+					feature: i[2],
+					value: t[2]
+				};
+			}), c;
+		});
+	}
+	function c(e) {
+		var t = Number(e), n;
+		return t ||= (n = e.match(/^(\d+)\s*\/\s*(\d+)$/), n[1] / n[2]), t;
+	}
+	function l(e) {
+		var t = parseFloat(e);
+		switch (String(e).match(a)[1]) {
+			case "dpcm": return t / 2.54;
+			case "dppx": return t * 96;
+			default: return t;
+		}
+	}
+	function u(e) {
+		var t = parseFloat(e);
+		switch (String(e).match(i)[1]) {
+			case "em": return t * 16;
+			case "rem": return t * 16;
+			case "cm": return t * 96 / 2.54;
+			case "mm": return t * 96 / 2.54 / 10;
+			case "in": return t * 96;
+			case "pt": return t * 72;
+			case "pc": return t * 72 / 12;
+			default: return t;
+		}
+	}
+})), Po = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t) => {
+	var n = No().match, r = typeof window < "u" ? window.matchMedia : null;
+	function i(e, t, i) {
+		var a = this, o;
+		r && !i && (o = r.call(window, e)), o ? (this.matches = o.matches, this.media = o.media, o.addListener(l)) : (this.matches = n(e, t), this.media = e), this.addListener = s, this.removeListener = c, this.dispose = u;
+		function s(e) {
+			o && o.addListener(e);
+		}
+		function c(e) {
+			o && o.removeListener(e);
+		}
+		function l(e) {
+			a.matches = e.matches, a.media = e.media;
+		}
+		function u() {
+			o && o.removeListener(l);
+		}
+	}
+	function a(e, t, n) {
+		return new i(e, t, n);
+	}
+	t.exports = a;
+})))()), Fo = /[A-Z]/g, Io = /^ms-/, Lo = {};
+function Ro(e) {
+	return "-" + e.toLowerCase();
+}
+function zo(e) {
+	if (Lo.hasOwnProperty(e)) return Lo[e];
+	var t = e.replace(Fo, Ro);
+	return Lo[e] = Io.test(t) ? "-" + t : t;
+}
+// node_modules/.pnpm/shallow-equal@3.1.0/node_modules/shallow-equal/dist/index.modern.mjs
+function Bo(e, t) {
+	if (e === t) return !0;
+	if (!e || !t) return !1;
+	let n = Object.keys(e), r = Object.keys(t), i = n.length;
+	if (r.length !== i) return !1;
+	for (let r = 0; r < i; r++) {
+		let i = n[r];
+		if (e[i] !== t[i] || !Object.prototype.hasOwnProperty.call(t, i)) return !1;
+	}
+	return !0;
+}
+// node_modules/.pnpm/react-responsive@10.0.1_react@18.3.1/node_modules/react-responsive/dist/esm/index.js
+var Vo = G.default.oneOfType([G.default.string, G.default.number]), Ho = {
+	all: G.default.bool,
+	grid: G.default.bool,
+	aural: G.default.bool,
+	braille: G.default.bool,
+	handheld: G.default.bool,
+	print: G.default.bool,
+	projection: G.default.bool,
+	screen: G.default.bool,
+	tty: G.default.bool,
+	tv: G.default.bool,
+	embossed: G.default.bool
+}, Uo = {
+	orientation: G.default.oneOf(["portrait", "landscape"]),
+	scan: G.default.oneOf(["progressive", "interlace"]),
+	aspectRatio: G.default.string,
+	deviceAspectRatio: G.default.string,
+	height: Vo,
+	deviceHeight: Vo,
+	width: Vo,
+	deviceWidth: Vo,
+	color: G.default.bool,
+	colorIndex: G.default.bool,
+	monochrome: G.default.bool,
+	resolution: Vo,
+	type: Object.keys(Ho)
+}, { type: Wo, ...Go } = Uo, Ko = {
+	minAspectRatio: G.default.string,
+	maxAspectRatio: G.default.string,
+	minDeviceAspectRatio: G.default.string,
+	maxDeviceAspectRatio: G.default.string,
+	minHeight: Vo,
+	maxHeight: Vo,
+	minDeviceHeight: Vo,
+	maxDeviceHeight: Vo,
+	minWidth: Vo,
+	maxWidth: Vo,
+	minDeviceWidth: Vo,
+	maxDeviceWidth: Vo,
+	minColor: G.default.number,
+	maxColor: G.default.number,
+	minColorIndex: G.default.number,
+	maxColorIndex: G.default.number,
+	minMonochrome: G.default.number,
+	maxMonochrome: G.default.number,
+	minResolution: Vo,
+	maxResolution: Vo,
+	...Go
+}, qo = {
+	all: {
+		...Ho,
+		...Ko
+	},
+	types: Ho,
+	matchers: Uo,
+	features: Ko
+}, Jo = (e) => `not ${e}`, Yo = (e, t) => {
+	let n = zo(e);
+	return typeof t == "number" && (t = `${t}px`), t === !0 ? n : t === !1 ? Jo(n) : `(${n}: ${t})`;
+}, Xo = (e) => e.join(" and "), Zo = (e) => {
+	let t = [];
+	return Object.keys(qo.all).forEach((n) => {
+		let r = e[n];
+		r != null && t.push(Yo(n, r));
+	}), Xo(t);
+}, Qo = (0, R.createContext)(void 0), $o = (e) => e.query || Zo(e), es = (e) => {
+	if (e) return Object.keys(e).reduce((t, n) => (t[zo(n)] = e[n], t), {});
+}, ts = () => {
+	let e = (0, R.useRef)(!1);
+	return (0, R.useEffect)(() => {
+		e.current = !0;
+	}, []), e.current;
+}, ns = (e) => {
+	let t = (0, R.useContext)(Qo), n = () => es(e) || es(t), [r, i] = (0, R.useState)(n);
+	return (0, R.useEffect)(() => {
+		let e = n();
+		Bo(r, e) || i(e);
+	}, [e, t]), r;
+}, rs = (e) => {
+	let t = () => $o(e), [n, r] = (0, R.useState)(t);
+	return (0, R.useEffect)(() => {
+		let e = t();
+		n !== e && r(e);
+	}, [e]), n;
+}, is = (e, t) => {
+	let n = () => (0, Po.default)(e, t || {}, !!t), [r, i] = (0, R.useState)(n), a = ts();
+	return (0, R.useEffect)(() => {
+		if (a) {
+			let e = n();
+			return i(e), () => {
+				e && e.dispose();
+			};
+		}
+	}, [e, t]), r;
+}, as = (e) => {
+	let [t, n] = (0, R.useState)(e.matches);
+	return (0, R.useEffect)(() => {
+		let t = (e) => {
+			n(e.matches);
+		};
+		return e.addListener(t), n(e.matches), () => {
+			e.removeListener(t);
+		};
+	}, [e]), t;
+}, os = (e, t, n) => {
+	let r = ns(t), i = rs(e);
+	if (!i) throw Error("Invalid or missing MediaQuery!");
+	let a = is(i, r), o = as(a), s = ts();
+	return (0, R.useEffect)(() => {
+		s && n && n(o);
+	}, [o]), (0, R.useEffect)(() => () => {
+		a && a.dispose();
+	}, []), o;
+}, ss = 0, cs = (e = "id") => (ss += 1, `${e}${ss}`);
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Icon/index.js
-function Fo({ src: e, id: t, className: n, hidden: r = !0, screenReaderText: i, svgAttrs: a = {}, size: o, ...s }) {
+function ls({ src: e, id: t, className: n, hidden: r = !0, screenReaderText: i, svgAttrs: a = {}, size: o, ...s }) {
 	if (e) {
 		let r = a["aria-label"] || a["aria-labelledby"], c = { ...a };
 		return r || (c["aria-label"] = void 0, c["aria-hidden"] = !0), /*#__PURE__*/ R.createElement("span", {
@@ -11216,28 +11453,64 @@ function Fo({ src: e, id: t, className: n, hidden: r = !0, screenReaderText: i, 
 		}), i && /*#__PURE__*/ R.createElement("span", { className: "sr-only" }, i));
 	}
 	return /*#__PURE__*/ R.createElement(R.Fragment, null, /*#__PURE__*/ R.createElement("span", {
-		id: t || Po("Icon"),
+		id: t || cs("Icon"),
 		className: n,
 		"aria-hidden": r
 	}), i && /*#__PURE__*/ R.createElement("span", { className: "sr-only" }, i));
 }
+// node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/utils/breakpoints.js
+var { sm: us, md: ds, lg: fs, xl: ps, xxl: ms } = {
+	xs: "0",
+	sm: "576px",
+	md: "768px",
+	lg: "992px",
+	xl: "1200px",
+	xxl: "1400px"
+}, hs = {
+	extraSmall: { maxWidth: parseFloat(us) || 575.98 },
+	small: {
+		minWidth: parseFloat(us) || 576,
+		maxWidth: parseFloat(ds) || 767.98
+	},
+	medium: {
+		minWidth: parseFloat(ds) || 768,
+		maxWidth: parseFloat(fs) || 991.98
+	},
+	large: {
+		minWidth: parseFloat(fs) || 992,
+		maxWidth: parseFloat(ps) || 1199.98
+	},
+	extraLarge: {
+		minWidth: parseFloat(ps) || 1200,
+		maxWidth: parseFloat(ms) || 1399.98
+	},
+	extraExtraLarge: { minWidth: parseFloat(ms) || 1400 }
+};
+Object.freeze({
+	xs: "extraSmall",
+	sm: "small",
+	md: "medium",
+	lg: "large",
+	xl: "extraLarge",
+	xxl: "extraExtraLarge"
+});
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Button/index.js
-var Io = /*#__PURE__*/ R.forwardRef(({ children: e, iconAfter: t, iconBefore: n, size: r, ...i }, a) => /*#__PURE__*/ R.createElement(Jr, {
+var gs = /*#__PURE__*/ R.forwardRef(({ children: e, iconAfter: t, iconBefore: n, size: r, ...i }, a) => /*#__PURE__*/ R.createElement(Jr, {
 	size: r,
 	...i,
 	className: (0, Hn.default)(i.className),
 	ref: a
-}, n && /*#__PURE__*/ R.createElement(Fo, {
+}, n && /*#__PURE__*/ R.createElement(ls, {
 	className: "btn-icon-before",
 	size: r,
 	src: n
-}), e, t && /*#__PURE__*/ R.createElement(Fo, {
+}), e, t && /*#__PURE__*/ R.createElement(ls, {
 	className: "btn-icon-after",
 	size: r,
 	src: t
 })));
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Overlay/index.js
-function Lo({ defaultShow: e = !1, popperConfig: t = {}, trigger: n = ["hover", "focus"], ...r }) {
+function _s({ defaultShow: e = !1, popperConfig: t = {}, trigger: n = ["hover", "focus"], ...r }) {
 	return /*#__PURE__*/ R.createElement(ko, {
 		defaultShow: e,
 		popperConfig: t,
@@ -11246,13 +11519,13 @@ function Lo({ defaultShow: e = !1, popperConfig: t = {}, trigger: n = ["hover", 
 	}, r.children);
 }
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Tooltip/index.js
-var Ro = /*#__PURE__*/ R.forwardRef(({ children: e, variant: t, placement: n = "right", bsPrefix: r = "tooltip", ...i }, a) => /*#__PURE__*/ R.createElement(Mo, {
+var vs = /*#__PURE__*/ R.forwardRef(({ children: e, variant: t, placement: n = "right", bsPrefix: r = "tooltip", ...i }, a) => /*#__PURE__*/ R.createElement(Mo, {
 	...i,
 	placement: n,
 	bsPrefix: r,
 	className: (0, Hn.default)({ "tooltip-light": t === "light" }, i.className),
 	ref: a
-}, e)), zo = /*#__PURE__*/ R.forwardRef(({ className: e, alt: t, invertColors: n = !1, icon: r, src: i, iconClassNames: a, onClick: o = () => {}, size: s = "md", variant: c = "primary", iconAs: l = Fo, isActive: u = !1, children: d, ...f }, p) => {
+}, e)), ys = /*#__PURE__*/ R.forwardRef(({ className: e, alt: t, invertColors: n = !1, icon: r, src: i, iconClassNames: a, onClick: o = () => {}, size: s = "md", variant: c = "primary", iconAs: l = ls, isActive: u = !1, children: d, ...f }, p) => {
 	let m = n ? "inverse-" : "", h = u ? `${c}-` : "", g = l;
 	return /*#__PURE__*/ R.createElement("button", {
 		"aria-label": t,
@@ -11267,21 +11540,21 @@ var Ro = /*#__PURE__*/ R.forwardRef(({ children: e, variant: t, placement: n = "
 		src: i
 	})));
 });
-function Bo({ tooltipPlacement: e = "top", tooltipContent: t, ...n }) {
+function bs({ tooltipPlacement: e = "top", tooltipContent: t, ...n }) {
 	let r = n.invertColors ? "inverse-" : "";
-	return /*#__PURE__*/ R.createElement(Lo, {
+	return /*#__PURE__*/ R.createElement(_s, {
 		placement: e,
-		overlay: /*#__PURE__*/ R.createElement(Ro, {
+		overlay: /*#__PURE__*/ R.createElement(vs, {
 			id: `iconbutton-tooltip-${e}`,
 			variant: r ? "light" : void 0
 		}, t)
-	}, /*#__PURE__*/ R.createElement(zo, { ...n }));
+	}, /*#__PURE__*/ R.createElement(ys, { ...n }));
 }
-zo.IconButtonWithTooltip = Bo;
+ys.IconButtonWithTooltip = bs;
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Stack/index.js
-var Vo = /*#__PURE__*/ (0, R.forwardRef)(({ direction: e = "vertical", gap: t = 0, reversed: n = !1, children: r, className: i, ...a }, o) => /*#__PURE__*/ R.createElement("div", {
+var xs = /*#__PURE__*/ (0, R.forwardRef)(({ direction: e = "vertical", gap: t = 0, reversed: n = !1, children: r, className: i, ...a }, o) => /*#__PURE__*/ R.createElement("div", {
 	ref: o,
 	className: (0, Hn.default)(e === "horizontal" ? "pgn__hstack" : "pgn__vstack", t ? `pgn__stack-gap--${t}` : "", n ? "pgn__stack-reversed" : "", i),
 	...a
 }, r));
-export { d as $, Hr as A, z as B, V as C, ri as D, ii as E, Yn as F, Mn as G, kn as H, qn as I, Dn as J, Ln as K, Kn as L, Tr as M, ur as N, Jr as O, Zn as P, cn as Q, Bn as R, Qi as S, xi as T, In as U, Rn as V, Pn as W, hn as X, Tn as Y, dn as Z, ja as _, Io as a, g as at, Ca as b, yo as c, fo as d, p as et, co as f, Pa as g, Ga as h, Lo as i, _ as it, Lr as j, Gr as k, vo as l, Za as m, zo as n, h as nt, Fo as o, s as ot, $a as p, An as q, Ro as r, f as rt, Po as s, r as st, Vo as t, m as tt, ho as u, ka as v, ji as w, ta as x, Ea as y, zn as z };
+export { dn as $, Jr as A, Bn as B, ta as C, xi as D, ji as E, ur as F, In as G, z as H, Zn as I, Ln as J, Pn as K, Yn as L, Hr as M, Lr as N, ii as O, Tr as P, hn as Q, qn as R, Ca as S, V as T, Rn as U, zn as V, kn as W, Dn as X, An as Y, Tn as Z, Ga as _, gs as a, f as at, ka as b, cs as c, s as ct, vo as d, cn as et, ho as f, Za as g, $a as h, _s as i, h as it, Gr as j, ri as k, os as l, r as lt, co as m, ys as n, p as nt, hs as o, _ as ot, fo as p, Mn as q, vs as r, m as rt, ls as s, g as st, xs as t, d as tt, yo as u, Pa as v, Qi as w, Ea as x, ja as y, Kn as z };
