@@ -64,6 +64,7 @@ class CardCarouselXBlock(XBlock, XBlockWithSettingsMixin):
         3. HOVER_LIST - Secondary content is a list of items that have 2 text blocks. The
                         blocks are flipped on hover or click.
         4. CONTENT_HIGHLIGHT - Secondary content is just some content with title and description.
+        5. TEXT_ONLY - No secondary content; the primary content is centered in the card.
     """
 
     has_author_view = True
