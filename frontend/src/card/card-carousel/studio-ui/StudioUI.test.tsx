@@ -77,6 +77,29 @@ describe('Studio UI', () => {
     ).toBeInTheDocument();
   });
 
+  it('offers the Text Only content type for carousel cards', () => {
+    renderWithConfig(
+      <StudioUI
+        initData={{
+          ...defaultInitData,
+          cards: [
+            {
+              id: 1,
+              name: 'Card',
+              title: '',
+              orientation: 'HORIZONTAL',
+              secondaryContent: null,
+            },
+          ],
+        }}
+      />,
+    );
+
+    expect(
+      screen.getByRole('option', { name: 'Text Only' }),
+    ).toBeInTheDocument();
+  });
+
   it('renders a filled, correctly labelled panel for every tab', () => {
     renderWithConfig(<StudioUI initData={defaultInitData} />);
 

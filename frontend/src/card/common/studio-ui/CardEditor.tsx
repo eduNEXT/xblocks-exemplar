@@ -12,6 +12,7 @@ import type {
   ImageData,
   Orientation,
   RichListData,
+  TextOnlyData,
 } from '@/card/common/types';
 import HoverListItemForm from './secondary-content/HoverListItemForm';
 import ImageForm from './secondary-content/ImageForm';
@@ -21,6 +22,7 @@ import ContentHighlightForm from './secondary-content/ContentHiglightForm';
 interface CardEditorProps {
   cardIndex: number;
   enableOrientation?: boolean;
+  enableTextOnly?: boolean;
 }
 
 function blankContent(ct: CardType): CardData['secondaryContent'] {
@@ -44,12 +46,15 @@ function blankContent(ct: CardType): CardData['secondaryContent'] {
         kind: ct,
         items: [{ icon: '', description: '', hoverContent: '' }],
       } as HoverListData;
+    case 'TEXT_ONLY':
+      return { kind: ct } as TextOnlyData;
     default:
       return null;
   }
 }
 
-const SecondaryForm: Record<CardType, FC<{ cardIndex: number }>> = {
+// TEXT_ONLY has no supporting content, hence no form.
+const SecondaryForm: Partial<Record<CardType, FC<{ cardIndex: number }>>> = {
   IMAGE: ImageForm,
   RICH_LIST: IconListItemForm,
   CONTENT_HIGHLIGHT: ContentHighlightForm,
@@ -64,7 +69,7 @@ function SecondaryContentForm({ cardIndex }: { cardIndex: number }) {
   const showCTAButton = Boolean(card?.ctaLink && card?.ctaLabel);
   const [showButton, setShowButton] = useState(showCTAButton);
   const ActiveForm = card.secondaryContent?.kind
-    ? SecondaryForm[card.secondaryContent.kind]
+    ? (SecondaryForm[card.secondaryContent.kind] ?? null)
     : null;
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -73,7 +78,7 @@ function SecondaryContentForm({ cardIndex }: { cardIndex: number }) {
 
   return (
     <div className="row mt-5">
-      <div className="col border-right">
+      <div className={ActiveForm ? 'col border-right' : 'col'}>
         <Form.Group>
           <Form.Label>Title</Form.Label>
           <Form.Control
@@ -143,9 +148,11 @@ function SecondaryContentForm({ cardIndex }: { cardIndex: number }) {
           </>
         )}
       </div>
-      <div className="col">
-        {ActiveForm && <ActiveForm cardIndex={cardIndex} />}
-      </div>
+      {ActiveForm && (
+        <div className="col">
+          <ActiveForm cardIndex={cardIndex} />
+        </div>
+      )}
     </div>
   );
 }
@@ -153,6 +160,7 @@ function SecondaryContentForm({ cardIndex }: { cardIndex: number }) {
 export default function CardEditor({
   cardIndex,
   enableOrientation = false,
+  enableTextOnly = false,
 }: CardEditorProps) {
   const { values, setFieldValue, handleChange, handleBlur } =
     useFormikContext<FormDataPartial>();
@@ -241,6 +249,7 @@ export default function CardEditor({
           <option value="CONTENT_HIGHLIGHT">Highlighted Text</option>
           <option value="RICH_LIST">Icon List</option>
           <option value="HOVER_LIST">Interactive List</option>
+          {enableTextOnly && <option value="TEXT_ONLY">Text Only</option>}
         </Form.Control>
       </Form.Group>
       {card.secondaryContent?.kind && (

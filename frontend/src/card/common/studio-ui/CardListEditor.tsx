@@ -63,10 +63,12 @@ function CardItem({
 
 interface CardListEditorProps {
   enableCardOrientation?: boolean;
+  enableTextOnly?: boolean;
 }
 
 export default function CardListEditor({
   enableCardOrientation = false,
+  enableTextOnly = false,
 }: CardListEditorProps) {
   const { values, setFieldValue } = useFormikContext<FormDataPartial>();
   const [activeCard, setActiveCard] = useState(0);
@@ -121,6 +123,7 @@ export default function CardListEditor({
                 <CardEditor
                   cardIndex={activeCard}
                   enableOrientation={enableCardOrientation}
+                  enableTextOnly={enableTextOnly}
                 />
               )}
             </div>

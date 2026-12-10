@@ -63,8 +63,10 @@ export const ContentLayout = ({
         <RichList {...(secondaryContent as RichListData)} />
       );
       break;
-    // The HOVER_LIST's contents are rendered as a part of the primary content itself.
+    // The HOVER_LIST's contents are rendered as a part of the primary content
+    // itself, and TEXT_ONLY has no supporting content.
     case 'HOVER_LIST':
+    case 'TEXT_ONLY':
     default:
       return children;
   }
@@ -96,6 +98,7 @@ export default function ComplexCard({
       ? (data.secondaryContent as ImageData)
       : null;
   const useImageBackground = imageContent?.useAsBackground ?? false;
+  const isTextOnly = data.secondaryContent?.kind === 'TEXT_ONLY';
   const cardStyle = useImageBackground
     ? ({
         '--ccblk-card-background-image': `url("${imageContent?.location}")`,
@@ -107,7 +110,8 @@ export default function ComplexCard({
       orientation={orientation.toLowerCase()}
       className={
         'complex-card' +
-        (useImageBackground ? ' complex-card--image-background' : '')
+        (useImageBackground ? ' complex-card--image-background' : '') +
+        (isTextOnly ? ' complex-card--text-only' : '')
       }
       style={cardStyle}
     >

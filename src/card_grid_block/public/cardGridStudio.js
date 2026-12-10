@@ -58537,6 +58537,7 @@ function uT(e) {
 				hoverContent: ""
 			}]
 		};
+		case "TEXT_ONLY": return { kind: e };
 		default: return null;
 	}
 }
@@ -58547,13 +58548,13 @@ var dT = {
 	HOVER_LIST: rT
 };
 function fT({ cardIndex: e }) {
-	let { values: t, handleChange: n, handleBlur: r, setFieldValue: i } = cS(), a = t.cards[e], o = `cards[${e}]`, s = !!(a?.ctaLink && a?.ctaLabel), [c, l] = (0, j.useState)(s), u = a.secondaryContent?.kind ? dT[a.secondaryContent.kind] : null;
+	let { values: t, handleChange: n, handleBlur: r, setFieldValue: i } = cS(), a = t.cards[e], o = `cards[${e}]`, s = !!(a?.ctaLink && a?.ctaLabel), [c, l] = (0, j.useState)(s), u = a.secondaryContent?.kind ? dT[a.secondaryContent.kind] ?? null : null;
 	return (0, j.useEffect)(() => {
 		l(s);
 	}, [s]), /* @__PURE__ */ (0, F.jsxs)("div", {
 		className: "row mt-5",
 		children: [/* @__PURE__ */ (0, F.jsxs)("div", {
-			className: "col border-right",
+			className: u ? "col border-right" : "col",
 			children: [
 				/* @__PURE__ */ (0, F.jsxs)(rl.Group, { children: [/* @__PURE__ */ (0, F.jsx)(rl.Label, { children: "Title" }), /* @__PURE__ */ (0, F.jsx)(rl.Control, {
 					name: `${o}.title`,
@@ -58594,14 +58595,14 @@ function fT({ cardIndex: e }) {
 					})] })] })
 				] })
 			]
-		}), /* @__PURE__ */ (0, F.jsx)("div", {
+		}), u && /* @__PURE__ */ (0, F.jsx)("div", {
 			className: "col",
-			children: u && /* @__PURE__ */ (0, F.jsx)(u, { cardIndex: e })
+			children: /* @__PURE__ */ (0, F.jsx)(u, { cardIndex: e })
 		})]
 	});
 }
-function pT({ cardIndex: e, enableOrientation: t = !1 }) {
-	let { values: n, setFieldValue: r, handleChange: i, handleBlur: a } = cS(), o = n.cards[e], s = `cards[${e}]`, c = o.orientation;
+function pT({ cardIndex: e, enableOrientation: t = !1, enableTextOnly: n = !1 }) {
+	let { values: r, setFieldValue: i, handleChange: a, handleBlur: o } = cS(), s = r.cards[e], c = `cards[${e}]`, l = s.orientation;
 	return /* @__PURE__ */ (0, F.jsxs)("div", { children: [
 		/* @__PURE__ */ (0, F.jsxs)(rl.Group, { children: [
 			/* @__PURE__ */ (0, F.jsx)(rl.Label, { children: "Card Name" }),
@@ -58610,10 +58611,10 @@ function pT({ cardIndex: e, enableOrientation: t = !1 }) {
 				children: "Name of the card in Studio"
 			}),
 			/* @__PURE__ */ (0, F.jsx)(rl.Control, {
-				name: `${s}.name`,
-				value: o.name,
-				onChange: i,
-				onBlur: a
+				name: `${c}.name`,
+				value: s.name,
+				onChange: a,
+				onBlur: o
 			})
 		] }),
 		t && /* @__PURE__ */ (0, F.jsxs)(rl.Group, { children: [
@@ -58624,8 +58625,8 @@ function pT({ cardIndex: e, enableOrientation: t = !1 }) {
 				gap: 4,
 				children: [/* @__PURE__ */ (0, F.jsxs)(C, {
 					className: "flex flex-column mt-4 p-4",
-					variant: c === "VERTICAL" ? "outline-success" : "outline-secondary",
-					onClick: () => r(`${s}.orientation`, "VERTICAL"),
+					variant: l === "VERTICAL" ? "outline-success" : "outline-secondary",
+					onClick: () => i(`${c}.orientation`, "VERTICAL"),
 					children: [
 						/* @__PURE__ */ (0, F.jsx)("p", { children: /* @__PURE__ */ (0, F.jsx)("span", {
 							className: "material-icons-outlined",
@@ -58642,8 +58643,8 @@ function pT({ cardIndex: e, enableOrientation: t = !1 }) {
 					]
 				}), /* @__PURE__ */ (0, F.jsxs)(C, {
 					className: "flex flex-column mt-4 p-4",
-					variant: c === "HORIZONTAL" ? "outline-success" : "outline-secondary",
-					onClick: () => r(`${s}.orientation`, "HORIZONTAL"),
+					variant: l === "HORIZONTAL" ? "outline-success" : "outline-secondary",
+					onClick: () => i(`${c}.orientation`, "HORIZONTAL"),
 					children: [
 						/* @__PURE__ */ (0, F.jsx)("p", { children: /* @__PURE__ */ (0, F.jsx)("span", {
 							className: "material-icons-outlined",
@@ -58663,12 +58664,12 @@ function pT({ cardIndex: e, enableOrientation: t = !1 }) {
 		] }),
 		/* @__PURE__ */ (0, F.jsxs)(rl.Group, { children: [/* @__PURE__ */ (0, F.jsx)(rl.Label, { children: "Supporting Content" }), /* @__PURE__ */ (0, F.jsxs)(rl.Control, {
 			as: "select",
-			name: `${s}.cardType`,
-			value: o.secondaryContent?.kind ?? "UNKNOWN",
+			name: `${c}.cardType`,
+			value: s.secondaryContent?.kind ?? "UNKNOWN",
 			onChange: (e) => {
-				r(`${s}.cardType`, e.currentTarget.value), r(`${s}.secondaryContent`, uT(e.currentTarget.value));
+				i(`${c}.cardType`, e.currentTarget.value), i(`${c}.secondaryContent`, uT(e.currentTarget.value));
 			},
-			onBlur: a,
+			onBlur: o,
 			children: [
 				/* @__PURE__ */ (0, F.jsx)("option", {
 					value: "UNKNOWN",
@@ -58689,10 +58690,14 @@ function pT({ cardIndex: e, enableOrientation: t = !1 }) {
 				/* @__PURE__ */ (0, F.jsx)("option", {
 					value: "HOVER_LIST",
 					children: "Interactive List"
+				}),
+				n && /* @__PURE__ */ (0, F.jsx)("option", {
+					value: "TEXT_ONLY",
+					children: "Text Only"
 				})
 			]
 		})] }),
-		o.secondaryContent?.kind && /* @__PURE__ */ (0, F.jsx)(fT, { cardIndex: e })
+		s.secondaryContent?.kind && /* @__PURE__ */ (0, F.jsx)(fT, { cardIndex: e })
 	] });
 }
 // node_modules/.pnpm/@preact+signals-core@1.14.5/node_modules/@preact/signals-core/dist/signals-core.module.js
@@ -62974,13 +62979,13 @@ function wL({ id: e, cardName: t, index: n, active: r, canDelete: i, onSelect: a
 		})]
 	});
 }
-function TL({ enableCardOrientation: e = !1 }) {
-	let { values: t, setFieldValue: n } = cS(), [r, i] = (0, j.useState)(0);
+function TL({ enableCardOrientation: e = !1, enableTextOnly: t = !1 }) {
+	let { values: n, setFieldValue: r } = cS(), [i, a] = (0, j.useState)(0);
 	return /* @__PURE__ */ (0, F.jsx)(wI, {
-		onDragOver: (e) => n("cards", SL(t.cards, e)),
+		onDragOver: (e) => r("cards", SL(n.cards, e)),
 		children: /* @__PURE__ */ (0, F.jsx)(VS, {
 			name: "cards",
-			children: ({ push: n, remove: a }) => /* @__PURE__ */ (0, F.jsxs)("div", {
+			children: ({ push: r, remove: o }) => /* @__PURE__ */ (0, F.jsxs)("div", {
 				className: "row m-0 carousel-editor",
 				children: [/* @__PURE__ */ (0, F.jsxs)("div", {
 					className: "col-3 p-2 border-right",
@@ -62988,28 +62993,29 @@ function TL({ enableCardOrientation: e = !1 }) {
 						variant: "primary",
 						iconBefore: Zo,
 						onClick: () => {
-							n(CL(t.cards, e ? { orientation: "HORIZONTAL" } : {})), i(t.cards.length);
+							r(CL(n.cards, e ? { orientation: "HORIZONTAL" } : {})), a(n.cards.length);
 						},
 						children: "Add Card"
 					}), /* @__PURE__ */ (0, F.jsx)("div", {
 						className: "mt-4",
-						children: t.cards.map((e, n) => /* @__PURE__ */ (0, F.jsx)(wL, {
+						children: n.cards.map((e, t) => /* @__PURE__ */ (0, F.jsx)(wL, {
 							id: e.id,
 							cardName: e.name || `Card #${e.id}`,
-							index: n,
-							active: r === n,
-							canDelete: t.cards.length > 1,
-							onSelect: () => i(n),
+							index: t,
+							active: i === t,
+							canDelete: n.cards.length > 1,
+							onSelect: () => a(t),
 							onDelete: () => {
-								a(n), i((e) => Math.min(e, t.cards.length - 2));
+								o(t), a((e) => Math.min(e, n.cards.length - 2));
 							}
 						}, e.id))
 					})]
 				}), /* @__PURE__ */ (0, F.jsx)("div", {
 					className: "col-9 p-4",
-					children: t.cards.length > 0 && /* @__PURE__ */ (0, F.jsx)(pT, {
-						cardIndex: r,
-						enableOrientation: e
+					children: n.cards.length > 0 && /* @__PURE__ */ (0, F.jsx)(pT, {
+						cardIndex: i,
+						enableOrientation: e,
+						enableTextOnly: t
 					})
 				})]
 			})

@@ -1,6 +1,6 @@
 # Card Carousel XBlock
 
-An Open edX Paragon based UI that renders a horizontally scrollable carousel of content cards. Built on top of Paragon's `CardCarousel`, it supports four distinct card types and adapts each card's layout based on that card's orientation.
+An Open edX Paragon based UI that renders a horizontally scrollable carousel of content cards. Built on top of Paragon's `CardCarousel`, it supports five distinct card types and adapts each card's layout based on that card's orientation.
 
 ## Card Types
 
@@ -10,6 +10,7 @@ An Open edX Paragon based UI that renders a horizontally scrollable carousel of 
 | `CONTENT_HIGHLIGHT` | Highlighted panel with title, subtitle, and description |
 | `RICH_LIST`         | List of icon + title + description items                |
 | `HOVER_LIST`        | Interactive list that reveals extra content on hover    |
+| `TEXT_ONLY`         | None; the text and button are centered in the card      |
 
 ## Layouts
 

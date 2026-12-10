@@ -16,7 +16,8 @@ export type CardType =
   | 'IMAGE'
   | 'CONTENT_HIGHLIGHT'
   | 'RICH_LIST'
-  | 'HOVER_LIST';
+  | 'HOVER_LIST'
+  | 'TEXT_ONLY';
 
 /**
  * Model that defines the primary and secondary content of a card.
@@ -34,6 +35,7 @@ export interface CardData {
     | ImageData
     | RichListData
     | ContentHighlightData
+    | TextOnlyData
     | null;
 }
 /**
@@ -86,6 +88,13 @@ export interface ContentHighlightData {
   title: string;
   subtitle: string;
   description: string;
+}
+/**
+ * Marks a card that shows only its primary content, centered, without any
+ * supporting content.
+ */
+export interface TextOnlyData {
+  kind: 'TEXT_ONLY';
 }
 
 /*

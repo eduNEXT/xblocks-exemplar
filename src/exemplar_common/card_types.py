@@ -30,6 +30,7 @@ class CardType(StrEnum):
     CONTENT_HIGHLIGHT = "CONTENT_HIGHLIGHT"
     RICH_LIST = "RICH_LIST"
     HOVER_LIST = "HOVER_LIST"
+    TEXT_ONLY = "TEXT_ONLY"
 
 
 class ContentHighlightData(BaseModel):
@@ -119,6 +120,21 @@ class ImageData(BaseModel):
         return self.altText
 
 
+class TextOnlyData(BaseModel):
+    """
+    Marks a card that shows only its primary content, centered, without any
+    supporting content.
+    """
+
+    # Required (no default): the model has no other fields, so an implicit
+    # kind would make any malformed dict validate as a text-only card.
+    kind: Literal[CardType.TEXT_ONLY]
+
+    def searchable_text(self) -> str:
+        """There is no supporting content to index."""
+        return ""
+
+
 class CardData(BaseModel):
     """
     Model that defines the primary and secondary content of a card.
@@ -149,7 +165,7 @@ class CardData(BaseModel):
 
     # Secondary content that's presented in the card.
     secondaryContent: Optional[
-        HoverListData | ImageData | RichListData | ContentHighlightData
+        HoverListData | ImageData | RichListData | ContentHighlightData | TextOnlyData
     ]
 
     def searchable_text(self) -> str:

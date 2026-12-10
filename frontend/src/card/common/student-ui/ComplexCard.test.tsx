@@ -55,6 +55,47 @@ describe('ComplexCard — IMAGE type', () => {
   });
 });
 
+describe('ComplexCard — TEXT_ONLY type', () => {
+  it('renders only the primary content with the text-only style', () => {
+    const { container } = render(
+      <ComplexCard
+        orientation="HORIZONTAL"
+        data={{
+          name: 'text card',
+          id: 1,
+          title: 'Only text',
+          description: 'Centered body',
+          ctaLabel: 'Go',
+          ctaLink: 'https://example.com',
+          secondaryContent: { kind: 'TEXT_ONLY' },
+        }}
+      />,
+    );
+    expect(
+      container.querySelector('.complex-card--text-only'),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelector('.complex-card-layout'),
+    ).not.toBeInTheDocument();
+    expect(container.querySelector('img')).not.toBeInTheDocument();
+    expect(screen.getByText('Only text')).toBeInTheDocument();
+    expect(screen.getByText('Centered body')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Go' })).toBeInTheDocument();
+  });
+
+  it('does not use the text-only style for other card types', () => {
+    const { container } = render(
+      <ComplexCard
+        orientation="HORIZONTAL"
+        data={{ name: 'plain', id: 1, title: 'Plain', secondaryContent: null }}
+      />,
+    );
+    expect(
+      container.querySelector('.complex-card--text-only'),
+    ).not.toBeInTheDocument();
+  });
+});
+
 describe('ComplexCard — CONTENT_HIGHLIGHT type', () => {
   it('renders the ContentHighlight component', () => {
     render(

@@ -43,7 +43,7 @@ function StudioUI({ initData }: StudioUIProps) {
     >
       <StudioForm
         id="card-carousel-studio-tabs"
-        contentTab={<CarouselEditor enableCardOrientation />}
+        contentTab={<CarouselEditor enableCardOrientation enableTextOnly />}
         settingsTab={<SettingsForm />}
       />
     </Formik>

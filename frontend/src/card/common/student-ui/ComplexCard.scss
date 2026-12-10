@@ -187,6 +187,40 @@
   .complex-card-cta-button {
     padding-inline: var(--ccblk-card-button-padding-inline, 32px);
   }
+
+  // Text-only cards center their text horizontally and vertically in the
+  // whole card.
+  &.complex-card--text-only {
+    .complex-card-body {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .pgn__card-header {
+      justify-content: center;
+
+      // Paragon sets `text-align: start` on these elements directly.
+      .pgn__card-header-content,
+      .pgn__card-header-title-md,
+      .pgn__card-header-subtitle-md {
+        text-align: center;
+      }
+    }
+
+    // Paragon sections grow to fill the body, which keeps the content at the
+    // top; they must keep their own height for the body to center them.
+    .complex-card-body .pgn__card-section {
+      flex-grow: 0;
+      text-align: center;
+    }
+
+    .complex-card-cta-section {
+      justify-content: center;
+    }
+  }
 }
 
 .content-highlight {
