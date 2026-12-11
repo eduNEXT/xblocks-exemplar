@@ -2,6 +2,8 @@ import { CardCarousel } from '@openedx/paragon';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import { type InitData } from '@/card/card-carousel/types';
 import ComplexCard from '@/card/common/student-ui/ComplexCard';
+import CarouselNavigation from './CarouselNavigation';
+import CarouselCardCountContext from './CarouselCardCountContext';
 
 interface StudentUIProps {
   runtime: XBlockRuntime;
@@ -27,22 +29,25 @@ function StudentUI({
   return (
     <div className="card-carousel-xblock" style={{ backgroundColor }}>
       <div className="card-carousel-container">
-        <CardCarousel
-          ariaLabel={displayName}
-          title={displayName ? <h3>{displayName}</h3> : ''}
-          canScrollHorizontal={true}
-          disableOpacityMasks={true}
-          columnSizes={columnSizes}
-        >
-          {cards.map((c, i) => (
-            <ComplexCard
-              orientation={c.orientation}
-              data={c}
-              position={disableNumbering ? '' : `${i + 1} / ${cards.length}`}
-              key={i}
-            />
-          ))}
-        </CardCarousel>
+        <CarouselCardCountContext.Provider value={cards.length}>
+          <CardCarousel
+            ariaLabel={displayName}
+            title={displayName ? <h3>{displayName}</h3> : ''}
+            canScrollHorizontal={true}
+            disableOpacityMasks={true}
+            columnSizes={columnSizes}
+            CardCarouselControls={CarouselNavigation}
+          >
+            {cards.map((c, i) => (
+              <ComplexCard
+                orientation={c.orientation}
+                data={c}
+                position={disableNumbering ? '' : `${i + 1} / ${cards.length}`}
+                key={i}
+              />
+            ))}
+          </CardCarousel>
+        </CarouselCardCountContext.Provider>
       </div>
     </div>
   );

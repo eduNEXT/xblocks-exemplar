@@ -46,7 +46,7 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 	bsPrefix: r,
 	...i,
 	ref: a
-})), ee = (e) => /*#__PURE__*/ _.createElement("svg", {
+})), D = (e) => /*#__PURE__*/ _.createElement("svg", {
 	width: 24,
 	height: 24,
 	viewBox: "0 0 24 24",
@@ -56,7 +56,7 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 }, /*#__PURE__*/ _.createElement("path", {
 	d: "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z",
 	fill: "currentColor"
-})), te = (e) => /*#__PURE__*/ _.createElement("svg", {
+})), ee = (e) => /*#__PURE__*/ _.createElement("svg", {
 	width: 24,
 	height: 24,
 	viewBox: "0 0 24 24",
@@ -66,7 +66,7 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 }, /*#__PURE__*/ _.createElement("path", {
 	d: "m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8Z",
 	fill: "currentColor"
-})), ne = "pgn__overflow-scroll-item", re = (e) => e?.offsetLeft || 0, ie = ({ overflowRef: e, activeChildElementIndex: t, childrenElements: n, scrollAnimationBehavior: r = "smooth", onScrollPrevious: i, onScrollNext: a, onChangeOffset: o, currentOffset: s, offset: c, offsetType: l = "percentage" }) => {
+})), te = "pgn__overflow-scroll-item", ne = (e) => e?.offsetLeft || 0, re = ({ overflowRef: e, activeChildElementIndex: t, childrenElements: n, scrollAnimationBehavior: r = "smooth", onScrollPrevious: i, onScrollNext: a, onChangeOffset: o, currentOffset: s, offset: c, offsetType: l = "percentage" }) => {
 	let u = (0, _.useCallback)((e, t, n) => {
 		let r = parseInt(e, 10);
 		return t === "percentage" ? Math.round(r / 100 * n) : r;
@@ -74,7 +74,7 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 	return {
 		scrollToPrevious: (0, _.useCallback)(() => {
 			if (!e) return;
-			let a = (e) => e <= 0 ? n[0] : n[e], d = t - 1, f = re(a(d));
+			let a = (e) => e <= 0 ? n[0] : n[e], d = t - 1, f = ne(a(d));
 			if (c) {
 				let t = e.scrollWidth - e.clientWidth;
 				f = s - u(c, l, t), o && o(f < 0 ? 0 : f);
@@ -97,7 +97,7 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 		]),
 		scrollToNext: (0, _.useCallback)(() => {
 			if (!e) return;
-			let i = n.length - 1, d = t + 1, f = d >= i, p = re(f ? n[i] : n[d]);
+			let i = n.length - 1, d = t + 1, f = d >= i, p = ne(f ? n[i] : n[d]);
 			if (c) {
 				let t = e.scrollWidth - e.clientWidth;
 				p = s + u(c, l, t), o && o(p > t ? t : p);
@@ -119,17 +119,17 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 			o
 		])
 	};
-}, ae = "pgn__overflow-scroll-overflow-container", oe = "linear-gradient(to right, var(--pgn-color-overflow-scroll-opacity-mask-transparent) 0%, black 10%", se = "linear-gradient(to right, black 90%, var(--pgn-color-overflow-scroll-opacity-mask-transparent) 100%", ce = "linear-gradient(to right, var(--pgn-color-overflow-scroll-opacity-mask-transparent) 0%, black 10%, black 90%, var(--pgn-color-overflow-scroll-opacity-mask-transparent) 100%)", le = ({ overflowRef: e, hasInteractiveChildren: t, disableScroll: n, disableOpacityMasks: r, isScrolledToStart: i, isScrolledToEnd: a }) => {
+}, ie = "pgn__overflow-scroll-overflow-container", ae = "linear-gradient(to right, var(--pgn-color-overflow-scroll-opacity-mask-transparent) 0%, black 10%", oe = "linear-gradient(to right, black 90%, var(--pgn-color-overflow-scroll-opacity-mask-transparent) 100%", se = "linear-gradient(to right, var(--pgn-color-overflow-scroll-opacity-mask-transparent) 0%, black 10%, black 90%, var(--pgn-color-overflow-scroll-opacity-mask-transparent) 100%)", ce = ({ overflowRef: e, hasInteractiveChildren: t, disableScroll: n, disableOpacityMasks: r, isScrolledToStart: i, isScrolledToEnd: a }) => {
 	(0, _.useEffect)(() => {
 		if (!e) return;
 		t && e.tabIndex !== "-1" && (e.tabIndex = "-1"), !t && e.tabIndex !== "0" && (e.tabIndex = "0");
 		let o = globalThis.getComputedStyle(e), s = o.getPropertyValue("position"), c = o.getPropertyValue("overflow-x");
-		if (e.classList.contains("pgn__overflow-scroll-overflow-container") || e.classList.add(ae), s !== "relative" && (e.style.position = "relative"), n && c !== "hidden" && (e.style.overflowX = "hidden"), !n && c !== "scroll" && (e.style.overflowX = "scroll"), r) e.style.removeProperty("mask-image"), e.style.removeProperty("webkit-mask-image");
+		if (e.classList.contains("pgn__overflow-scroll-overflow-container") || e.classList.add(ie), s !== "relative" && (e.style.position = "relative"), n && c !== "hidden" && (e.style.overflowX = "hidden"), !n && c !== "scroll" && (e.style.overflowX = "scroll"), r) e.style.removeProperty("mask-image"), e.style.removeProperty("webkit-mask-image");
 		else {
 			let t = (() => {
-				if (i && !a) return se;
-				if (!i && a) return oe;
-				if (!i && !a) return ce;
+				if (i && !a) return oe;
+				if (!i && a) return ae;
+				if (!i && !a) return se;
 			})();
 			t ? (e.style.maskImage = t, e.style.webkitMaskImage = t) : (e.style.removeProperty("mask-image"), e.style.removeProperty("webkit-mask-image"));
 		}
@@ -141,12 +141,12 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 		i,
 		a
 	]);
-}, D = (e) => e ? Math.abs(Math.round(e.scrollLeft)) : 0, ue = ({ overflowRef: e, childrenElements: t, activeChildElementIndex: n, onActiveChildElementIndexChange: r, disableScroll: i, onOverflowElementScrollLeftChange: a }) => {
+}, O = (e) => e ? Math.abs(Math.round(e.scrollLeft)) : 0, le = ({ overflowRef: e, childrenElements: t, activeChildElementIndex: n, onActiveChildElementIndexChange: r, disableScroll: i, onOverflowElementScrollLeftChange: a }) => {
 	let [o, s] = (0, _.useState)(!1), [c, l] = (0, _.useState)(0), u = (0, _.useCallback)(({ isScrollingLeft: i }) => {
 		let a = (e) => i ? e.offsetLeft : e.offsetLeft + e.offsetWidth;
 		for (let i = 0; i < t.length; i++) {
 			let o = t[i];
-			if (a(o) > D(e)) {
+			if (a(o) > O(e)) {
 				i !== n && r(i);
 				break;
 			}
@@ -177,7 +177,7 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 		t,
 		r
 	]), p = (0, _.useCallback)(() => {
-		let t = D(e);
+		let t = O(e);
 		a(t), o && (u({ isScrollingLeft: t < c }), l(t));
 	}, [
 		o,
@@ -186,13 +186,13 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 		c,
 		a
 	]), m = (0, _.useCallback)(() => {
-		let t = D(e);
+		let t = O(e);
 		l(t), s(!0);
 	}, [e]), h = (0, _.useCallback)(() => {
 		s(!1);
 	}, []), g = (0, _.useCallback)((t) => {
 		if (t.key === "ArrowLeft" || t.key === "ArrowRight") {
-			let t = D(e);
+			let t = O(e);
 			l(t);
 		}
 	}, [e]), v = (0, _.useCallback)((t) => {
@@ -233,23 +233,23 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 		isOverflowElementMouseDown: o,
 		previousOverflowScrollLeft: c
 	};
-}, O = ({ element: e, childQuerySelector: t }) => {
+}, k = ({ element: e, childQuerySelector: t }) => {
 	if (!e) return [];
 	let n = t || ".pgn__overflow-scroll-item", r = [...e.querySelectorAll(n)];
 	return r.length, r;
-}, de = ({ overflowRef: e, childQuerySelector: t, onScrollPrevious: n, onScrollNext: r, hasInteractiveChildren: i = !1, disableScroll: a = !1, disableOpacityMasks: o = !1, scrollAnimationBehavior: s = "smooth", offset: c, offsetType: l = "percentage" }) => {
-	let [u, d] = (0, _.useState)(0), [f, p] = (0, _.useState)(!0), [m, h] = (0, _.useState)(!0), [g, v] = (0, _.useState)(0), y = O({
+}, ue = ({ overflowRef: e, childQuerySelector: t, onScrollPrevious: n, onScrollNext: r, hasInteractiveChildren: i = !1, disableScroll: a = !1, disableOpacityMasks: o = !1, scrollAnimationBehavior: s = "smooth", offset: c, offsetType: l = "percentage" }) => {
+	let [u, d] = (0, _.useState)(0), [f, p] = (0, _.useState)(!0), [m, h] = (0, _.useState)(!0), [g, v] = (0, _.useState)(0), y = k({
 		element: e,
 		childQuerySelector: t
 	});
 	(0, _.useEffect)(() => {
 		if (!e) return;
-		let n = O({
+		let n = k({
 			element: e,
 			childQuerySelector: t
 		}).reduce((e, t) => e + t.offsetWidth, 0), r = Math.max(y[0]?.offsetLeft, 0);
 		p(g <= r);
-		let i = D(e), a = n > e.getBoundingClientRect().width || !1, o = i >= e.scrollWidth - e.clientWidth;
+		let i = O(e), a = n > e.getBoundingClientRect().width || !1, o = i >= e.scrollWidth - e.clientWidth;
 		h(!(a && !o));
 	}, [
 		e,
@@ -260,7 +260,7 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 		y
 	]);
 	let [b, x] = (0, _.useState)(0);
-	ue({
+	le({
 		overflowRef: e,
 		childrenElements: y,
 		activeChildElementIndex: b,
@@ -271,7 +271,7 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 		onOverflowElementScrollLeftChange: (0, _.useCallback)((e) => {
 			v(e);
 		}, [])
-	}), le({
+	}), ce({
 		overflowRef: e,
 		hasInteractiveChildren: i,
 		disableScroll: a,
@@ -279,7 +279,7 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 		isScrolledToStart: f,
 		isScrolledToEnd: m
 	});
-	let { scrollToPrevious: S, scrollToNext: C } = ie({
+	let { scrollToPrevious: S, scrollToNext: C } = re({
 		overflowRef: e,
 		activeChildElementIndex: b,
 		childrenElements: y,
@@ -302,15 +302,15 @@ var E = /*#__PURE__*/ _.forwardRef(({ as: e = "span", variant: t = "primary", pi
 		isScrolledToEnd: m,
 		activeChildElementIndex: b
 	};
-}, k = (e) => (0, _.useMemo)(() => _.Children.map(_.Children.toArray(e), (e) => (0, _.cloneElement)(e, { className: (0, g.default)(ne, e.props.className) })), [e]), A = /*#__PURE__*/ (0, _.createContext)();
+}, A = (e) => (0, _.useMemo)(() => _.Children.map(_.Children.toArray(e), (e) => (0, _.cloneElement)(e, { className: (0, g.default)(te, e.props.className) })), [e]), j = /*#__PURE__*/ (0, _.createContext)();
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/OverflowScroll/OverflowScrollItems.js
-function j({ children: e }) {
-	return k(e);
+function de({ children: e }) {
+	return A(e);
 }
-j.propTypes = { children: x.default.node.isRequired };
+de.propTypes = { children: x.default.node.isRequired };
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/OverflowScroll/OverflowScroll.js
 function M({ ariaLabel: e, children: t, childQuerySelector: n, hasInteractiveChildren: r, disableScroll: i, disableOpacityMasks: a, onScrollPrevious: o, onScrollNext: s, offset: c, offsetType: l }) {
-	let [u, d] = (0, _.useState)(), { isScrolledToStart: f, isScrolledToEnd: p, scrollToPrevious: m, scrollToNext: h } = de({
+	let [u, d] = (0, _.useState)(), { isScrolledToStart: f, isScrolledToEnd: p, scrollToPrevious: m, scrollToNext: h } = ue({
 		childQuerySelector: n,
 		hasInteractiveChildren: r,
 		disableScroll: i,
@@ -339,9 +339,9 @@ function M({ ariaLabel: e, children: t, childQuerySelector: n, hasInteractiveChi
 		className: "pgn__overflow-scroll",
 		role: "region",
 		"aria-label": e
-	}, /*#__PURE__*/ _.createElement(A.Provider, { value: g }, t));
+	}, /*#__PURE__*/ _.createElement(j.Provider, { value: g }, t));
 }
-M.Items = j, M.propTypes = {
+M.Items = de, M.propTypes = {
 	ariaLabel: x.default.string.isRequired,
 	children: x.default.node.isRequired,
 	childQuerySelector: x.default.string,
@@ -403,37 +403,37 @@ function fe(e, t, n) {
 	return r;
 }
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Card/CardBody.js
-var P = /*#__PURE__*/ _.forwardRef(({ className: e, children: t, ...n }, r) => /*#__PURE__*/ _.createElement("div", {
+var pe = /*#__PURE__*/ _.forwardRef(({ className: e, children: t, ...n }, r) => /*#__PURE__*/ _.createElement("div", {
 	className: (0, g.default)("pgn__card-body", e),
 	ref: r,
 	...n
-}, t)), F = "card", I = /*#__PURE__*/ _.forwardRef(({ prefix: e, className: t, bgColor: n, textColor: r, borderColor: i, hasBody: a = !1, children: o, as: s = "div", ...c }, l) => {
-	let u = (0, g.default)(t, e ? `${e}-${F}` : F, n && `bg-${n}`, r && `text-${r}`, i && `border-${i}`);
+}, t)), P = "card", F = /*#__PURE__*/ _.forwardRef(({ prefix: e, className: t, bgColor: n, textColor: r, borderColor: i, hasBody: a = !1, children: o, as: s = "div", ...c }, l) => {
+	let u = (0, g.default)(t, e ? `${e}-${P}` : P, n && `bg-${n}`, r && `text-${r}`, i && `border-${i}`);
 	return /*#__PURE__*/ _.createElement(s, {
 		ref: l,
 		...c,
 		className: u
-	}, a ? /*#__PURE__*/ _.createElement(P, null, o) : o);
-}), L = /*#__PURE__*/ (0, _.createContext)({
+	}, a ? /*#__PURE__*/ _.createElement(pe, null, o) : o);
+}), I = /*#__PURE__*/ (0, _.createContext)({
 	orientation: "vertical",
 	isLoading: !1,
 	variant: "light"
 });
-function pe({ orientation: e = "vertical", children: t, isLoading: n = !1, variant: r = "light" }) {
-	return /*#__PURE__*/ _.createElement(L.Provider, { value: {
+function me({ orientation: e = "vertical", children: t, isLoading: n = !1, variant: r = "light" }) {
+	return /*#__PURE__*/ _.createElement(I.Provider, { value: {
 		orientation: e,
 		isLoading: n,
 		variant: r
 	} }, t);
 }
 // node_modules/.pnpm/react-loading-skeleton@3.5.0_react@18.3.1/node_modules/react-loading-skeleton/dist/index.js
-var me = _.createContext({}), R = !0;
-function he({ baseColor: e, highlightColor: t, width: n, height: r, borderRadius: i, circle: a, direction: o, duration: s, enableAnimation: c = R, customHighlightBackground: l }) {
+var he = _.createContext({}), L = !0;
+function ge({ baseColor: e, highlightColor: t, width: n, height: r, borderRadius: i, circle: a, direction: o, duration: s, enableAnimation: c = L, customHighlightBackground: l }) {
 	let u = {};
 	return o === "rtl" && (u["--animation-direction"] = "reverse"), typeof s == "number" && (u["--animation-duration"] = `${s}s`), c || (u["--pseudo-element-display"] = "none"), (typeof n == "string" || typeof n == "number") && (u.width = n), (typeof r == "string" || typeof r == "number") && (u.height = r), (typeof i == "string" || typeof i == "number") && (u.borderRadius = i), a && (u.borderRadius = "50%"), e !== void 0 && (u["--base-color"] = e), t !== void 0 && (u["--highlight-color"] = t), typeof l == "string" && (u["--custom-highlight-background"] = l), u;
 }
-function z({ count: e = 1, wrapper: t, className: n, containerClassName: r, containerTestId: i, circle: a = !1, style: o, ...s }) {
-	let c = _.useContext(me), l = { ...s };
+function R({ count: e = 1, wrapper: t, className: n, containerClassName: r, containerTestId: i, circle: a = !1, style: o, ...s }) {
+	let c = _.useContext(he), l = { ...s };
 	for (let [e, t] of Object.entries(s)) t === void 0 && delete l[e];
 	let u = {
 		...c,
@@ -441,7 +441,7 @@ function z({ count: e = 1, wrapper: t, className: n, containerClassName: r, cont
 		circle: a
 	}, d = {
 		...o,
-		...he(u)
+		...ge(u)
 	}, f = "react-loading-skeleton";
 	n && (f += ` ${n}`);
 	let p = u.inline ?? !1, m = [], h = Math.ceil(e);
@@ -465,12 +465,12 @@ function z({ count: e = 1, wrapper: t, className: n, containerClassName: r, cont
 		className: r,
 		"data-testid": i,
 		"aria-live": "polite",
-		"aria-busy": u.enableAnimation ?? R
+		"aria-busy": u.enableAnimation ?? L
 	}, t ? m.map((e, n) => _.createElement(t, { key: n }, e)) : m);
 }
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Card/CardHeader.js
-var ge = 20, B = /*#__PURE__*/ _.forwardRef(({ actions: e, className: t, size: n, subtitle: r, title: i, skeletonHeight: a, skeletonWidth: o }, s) => {
-	let { isLoading: c } = (0, _.useContext)(L), l = (0, _.useCallback)((e) => {
+var _e = 20, z = /*#__PURE__*/ _.forwardRef(({ actions: e, className: t, size: n, subtitle: r, title: i, skeletonHeight: a, skeletonWidth: o }, s) => {
+	let { isLoading: c } = (0, _.useContext)(I), l = (0, _.useCallback)((e) => {
 		if (/*#__PURE__*/ _.isValidElement(e)) {
 			let { children: t } = e.props, r = {
 				size: n,
@@ -480,7 +480,7 @@ var ge = 20, B = /*#__PURE__*/ _.forwardRef(({ actions: e, className: t, size: n
 		}
 		return e;
 	}, [n]);
-	return c ? /*#__PURE__*/ _.createElement("div", { className: (0, g.default)("pgn__card-header", t) }, /*#__PURE__*/ _.createElement(z, {
+	return c ? /*#__PURE__*/ _.createElement("div", { className: (0, g.default)("pgn__card-header", t) }, /*#__PURE__*/ _.createElement(R, {
 		containerClassName: "pgn__card-header-loader",
 		height: a,
 		width: o
@@ -489,7 +489,7 @@ var ge = 20, B = /*#__PURE__*/ _.forwardRef(({ actions: e, className: t, size: n
 		ref: s
 	}, /*#__PURE__*/ _.createElement("div", { className: "pgn__card-header-content" }, i && /*#__PURE__*/ _.createElement("div", { className: `pgn__card-header-title-${n}` }, i), r && /*#__PURE__*/ _.createElement("div", { className: `pgn__card-header-subtitle-${n}` }, r)), e && /*#__PURE__*/ _.createElement("div", { className: "pgn__card-header-actions" }, n === "md" ? e : l(e)));
 });
-B.propTypes = {
+z.propTypes = {
 	actions: x.default.node,
 	className: x.default.string,
 	title: x.default.node,
@@ -497,23 +497,23 @@ B.propTypes = {
 	subtitle: x.default.node,
 	skeletonHeight: x.default.number,
 	skeletonWidth: x.default.number
-}, B.defaultProps = {
+}, z.defaultProps = {
 	actions: null,
 	className: null,
 	size: "md",
 	title: null,
 	subtitle: null,
-	skeletonHeight: ge,
+	skeletonHeight: _e,
 	skeletonWidth: null
 };
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Card/CardDivider.js
-var _e = /*#__PURE__*/ (0, _.forwardRef)(({ className: e, ...t }, n) => /*#__PURE__*/ _.createElement("div", {
+var ve = /*#__PURE__*/ (0, _.forwardRef)(({ className: e, ...t }, n) => /*#__PURE__*/ _.createElement("div", {
 	className: (0, g.default)("pgn__card-divider", e),
 	ref: n,
 	...t
-})), ve = 100, V = /*#__PURE__*/ _.forwardRef(({ className: e, children: t, title: n, actions: r, muted: i, skeletonHeight: a, skeletonWidth: o }, s) => {
-	let { isLoading: c } = (0, _.useContext)(L);
-	return c ? /*#__PURE__*/ _.createElement("div", { className: (0, g.default)("pgn__card-section", e, { "is-muted": i }) }, /*#__PURE__*/ _.createElement(z, {
+})), ye = 100, B = /*#__PURE__*/ _.forwardRef(({ className: e, children: t, title: n, actions: r, muted: i, skeletonHeight: a, skeletonWidth: o }, s) => {
+	let { isLoading: c } = (0, _.useContext)(I);
+	return c ? /*#__PURE__*/ _.createElement("div", { className: (0, g.default)("pgn__card-section", e, { "is-muted": i }) }, /*#__PURE__*/ _.createElement(R, {
 		containerClassName: "pgn__card-section-loader",
 		height: a,
 		width: o
@@ -522,7 +522,7 @@ var _e = /*#__PURE__*/ (0, _.forwardRef)(({ className: e, ...t }, n) => /*#__PUR
 		ref: s
 	}, n && /*#__PURE__*/ _.createElement("div", { className: "pgn__card-section-title" }, n), t, r && /*#__PURE__*/ _.createElement("div", { className: "pgn__card-section-actions" }, r));
 });
-V.propTypes = {
+B.propTypes = {
 	className: x.default.string,
 	children: x.default.node,
 	title: x.default.node,
@@ -530,19 +530,19 @@ V.propTypes = {
 	muted: x.default.bool,
 	skeletonHeight: x.default.number,
 	skeletonWidth: x.default.number
-}, V.defaultProps = {
+}, B.defaultProps = {
 	children: null,
 	className: void 0,
 	title: void 0,
 	actions: void 0,
 	muted: !1,
-	skeletonHeight: ve,
+	skeletonHeight: ye,
 	skeletonWidth: void 0
 };
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Card/CardFooter.js
-var ye = 18, H = /*#__PURE__*/ _.forwardRef(({ children: e, className: t, isStacked: n, textElement: r, skeletonHeight: i, skeletonWidth: a, orientation: o }, s) => {
-	let { orientation: c, isLoading: l } = (0, _.useContext)(L), u = o || c, d = `pgn__card-footer ${u}${n ? "-stacked" : ""}`, f = `pgn__card-footer-text ${u}${n ? "-stacked" : ""}`;
-	return l ? /*#__PURE__*/ _.createElement("div", { className: (0, g.default)(t, d) }, /*#__PURE__*/ _.createElement(z, {
+var be = 18, V = /*#__PURE__*/ _.forwardRef(({ children: e, className: t, isStacked: n, textElement: r, skeletonHeight: i, skeletonWidth: a, orientation: o }, s) => {
+	let { orientation: c, isLoading: l } = (0, _.useContext)(I), u = o || c, d = `pgn__card-footer ${u}${n ? "-stacked" : ""}`, f = `pgn__card-footer-text ${u}${n ? "-stacked" : ""}`;
+	return l ? /*#__PURE__*/ _.createElement("div", { className: (0, g.default)(t, d) }, /*#__PURE__*/ _.createElement(R, {
 		containerClassName: "pgn__card-footer-loader",
 		height: i,
 		width: a
@@ -551,7 +551,7 @@ var ye = 18, H = /*#__PURE__*/ _.forwardRef(({ children: e, className: t, isStac
 		ref: s
 	}, r && /*#__PURE__*/ _.createElement("div", { className: f }, r), e);
 });
-H.propTypes = {
+V.propTypes = {
 	children: x.default.node,
 	className: x.default.string,
 	textElement: x.default.node,
@@ -559,22 +559,22 @@ H.propTypes = {
 	orientation: x.default.oneOf(["horizontal", "vertical"]),
 	skeletonHeight: x.default.number,
 	skeletonWidth: x.default.number
-}, H.defaultProps = {
+}, V.defaultProps = {
 	children: null,
 	className: void 0,
 	textElement: void 0,
 	isStacked: !1,
 	orientation: void 0,
-	skeletonHeight: ye,
+	skeletonHeight: be,
 	skeletonWidth: void 0
 };
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Card/CardFallbackDefaultImage.js
-var be = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAACMCAYAAAB/AhJnAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAH6SURBVHgB7dRBEYBADACxwuDf5j0QUXywiYhc7zk7APzd3gNAgvABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIp4BaNpp2Q/3/wfPkGyXOQAAAABJRU5ErkJggg==", xe = 140, Se = 41, U = /*#__PURE__*/ _.forwardRef(({ src: e, fallbackSrc: t, srcAlt: n, logoSrc: r, fallbackLogoSrc: i, logoAlt: a, skeletonHeight: o, skeletonWidth: s, logoSkeleton: c, logoSkeletonHeight: l, logoSkeletonWidth: u, className: d, imageLoadingType: f, skeletonDuringImageLoad: p }, m) => {
-	let { orientation: h, isLoading: v } = (0, _.useContext)(L), [y, b] = (0, _.useState)(!1), [x, S] = (0, _.useState)(!1), C = `pgn__card-wrapper-image-cap ${h}`, w = () => /*#__PURE__*/ _.createElement(z, {
+var H = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAACMCAYAAAB/AhJnAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAH6SURBVHgB7dRBEYBADACxwuDf5j0QUXywiYhc7zk7APzd3gNAgvABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIp4BaNpp2Q/3/wfPkGyXOQAAAABJRU5ErkJggg==", xe = 140, Se = 41, U = /*#__PURE__*/ _.forwardRef(({ src: e, fallbackSrc: t, srcAlt: n, logoSrc: r, fallbackLogoSrc: i, logoAlt: a, skeletonHeight: o, skeletonWidth: s, logoSkeleton: c, logoSkeletonHeight: l, logoSkeletonWidth: u, className: d, imageLoadingType: f, skeletonDuringImageLoad: p }, m) => {
+	let { orientation: h, isLoading: v } = (0, _.useContext)(I), [y, b] = (0, _.useState)(!1), [x, S] = (0, _.useState)(!1), C = `pgn__card-wrapper-image-cap ${h}`, w = () => /*#__PURE__*/ _.createElement(R, {
 		containerClassName: "pgn__card-image-cap-loader",
 		height: h === "horizontal" ? "100%" : o,
 		width: s
-	}), T = () => /*#__PURE__*/ _.createElement(z, {
+	}), T = () => /*#__PURE__*/ _.createElement(R, {
 		containerClassName: "pgn__card-logo-cap",
 		height: l,
 		width: u
@@ -585,7 +585,7 @@ var be = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAACMCAYAAAB/AhJnAAAA
 	}, w(), c && T());
 	let E = (e, t, n) => {
 		let { currentTarget: r } = e;
-		!t || r.src.endsWith(t) ? n === "imageCap" ? r.src = be : S(!1) : r.src = t;
+		!t || r.src.endsWith(t) ? n === "imageCap" ? r.src = H : S(!1) : r.src = t;
 	};
 	return /*#__PURE__*/ _.createElement("div", {
 		className: (0, g.default)(d, C),
@@ -623,7 +623,7 @@ U.propTypes = {
 	skeletonDuringImageLoad: x.default.bool
 }, U.defaultProps = {
 	src: void 0,
-	fallbackSrc: be,
+	fallbackSrc: H,
 	logoSrc: void 0,
 	fallbackLogoSrc: void 0,
 	className: void 0,
@@ -639,12 +639,12 @@ U.propTypes = {
 };
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Card/CardStatus.js
 var W = /*#__PURE__*/ _.forwardRef(({ className: e, children: t, variant: n, icon: r, title: i, actions: a, ...o }, s) => {
-	let { isLoading: c } = (0, _.useContext)(L);
+	let { isLoading: c } = (0, _.useContext)(I);
 	return c ? /*#__PURE__*/ _.createElement("div", {
 		className: (0, g.default)("pgn__card-status", e),
 		"data-testid": "card-status-skeleton",
 		ref: s
-	}, /*#__PURE__*/ _.createElement(z, null)) : /*#__PURE__*/ _.createElement("div", {
+	}, /*#__PURE__*/ _.createElement(R, null)) : /*#__PURE__*/ _.createElement("div", {
 		className: (0, g.default)("pgn__card-status", `pgn__card-status__${n}`, e),
 		ref: s,
 		...o
@@ -681,7 +681,7 @@ var G = /*#__PURE__*/ _.forwardRef(({ className: e, children: t, columnSizes: r,
 		t,
 		r,
 		s
-	]), u = k(l), d = (0, _.useMemo)(() => o ? u : l, [
+	]), u = A(l), d = (0, _.useMemo)(() => o ? u : l, [
 		o,
 		u,
 		l
@@ -721,7 +721,7 @@ G.propTypes = {
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Card/CardCarousel/CardCarouselProvider.js
 var K = /*#__PURE__*/ (0, _.createContext)();
 function q({ columnSizes: e, hasInteractiveChildren: t, canScrollHorizontal: n, children: r, CardCarouselControls: i }) {
-	let { overflowRef: a, setOverflowRef: o, isScrolledToStart: s, isScrolledToEnd: c, scrollToPrevious: l, scrollToNext: u } = (0, _.useContext)(A), d = (0, _.useMemo)(() => ({
+	let { overflowRef: a, setOverflowRef: o, isScrolledToStart: s, isScrolledToEnd: c, scrollToPrevious: l, scrollToNext: u } = (0, _.useContext)(j), d = (0, _.useMemo)(() => ({
 		overflowRef: a,
 		setOverflowRef: o,
 		columnSizes: e,
@@ -799,13 +799,13 @@ function Ee() {
 		gap: 1
 	}, /*#__PURE__*/ _.createElement(d, {
 		disabled: e,
-		src: ee,
+		src: D,
 		iconAs: f,
 		alt: i.formatMessage(Te.scrollToPrevious),
 		onClick: n
 	}), /*#__PURE__*/ _.createElement(d, {
 		disabled: t,
-		src: te,
+		src: ee,
 		iconAs: f,
 		alt: i.formatMessage(Te.scrollToNext),
 		onClick: r
@@ -895,11 +895,11 @@ var Ae = [
 	"muted"
 ], X = /*#__PURE__*/ _.forwardRef(({ orientation: e, isLoading: t, className: n, isClickable: r, muted: i, variant: a, ...o }, s) => {
 	let c = i ? "muted" : a;
-	return /*#__PURE__*/ _.createElement(pe, {
+	return /*#__PURE__*/ _.createElement(me, {
 		orientation: e,
 		isLoading: t,
 		variant: c
-	}, /*#__PURE__*/ _.createElement(I, {
+	}, /*#__PURE__*/ _.createElement(F, {
 		...o,
 		className: (0, g.default)(n, "pgn__card", {
 			horizontal: e === "horizontal",
@@ -918,7 +918,7 @@ X.propTypes = {
 	variant: x.default.oneOf(Ae),
 	muted: x.default.bool
 }, X.defaultProps = {
-	...I.defaultProps,
+	...F.defaultProps,
 	className: void 0,
 	orientation: "vertical",
 	isClickable: !1,
@@ -929,7 +929,7 @@ var Z = fe(X, "Card", { muted: {
 	deprType: N.REMOVED,
 	message: "Use \"variant\" prop instead, i.e. variant=\"muted\""
 } });
-Z.Status = W, Z.Header = B, Z.Divider = _e, Z.Section = V, Z.Footer = H, Z.ImageCap = U, Z.Context = L, Z.Body = P;
+Z.Status = W, Z.Header = z, Z.Divider = ve, Z.Section = B, Z.Footer = V, Z.ImageCap = U, Z.Context = I, Z.Body = pe;
 // src/card/common/student-ui/ContentHighlight.tsx
 var Q = r();
 function je({ title: e, subtitle: t, description: n, orientation: r }) {
@@ -952,7 +952,7 @@ function je({ title: e, subtitle: t, description: n, orientation: r }) {
 	});
 }
 // src/card/common/student-ui/MaterialIcon.tsx
-function $({ name: e, bg: t, fg: n, size: r }) {
+function Me({ name: e, bg: t, fg: n, size: r }) {
 	let i = `${r === "sm" ? "p-2" : "p-3"} ${t || "bg-secondary-500"} ${n || "text-light-100"} rounded-circle`, a = r === "sm" ? "2.5rem" : "3.5rem";
 	return /* @__PURE__ */ (0, Q.jsx)("div", {
 		className: i,
@@ -967,7 +967,7 @@ function $({ name: e, bg: t, fg: n, size: r }) {
 	});
 }
 // src/card/common/student-ui/RichList.tsx
-function Me({ items: e }) {
+function Ne({ items: e }) {
 	return /* @__PURE__ */ (0, Q.jsx)("div", {
 		className: "rich-list",
 		children: e.map((t, n) => /* @__PURE__ */ (0, Q.jsxs)("div", {
@@ -975,7 +975,7 @@ function Me({ items: e }) {
 			children: [/* @__PURE__ */ (0, Q.jsxs)(m, {
 				direction: "horizontal",
 				className: "rich-list-row",
-				children: [/* @__PURE__ */ (0, Q.jsx)($, { name: t.icon }), /* @__PURE__ */ (0, Q.jsxs)("div", {
+				children: [/* @__PURE__ */ (0, Q.jsx)(Me, { name: t.icon }), /* @__PURE__ */ (0, Q.jsxs)("div", {
 					className: "rich-list-content",
 					children: [/* @__PURE__ */ (0, Q.jsx)("h4", {
 						className: "rich-list-title",
@@ -990,7 +990,7 @@ function Me({ items: e }) {
 	});
 }
 // src/card/common/student-ui/HoverList.tsx
-function Ne({ items: e }) {
+function Pe({ items: e }) {
 	let [t, n] = (0, _.useState)(null);
 	return /* @__PURE__ */ (0, Q.jsx)("ol", {
 		className: "hover-list",
@@ -1014,7 +1014,7 @@ function Ne({ items: e }) {
 						visibility: "visible",
 						opacity: 1
 					} : {},
-					children: [e.icon && /* @__PURE__ */ (0, Q.jsx)($, {
+					children: [e.icon && /* @__PURE__ */ (0, Q.jsx)(Me, {
 						name: e.icon,
 						size: "sm",
 						fg: "text-primary-500",
@@ -1029,7 +1029,7 @@ function Ne({ items: e }) {
 	});
 }
 // src/card/common/student-ui/ComplexCard.tsx
-var Pe = ({ orientation: e, secondaryContent: t, children: n }) => {
+var Fe = ({ orientation: e, secondaryContent: t, children: n }) => {
 	let r = null;
 	switch (t?.kind) {
 		case "IMAGE": {
@@ -1046,7 +1046,7 @@ var Pe = ({ orientation: e, secondaryContent: t, children: n }) => {
 			});
 			break;
 		case "RICH_LIST":
-			r = /* @__PURE__ */ (0, Q.jsx)(Me, { ...t });
+			r = /* @__PURE__ */ (0, Q.jsx)(Ne, { ...t });
 			break;
 		default: return n;
 	}
@@ -1061,13 +1061,13 @@ var Pe = ({ orientation: e, secondaryContent: t, children: n }) => {
 		})]
 	});
 };
-function Fe({ orientation: e, data: t, position: n }) {
+function Ie({ orientation: e, data: t, position: n }) {
 	let r = t.secondaryContent?.kind === "IMAGE" ? t.secondaryContent : null, i = r?.useAsBackground ?? !1, a = i ? { "--ccblk-card-background-image": `url("${r?.location}")` } : void 0;
 	return /* @__PURE__ */ (0, Q.jsx)(Z, {
 		orientation: e.toLowerCase(),
 		className: "complex-card" + (i ? " complex-card--image-background" : ""),
 		style: a,
-		children: /* @__PURE__ */ (0, Q.jsx)(Pe, {
+		children: /* @__PURE__ */ (0, Q.jsx)(Fe, {
 			orientation: e,
 			secondaryContent: t.secondaryContent,
 			children: /* @__PURE__ */ (0, Q.jsxs)(Z.Body, {
@@ -1098,14 +1098,130 @@ function Fe({ orientation: e, data: t, position: n }) {
 							children: /* @__PURE__ */ (0, Q.jsx)("strong", { children: t.ctaLabel })
 						})
 					}),
-					t.secondaryContent?.kind === "HOVER_LIST" && /* @__PURE__ */ (0, Q.jsx)(Z.Section, { children: /* @__PURE__ */ (0, Q.jsx)(Ne, { ...t.secondaryContent }) })
+					t.secondaryContent?.kind === "HOVER_LIST" && /* @__PURE__ */ (0, Q.jsx)(Z.Section, { children: /* @__PURE__ */ (0, Q.jsx)(Pe, { ...t.secondaryContent }) })
 				]
 			})
 		})
 	});
 }
+// src/card/card-carousel/student-ui/CarouselCardCountContext.ts
+var Le = (0, _.createContext)(0), $ = l({
+	previousCard: {
+		id: "cardCarousel.navigation.previousCard",
+		defaultMessage: "Previous card",
+		description: "Accessible label of the arrow button that scrolls the card carousel back by one card."
+	},
+	nextCard: {
+		id: "cardCarousel.navigation.nextCard",
+		defaultMessage: "Next card",
+		description: "Accessible label of the arrow button that scrolls the card carousel forward by one card."
+	},
+	chooseCard: {
+		id: "cardCarousel.navigation.chooseCard",
+		defaultMessage: "Choose a card",
+		description: "Accessible label of the group of dot buttons, one per card, below the card carousel."
+	},
+	goToCard: {
+		id: "cardCarousel.navigation.goToCard",
+		defaultMessage: "Go to card {position} of {total}",
+		description: "Accessible label of a dot button that scrolls the card carousel to one card. {position} is the card number, {total} the number of cards."
+	},
+	currentCard: {
+		id: "cardCarousel.navigation.currentCard",
+		defaultMessage: "Card {position} of {total}",
+		description: "Screen reader announcement after the card carousel settles on a card. {position} is the card number, {total} the number of cards."
+	}
+}), Re = ".pgn__overflow-scroll-item", ze = 120, Be = "onscrollend" in globalThis, Ve = (e) => Array.from(e.querySelectorAll(Re)), He = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", Ue = (e) => {
+	let t = Ve(e), n = 0, r = Infinity;
+	return t.forEach((t, i) => {
+		let a = Math.abs(t.offsetLeft - e.scrollLeft);
+		a < r && (r = a, n = i);
+	}), n;
+};
+function We() {
+	let { overflowRef: e, isScrolledToStart: t, isScrolledToEnd: n } = (0, _.useContext)(j), r = (0, _.useContext)(Le), [i, a] = (0, _.useState)(0), o = c(), [s, l] = (0, _.useState)(null), u = (0, _.useRef)(null), p = (0, _.useRef)(0), m = (0, _.useRef)(null), h = (0, _.useRef)(null);
+	(0, _.useEffect)(() => {
+		if (!e) return;
+		let t = 0, n, r = () => {
+			let t = u.current ?? Ue(e);
+			u.current = null, a(t), t !== p.current && (p.current = t, l(t));
+		}, i = () => {
+			u.current === null && !t && (t = requestAnimationFrame(() => {
+				t = 0, a(Ue(e));
+			})), Be || (clearTimeout(n), n = setTimeout(r, ze));
+		};
+		return e.addEventListener("scroll", i, { passive: !0 }), e.addEventListener("scrollend", r), () => {
+			cancelAnimationFrame(t), clearTimeout(n), e.removeEventListener("scroll", i), e.removeEventListener("scrollend", r);
+		};
+	}, [e]), (0, _.useEffect)(() => {
+		let e = m.current?.getRootNode()?.activeElement;
+		t && e === m.current ? h.current?.focus() : n && e === h.current && m.current?.focus();
+	}, [t, n]);
+	let g = (0, _.useCallback)((t) => {
+		if (!e) return;
+		let n = Ve(e)[t];
+		if (!n) return;
+		a(t);
+		let r = e.scrollWidth - e.clientWidth, i = Math.min(n.offsetLeft, Math.max(r, 0));
+		Math.abs(i - e.scrollLeft) < 1 ? u.current = null : (u.current = t, e.scrollTo({
+			left: i,
+			behavior: He()
+		}));
+	}, [e]), v = Math.min(i, r - 1), y = (e) => {
+		let t = u.current ?? v;
+		g(Math.min(Math.max(t + e, 0), r - 1));
+	};
+	return r < 2 || t && n ? null : /* @__PURE__ */ (0, Q.jsxs)("div", {
+		className: "card-carousel-navigation",
+		children: [
+			/* @__PURE__ */ (0, Q.jsx)(d, {
+				ref: m,
+				className: "card-carousel-navigation__arrow",
+				size: "sm",
+				src: D,
+				iconAs: f,
+				alt: o.formatMessage($.previousCard),
+				disabled: t,
+				onClick: () => y(-1)
+			}),
+			/* @__PURE__ */ (0, Q.jsx)("nav", {
+				className: "card-carousel-navigation__dots",
+				"aria-label": o.formatMessage($.chooseCard),
+				children: Array.from({ length: r }, (e, t) => /* @__PURE__ */ (0, Q.jsx)("button", {
+					type: "button",
+					className: "card-carousel-navigation__dot",
+					"aria-label": o.formatMessage($.goToCard, {
+						position: t + 1,
+						total: r
+					}),
+					"aria-current": t === v ? "true" : void 0,
+					onClick: () => g(t)
+				}, t))
+			}),
+			/* @__PURE__ */ (0, Q.jsx)(d, {
+				ref: h,
+				className: "card-carousel-navigation__arrow",
+				size: "sm",
+				src: ee,
+				iconAs: f,
+				alt: o.formatMessage($.nextCard),
+				disabled: n,
+				onClick: () => y(1)
+			}),
+			/* @__PURE__ */ (0, Q.jsx)("p", {
+				className: "sr-only",
+				role: "status",
+				"aria-live": "polite",
+				children: s !== null && o.formatMessage($.currentCard, {
+					position: s + 1,
+					total: r
+				})
+			})
+		]
+	});
+}
 // src/card/card-carousel/student-ui/StudentUI.tsx
-function Ie({ initData: { cards: e, displayName: t, disableNumbering: n, backgroundColor: r } }) {
+function Ge({ initData: { cards: e, displayName: t, disableNumbering: n, backgroundColor: r } }) {
 	let i = {
 		sm: 12,
 		md: 8,
@@ -1122,31 +1238,35 @@ function Ie({ initData: { cards: e, displayName: t, disableNumbering: n, backgro
 		style: { backgroundColor: r },
 		children: /* @__PURE__ */ (0, Q.jsx)("div", {
 			className: "card-carousel-container",
-			children: /* @__PURE__ */ (0, Q.jsx)(Y, {
-				ariaLabel: t,
-				title: t ? /* @__PURE__ */ (0, Q.jsx)("h3", { children: t }) : "",
-				canScrollHorizontal: !0,
-				disableOpacityMasks: !0,
-				columnSizes: o,
-				children: e.map((t, r) => /* @__PURE__ */ (0, Q.jsx)(Fe, {
-					orientation: t.orientation,
-					data: t,
-					position: n ? "" : `${r + 1} / ${e.length}`
-				}, r))
+			children: /* @__PURE__ */ (0, Q.jsx)(Le.Provider, {
+				value: e.length,
+				children: /* @__PURE__ */ (0, Q.jsx)(Y, {
+					ariaLabel: t,
+					title: t ? /* @__PURE__ */ (0, Q.jsx)("h3", { children: t }) : "",
+					canScrollHorizontal: !0,
+					disableOpacityMasks: !0,
+					columnSizes: o,
+					CardCarouselControls: We,
+					children: e.map((t, r) => /* @__PURE__ */ (0, Q.jsx)(Ie, {
+						orientation: t.orientation,
+						data: t,
+						position: n ? "" : `${r + 1} / ${e.length}`
+					}, r))
+				})
 			})
 		})
 	});
 }
-// src/card/common/student-ui/main.css?inline
-var Le = ".complex-card{--ccblk-spacing-badge-spacer-x:var(--card-badge-spacer-x,var(--pgn-spacing-card-spacer-x));--ccblk-spacing-badge-spacer-y:var(--card-badge-spacer-y,var(--pgn-spacing-card-spacer-y));--ccblk-typography-headings-color:var(--card-heading-color,inherit);--ccblk-card-padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px));--ccblk-grid-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px));--ccblk-card-radius-lg:var(--card-radius,var(--pgn-size-border-radius-lg,24px));height:100%}.complex-card .text-accent{color:var(--card-badge-color,var(--pgn-color-accent-a))}.complex-card .btn-accent{background-color:var(--card-badge-background-color,var(--pgn-color-accent-a));color:var(--card-inverse-color,var(--pgn-color-light-100));background-image:unset}.complex-card .card-badge{margin:0 0 var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px))}.complex-card .card-badge .badge{padding:var(--ccblk-spacing-badge-spacer-y) var(--ccblk-spacing-badge-spacer-x);font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family));font-size:var(--card-badge-font-size,var(--pgn-typography-font-size-h5-base));font-weight:var(--card-heading-font-weight,var(--pgn-typography-headings-font-weight))}.complex-card.complex-card--image-background{background-image:var(--ccblk-card-background-image);color:var(--card-inverse-color,var(--pgn-color-light-100));--ccblk-typography-headings-color:var(--card-inverse-color,var(--pgn-color-light-100));background-position:50%;background-repeat:no-repeat;background-size:cover;position:relative;overflow:hidden}.complex-card.complex-card--image-background:before{content:\"\";z-index:0;pointer-events:none;background:#00000073;position:absolute;inset:0}.complex-card.complex-card--image-background>*{z-index:1;position:relative}.complex-card.complex-card--image-background .pgn__card-section,.complex-card.complex-card--image-background .pgn__card-header-subtitle-md{color:var(--card-inverse-color,var(--pgn-color-light-100))}.complex-card .pgn__card{height:100%}.complex-card .pgn__card.horizontal{column-gap:var(--ccblk-grid-gap)}.complex-card .pgn__card .pgn__card-wrapper-image-cap.horizontal,.complex-card .pgn__card .complex-card-body--horizontal-image{flex:0 0 calc(50% - var(--ccblk-grid-gap) / 2);max-width:calc(50% - var(--ccblk-grid-gap) / 2)}.complex-card .pgn__card .pgn__card-wrapper-image-cap.horizontal .pgn__card-image-cap{object-fit:cover;width:100%;max-width:100%;height:100%}.complex-card .pgn__card .pgn__card-header .pgn__card-header-content{margin-top:var(--card-item-spacing,var(--pgn-spacing-card-spacer-x))}.complex-card .pgn__card .pgn__card-header .pgn__card-header-title-md{font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family));color:var(--ccblk-typography-headings-color);font-size:var(--card-heading-font-size,var(--pgn-typography-font-size-h4-base))}.complex-card .pgn__card .pgn__card-header .pgn__card-header-subtitle-md{color:var(--ccblk-typography-headings-color);font-size:var(--card-body-font-size,var(--pgn-typography-font-size-base));font-weight:700;font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family))}.complex-card .complex-card-body{padding:var(--ccblk-card-padding)}.complex-card .complex-card-layout{width:100%;height:100%}.complex-card .complex-card-layout--horizontal{column-gap:var(--ccblk-grid-gap);grid-template-columns:minmax(0,1fr) minmax(0,1fr);display:grid}.complex-card .complex-card-layout--vertical{flex-direction:column;justify-content:space-between;display:flex}.complex-card .complex-card-layout-panel{min-width:0}.complex-card .complex-card-layout-panel--primary,.complex-card .complex-card-layout-panel--secondary{flex:auto}.complex-card .complex-card-cta-section{justify-content:flex-end;display:flex}.complex-card .complex-card-cta-button{padding-inline:var(--ccblk-card-button-padding-inline,32px)}.content-highlight{height:100%;padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px));background-color:var(--card-accent-background-color,var(--pgn-color-primary-500))}.content-highlight--horizontal{border-top-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px));border-bottom-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px))}.content-highlight--vertical{border-bottom-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px));border-bottom-left-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px))}.content-highlight-subtitle,.content-highlight-title,.content-highlight-description{margin-top:0}.content-highlight-title{margin-bottom:var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px));color:var(--card-inverse-color,var(--pgn-color-light-100))}.content-highlight-description{color:var(--card-inverse-color,var(--pgn-color-light-100));margin-bottom:0}.rich-list{padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px))}.rich-list-content{margin-left:var(--card-section-gap,var(--pgn-spacing-spacer-4,24px))}.rich-list-title{margin-top:0}.rich-list-description{margin-bottom:0}.rich-list-divider{margin-block:var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px))}.horizontal .hover-list{column-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px))}.hover-list-description,.hover-content{padding:calc(var(--card-spacer-base,var(--pgn-spacing-spacer-base)))}.hover-list-content-wrapper{min-height:calc(( var(--card-spacer-base,var(--pgn-spacing-spacer-base)) + var(--card-body-font-size,var(--pgn-typography-font-size-base)) * var(--card-body-line-height,var(--pgn-typography-line-height-base)) ) * 2);position:relative}.hover-list-description{opacity:1;visibility:visible;z-index:0}.hover-content{background-color:var(--card-accent-background-color,var(--pgn-color-primary-500));width:100%;color:var(--card-inverse-color,var(--pgn-color-light-100));border-radius:var(--card-radius-sm,var(--pgn-size-border-radius-base));opacity:0;visibility:hidden;z-index:10;align-items:center;display:flex;position:absolute;top:0;left:0}.hover-list-item:has(.hover-content){cursor:pointer}:is(.hover-list-item:has(.hover-content):hover,.hover-list-item:has(.hover-content).is-active){margin-left:calc(var(--card-spacer-base,var(--pgn-spacing-spacer-base)) * -2.5);list-style:none}.hover-list-item:has(.hover-content):hover .hover-list-description{opacity:0;visibility:hidden}.hover-list-item:has(.hover-content):hover .hover-content{opacity:1;visibility:visible}.hover-content-icon-wrapper{color:var(--card-inverse-color,var(--pgn-color-light-100));margin-right:var(--card-spacer-base,var(--pgn-spacing-spacer-base))}.hover-content-text{margin-left:var(--card-row-gap,var(--pgn-spacing-spacer-2,8px))}.material-icons-outlined{text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;-moz-osx-font-smoothing:grayscale;font-feature-settings:\"liga\";direction:ltr;font-family:Material Icons Outlined;font-size:24px;font-style:normal;font-weight:400;line-height:1;display:inline-block}.card-carousel-xblock *,.card-carousel-xblock :before,.card-carousel-xblock :after{box-sizing:border-box}.card-carousel-container{max-width:1280px;padding:var(--card-container-padding,var(--pgn-spacing-spacer-4-5,32px));margin:0 auto}.card-carousel-container .pgn__card-carousel-title{margin-bottom:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-carousel-container .pgn__overflow-scroll-overflow-container{scrollbar-width:none}.card-grid-xblock{--card-grid-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-xblock *,.card-grid-xblock :before,.card-grid-xblock :after{box-sizing:border-box}.card-grid-container{max-width:1280px;padding:var(--card-container-padding,var(--pgn-spacing-spacer-4-5,32px));margin:0 auto}.card-grid-description-row,.card-grid-footer-row,.card-grid-cards-row{margin-inline:calc(var(--card-grid-gap) / -2)}.card-grid-description-row>[class*=col],.card-grid-footer-row>[class*=col],.card-grid-card-column{padding-inline:calc(var(--card-grid-gap) / 2)}.card-grid-description-row{margin-bottom:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-cards-row{row-gap:var(--card-grid-gap)}.card-grid-card-column{display:flex}.card-grid-xblock--vertical .card-grid-cards-row{gap:var(--card-grid-gap);grid-template-columns:minmax(0,1fr);grid-auto-rows:auto fit-content(0);margin-inline:0;display:grid}.card-grid-xblock--vertical .card-grid-card-column{grid-template-rows:subgrid;grid-row:span 2;row-gap:0;min-width:0;max-width:none;margin-left:0;padding-inline:0;display:grid}.card-grid-xblock--vertical .card-grid-card-column>.complex-card{grid-row:1/-1;min-width:0}.card-grid-xblock--vertical .card-grid-card-column--highlight :is(.complex-card,.complex-card-layout--vertical){grid-template-rows:subgrid;grid-row:1/-1;grid-template-columns:minmax(0,1fr);row-gap:0;height:auto;display:grid}.card-grid-xblock--vertical .card-grid-card-column:not(.card-grid-card-column--highlight)>.complex-card{min-height:0}@media (width>=768px){.card-grid-xblock--vertical .card-grid-cards-row{grid-template-columns:repeat(4,minmax(0,1fr))}.card-grid-xblock--vertical .card-grid-card-column{grid-column:span 2}.card-grid-xblock--vertical .card-grid-card-column:only-child{grid-column:2/span 2}}@media (width>=992px){.card-grid-xblock--vertical .card-grid-cards-row{grid-template-columns:repeat(6,minmax(0,1fr))}.card-grid-xblock--vertical .card-grid-card-column:only-child{grid-column:3/span 2}.card-grid-xblock--vertical .card-grid-card-column:first-child:nth-last-child(2){grid-column:2/span 2}}.card-grid-footer-row{margin-top:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-description,.card-grid-footer-description{line-height:var(--card-body-line-height,var(--pgn-typography-line-height-base,1.5))}.card-grid-description>:last-child,.card-grid-footer-description>:last-child{margin-bottom:0}", Re = (e, t, n) => {
+// src/card/card-carousel/student-ui/main.css?inline
+var Ke = ".complex-card{--ccblk-spacing-badge-spacer-x:var(--card-badge-spacer-x,var(--pgn-spacing-card-spacer-x));--ccblk-spacing-badge-spacer-y:var(--card-badge-spacer-y,var(--pgn-spacing-card-spacer-y));--ccblk-typography-headings-color:var(--card-heading-color,inherit);--ccblk-card-padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px));--ccblk-grid-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px));--ccblk-card-radius-lg:var(--card-radius,var(--pgn-size-border-radius-lg,24px));height:100%}.complex-card .text-accent{color:var(--card-badge-color,var(--pgn-color-accent-a))}.complex-card .btn-accent{background-color:var(--card-badge-background-color,var(--pgn-color-accent-a));color:var(--card-inverse-color,var(--pgn-color-light-100));background-image:unset}.complex-card .card-badge{margin:0 0 var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px))}.complex-card .card-badge .badge{padding:var(--ccblk-spacing-badge-spacer-y) var(--ccblk-spacing-badge-spacer-x);font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family));font-size:var(--card-badge-font-size,var(--pgn-typography-font-size-h5-base));font-weight:var(--card-heading-font-weight,var(--pgn-typography-headings-font-weight))}.complex-card.complex-card--image-background{background-image:var(--ccblk-card-background-image);color:var(--card-inverse-color,var(--pgn-color-light-100));--ccblk-typography-headings-color:var(--card-inverse-color,var(--pgn-color-light-100));background-position:50%;background-repeat:no-repeat;background-size:cover;position:relative;overflow:hidden}.complex-card.complex-card--image-background:before{content:\"\";z-index:0;pointer-events:none;background:#00000073;position:absolute;inset:0}.complex-card.complex-card--image-background>*{z-index:1;position:relative}.complex-card.complex-card--image-background .pgn__card-section,.complex-card.complex-card--image-background .pgn__card-header-subtitle-md{color:var(--card-inverse-color,var(--pgn-color-light-100))}.complex-card .pgn__card{height:100%}.complex-card .pgn__card.horizontal{column-gap:var(--ccblk-grid-gap)}.complex-card .pgn__card .pgn__card-wrapper-image-cap.horizontal,.complex-card .pgn__card .complex-card-body--horizontal-image{flex:0 0 calc(50% - var(--ccblk-grid-gap) / 2);max-width:calc(50% - var(--ccblk-grid-gap) / 2)}.complex-card .pgn__card .pgn__card-wrapper-image-cap.horizontal .pgn__card-image-cap{object-fit:cover;width:100%;max-width:100%;height:100%}.complex-card .pgn__card .pgn__card-header .pgn__card-header-content{margin-top:var(--card-item-spacing,var(--pgn-spacing-card-spacer-x))}.complex-card .pgn__card .pgn__card-header .pgn__card-header-title-md{font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family));color:var(--ccblk-typography-headings-color);font-size:var(--card-heading-font-size,var(--pgn-typography-font-size-h4-base))}.complex-card .pgn__card .pgn__card-header .pgn__card-header-subtitle-md{color:var(--ccblk-typography-headings-color);font-size:var(--card-body-font-size,var(--pgn-typography-font-size-base));font-weight:700;font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family))}.complex-card .complex-card-body{padding:var(--ccblk-card-padding)}.complex-card .complex-card-layout{width:100%;height:100%}.complex-card .complex-card-layout--horizontal{column-gap:var(--ccblk-grid-gap);grid-template-columns:minmax(0,1fr) minmax(0,1fr);display:grid}.complex-card .complex-card-layout--vertical{flex-direction:column;justify-content:space-between;display:flex}.complex-card .complex-card-layout-panel{min-width:0}.complex-card .complex-card-layout-panel--primary,.complex-card .complex-card-layout-panel--secondary{flex:auto}.complex-card .complex-card-cta-section{justify-content:flex-end;display:flex}.complex-card .complex-card-cta-button{padding-inline:var(--ccblk-card-button-padding-inline,32px)}.content-highlight{height:100%;padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px));background-color:var(--card-accent-background-color,var(--pgn-color-primary-500))}.content-highlight--horizontal{border-top-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px));border-bottom-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px))}.content-highlight--vertical{border-bottom-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px));border-bottom-left-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px))}.content-highlight-subtitle,.content-highlight-title,.content-highlight-description{margin-top:0}.content-highlight-title{margin-bottom:var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px));color:var(--card-inverse-color,var(--pgn-color-light-100))}.content-highlight-description{color:var(--card-inverse-color,var(--pgn-color-light-100));margin-bottom:0}.rich-list{padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px))}.rich-list-content{margin-left:var(--card-section-gap,var(--pgn-spacing-spacer-4,24px))}.rich-list-title{margin-top:0}.rich-list-description{margin-bottom:0}.rich-list-divider{margin-block:var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px))}.horizontal .hover-list{column-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px))}.hover-list-description,.hover-content{padding:calc(var(--card-spacer-base,var(--pgn-spacing-spacer-base)))}.hover-list-content-wrapper{min-height:calc(( var(--card-spacer-base,var(--pgn-spacing-spacer-base)) + var(--card-body-font-size,var(--pgn-typography-font-size-base)) * var(--card-body-line-height,var(--pgn-typography-line-height-base)) ) * 2);position:relative}.hover-list-description{opacity:1;visibility:visible;z-index:0}.hover-content{background-color:var(--card-accent-background-color,var(--pgn-color-primary-500));width:100%;color:var(--card-inverse-color,var(--pgn-color-light-100));border-radius:var(--card-radius-sm,var(--pgn-size-border-radius-base));opacity:0;visibility:hidden;z-index:10;align-items:center;display:flex;position:absolute;top:0;left:0}.hover-list-item:has(.hover-content){cursor:pointer}:is(.hover-list-item:has(.hover-content):hover,.hover-list-item:has(.hover-content).is-active){margin-left:calc(var(--card-spacer-base,var(--pgn-spacing-spacer-base)) * -2.5);list-style:none}.hover-list-item:has(.hover-content):hover .hover-list-description{opacity:0;visibility:hidden}.hover-list-item:has(.hover-content):hover .hover-content{opacity:1;visibility:visible}.hover-content-icon-wrapper{color:var(--card-inverse-color,var(--pgn-color-light-100));margin-right:var(--card-spacer-base,var(--pgn-spacing-spacer-base))}.hover-content-text{margin-left:var(--card-row-gap,var(--pgn-spacing-spacer-2,8px))}.material-icons-outlined{text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;-moz-osx-font-smoothing:grayscale;font-feature-settings:\"liga\";direction:ltr;font-family:Material Icons Outlined;font-size:24px;font-style:normal;font-weight:400;line-height:1;display:inline-block}.card-carousel-xblock *,.card-carousel-xblock :before,.card-carousel-xblock :after{box-sizing:border-box}.card-carousel-container{max-width:1280px;padding:var(--card-container-padding,var(--pgn-spacing-spacer-4-5,32px));margin:0 auto}.card-carousel-container .pgn__card-carousel-title{margin-bottom:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-carousel-container .pgn__overflow-scroll-overflow-container{scrollbar-width:none}.card-grid-xblock{--card-grid-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-xblock *,.card-grid-xblock :before,.card-grid-xblock :after{box-sizing:border-box}.card-grid-container{max-width:1280px;padding:var(--card-container-padding,var(--pgn-spacing-spacer-4-5,32px));margin:0 auto}.card-grid-description-row,.card-grid-footer-row,.card-grid-cards-row{margin-inline:calc(var(--card-grid-gap) / -2)}.card-grid-description-row>[class*=col],.card-grid-footer-row>[class*=col],.card-grid-card-column{padding-inline:calc(var(--card-grid-gap) / 2)}.card-grid-description-row{margin-bottom:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-cards-row{row-gap:var(--card-grid-gap)}.card-grid-card-column{display:flex}.card-grid-xblock--vertical .card-grid-cards-row{gap:var(--card-grid-gap);grid-template-columns:minmax(0,1fr);grid-auto-rows:auto fit-content(0);margin-inline:0;display:grid}.card-grid-xblock--vertical .card-grid-card-column{grid-template-rows:subgrid;grid-row:span 2;row-gap:0;min-width:0;max-width:none;margin-left:0;padding-inline:0;display:grid}.card-grid-xblock--vertical .card-grid-card-column>.complex-card{grid-row:1/-1;min-width:0}.card-grid-xblock--vertical .card-grid-card-column--highlight :is(.complex-card,.complex-card-layout--vertical){grid-template-rows:subgrid;grid-row:1/-1;grid-template-columns:minmax(0,1fr);row-gap:0;height:auto;display:grid}.card-grid-xblock--vertical .card-grid-card-column:not(.card-grid-card-column--highlight)>.complex-card{min-height:0}@media (width>=768px){.card-grid-xblock--vertical .card-grid-cards-row{grid-template-columns:repeat(4,minmax(0,1fr))}.card-grid-xblock--vertical .card-grid-card-column{grid-column:span 2}.card-grid-xblock--vertical .card-grid-card-column:only-child{grid-column:2/span 2}}@media (width>=992px){.card-grid-xblock--vertical .card-grid-cards-row{grid-template-columns:repeat(6,minmax(0,1fr))}.card-grid-xblock--vertical .card-grid-card-column:only-child{grid-column:3/span 2}.card-grid-xblock--vertical .card-grid-card-column:first-child:nth-last-child(2){grid-column:2/span 2}}.card-grid-footer-row{margin-top:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-description,.card-grid-footer-description{line-height:var(--card-body-line-height,var(--pgn-typography-line-height-base,1.5))}.card-grid-description>:last-child,.card-grid-footer-description>:last-child{margin-bottom:0}.card-carousel-xblock .card-carousel-container .pgn__card-carousel{flex-direction:column;display:flex}.card-carousel-xblock .card-carousel-container .pgn__card-carousel-header{display:contents}.card-carousel-xblock .card-carousel-container .pgn__card-deck{order:1}.card-carousel-xblock .card-carousel-navigation{justify-content:center;align-items:center;gap:var(--pgn-spacing-spacer-4-5,2rem);margin-top:var(--card-section-gap,var(--pgn-spacing-spacer-3,1rem));order:2;display:flex}.card-carousel-xblock .card-carousel-navigation__dots{justify-content:center;gap:var(--pgn-spacing-spacer-4,1.5rem);flex-wrap:wrap;display:flex}.card-carousel-xblock .card-carousel-navigation__arrow,.card-carousel-xblock .card-carousel-navigation__dot{touch-action:manipulation;transition:box-shadow .15s ease-out,scale .15s ease-out,background-color .15s ease-out}.card-carousel-xblock .card-carousel-navigation__arrow:focus-visible,.card-carousel-xblock .card-carousel-navigation__dot:focus-visible{outline:2px solid var(--ccblk-color-nav-focus-ring,var(--pgn-color-white));outline-offset:2px;box-shadow:0 0 0 6px var(--ccblk-color-nav-focus-ring-contrast,var(--pgn-color-theme-default-primary))}.card-carousel-xblock .card-carousel-navigation__arrow.btn-icon{background-color:var(--ccblk-color-nav-arrow-bg,var(--pgn-color-white));color:var(--ccblk-color-nav-arrow-icon,var(--pgn-color-theme-default-primary));border-radius:50%}.card-carousel-xblock .card-carousel-navigation__arrow.btn-icon:hover:not(:disabled){background-color:var(--ccblk-color-nav-arrow-bg-hover,var(--pgn-color-theme-bg-primary));color:var(--ccblk-color-nav-arrow-icon-hover,var(--pgn-color-theme-hover-primary))}.card-carousel-xblock .card-carousel-navigation__arrow.btn-icon:active:not(:disabled){scale:.94}.card-carousel-xblock .card-carousel-navigation__arrow.btn-icon:disabled{opacity:.4}.card-carousel-xblock .card-carousel-navigation__dot{box-sizing:content-box;width:.875rem;height:.875rem;box-shadow:inset 0 0 0 2px var(--ccblk-color-nav-dot-border,var(--pgn-color-theme-default-primary));cursor:pointer;background-color:#0000;background-clip:padding-box;border:.375rem solid #0000;border-radius:50%;padding:0}.card-carousel-xblock .card-carousel-navigation__dot:hover:not([aria-current=true]){background-color:var(--ccblk-color-nav-dot-bg-hover,color-mix(in srgb, var(--ccblk-color-nav-dot-active,var(--pgn-color-theme-default-primary)) 50%, transparent));box-shadow:inset 0 0 0 2px var(--ccblk-color-nav-dot-border-hover,var(--ccblk-color-nav-dot-active,var(--pgn-color-theme-default-primary)))}.card-carousel-xblock .card-carousel-navigation__dot[aria-current=true]{background-color:var(--ccblk-color-nav-dot-active,var(--pgn-color-theme-default-primary));box-shadow:none;scale:1.15}.card-carousel-xblock .card-carousel-navigation__dot:focus-visible{box-shadow:inset 0 0 0 2px var(--ccblk-color-nav-dot-border,var(--pgn-color-theme-default-primary)), 0 0 0 6px var(--ccblk-color-nav-focus-ring-contrast,var(--pgn-color-theme-default-primary))}.card-carousel-xblock .card-carousel-navigation__dot:hover:focus-visible:not([aria-current=true]){box-shadow:inset 0 0 0 2px var(--ccblk-color-nav-dot-border-hover,var(--ccblk-color-nav-dot-active,var(--pgn-color-theme-default-primary))), 0 0 0 6px var(--ccblk-color-nav-focus-ring-contrast,var(--pgn-color-theme-default-primary))}.card-carousel-xblock .card-carousel-navigation__dot[aria-current=true]:hover{background-color:var(--ccblk-color-nav-dot-active-hover,var(--pgn-color-theme-hover-primary))}.card-carousel-xblock .card-carousel-navigation__dot[aria-current=true]:focus-visible{box-shadow:0 0 0 6px var(--ccblk-color-nav-focus-ring-contrast,var(--pgn-color-theme-default-primary))}@media (prefers-reduced-motion:reduce){.card-carousel-xblock .card-carousel-navigation__arrow,.card-carousel-xblock .card-carousel-navigation__dot{transition:none}}", qe = (e, t, n) => {
 	s({
 		runtime: t,
 		element: e,
 		config: n.config,
-		styles: Le
-	})(/* @__PURE__ */ (0, Q.jsx)(Ie, {
+		styles: Ke
+	})(/* @__PURE__ */ (0, Q.jsx)(Ge, {
 		runtime: t,
 		initData: n.data
 	}));
 };
-export { Re as renderBlock };
+export { qe as renderBlock };
