@@ -37,7 +37,13 @@ function StudentUI({
   }
 
   return (
-    <div className="card-grid-xblock" style={{ backgroundColor }}>
+    <div
+      className={
+        'card-grid-xblock' +
+        (orientation === 'HORIZONTAL' ? ' card-grid-xblock--horizontal' : '')
+      }
+      style={{ backgroundColor }}
+    >
       <div className="card-grid-container">
         <Row className="card-grid-description-row">
           <Col xs={12}>

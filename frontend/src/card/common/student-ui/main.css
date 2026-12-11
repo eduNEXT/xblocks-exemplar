@@ -2,6 +2,23 @@
 @import '@/card/common/student-ui/HoverList.css';
 @import '@/shared/styles/materialIcons.css';
 
+/* Center the highlight content as a group in horizontal Grid cards. */
+.card-grid-xblock--horizontal .content-highlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  text-align: center;
+}
+
+/* Empty optional fields must not offset the visible content from the center. */
+.card-grid-xblock--horizontal .content-highlight > :empty {
+  display: none;
+}
+
+.card-grid-xblock--horizontal .content-highlight > :not(:has(~ :not(:empty))) {
+  margin-bottom: 0;
+}
+
 .card-carousel-xblock *,
 .card-carousel-xblock *::before,
 .card-carousel-xblock *::after {
