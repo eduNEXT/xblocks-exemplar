@@ -1,2 +1,6 @@
 @import '@/card/common/student-ui/main.css';
 @import './CarouselNavigation.css';
+
+.card-carousel-xblock .complex-card--image-background::before {
+  content: none;
+}
