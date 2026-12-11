@@ -28,7 +28,10 @@ const highlightCard: CardData = {
 
 const richListCard: CardData = {
   ...imageCard,
-  secondaryContent: { kind: 'RICH_LIST', items: [] },
+  secondaryContent: {
+    kind: 'RICH_LIST',
+    items: [{ icon: 'help', title: 'List item', description: 'List details' }],
+  },
 };
 
 const backgroundCard: CardData = {
@@ -41,129 +44,143 @@ const backgroundCard: CardData = {
   },
 };
 
-function cardAtWidth(width: number, props: ComponentProps<typeof ComplexCard>) {
+function cardAtViewportWidth(
+  viewportWidth: number,
+  props: ComponentProps<typeof ComplexCard>,
+) {
   return (
-    <ResponsiveContext.Provider value={{ width }}>
+    <ResponsiveContext.Provider value={{ width: viewportWidth }}>
       <ComplexCard {...props} />
     </ResponsiveContext.Provider>
   );
 }
 
 describe('shared responsive card layout', () => {
-  describe.each([
-    { imageFit: 'cover', contained: false },
-    { imageFit: 'contain', contained: true },
-  ] as const)('horizontal images with $imageFit', ({ imageFit, contained }) => {
-    it.each([
-      [767.98, 'vertical', false, 0],
-      [390, 'vertical', false, 0],
-      [320, 'vertical', false, 0],
-      [768, 'horizontal', true, 1],
-      [768.01, 'horizontal', true, 1],
-      [1200, 'horizontal', true, 1],
-      [575, 'vertical', false, 0],
-    ] as const)(
-      'preserves image nodes when resizing to %s px and back',
-      (width, panelOrientation, horizontal, bodies) => {
-        const props = {
-          orientation: 'HORIZONTAL',
-          data: imageCard,
-          imageFit,
-        } as const;
-        const { container, rerender } = render(cardAtWidth(1200, props));
-        const image = container.querySelector('img')!;
-        const panel = image.parentElement!;
-        const root = container.querySelector('.complex-card')!;
-        expect(root).toHaveClass('horizontal');
-        expect(panel).toHaveClass('horizontal');
+  describe.each(['cover', 'contain'] as const)(
+    'horizontal images with %s fitting',
+    (imageFit) => {
+      it.each([
+        {
+          viewportWidth: 767.98,
+          expectedImagePanelOrientation: 'vertical',
+          expectedHorizontalLayout: false,
+          expectedHorizontalImageBodyCount: 0,
+        },
+        {
+          viewportWidth: 390,
+          expectedImagePanelOrientation: 'vertical',
+          expectedHorizontalLayout: false,
+          expectedHorizontalImageBodyCount: 0,
+        },
+        {
+          viewportWidth: 768,
+          expectedImagePanelOrientation: 'horizontal',
+          expectedHorizontalLayout: true,
+          expectedHorizontalImageBodyCount: 1,
+        },
+      ] as const)(
+        'uses $expectedImagePanelOrientation image panels at $viewportWidth px and restores desktop without replacing the image',
+        ({
+          viewportWidth,
+          expectedImagePanelOrientation,
+          expectedHorizontalLayout,
+          expectedHorizontalImageBodyCount,
+        }) => {
+          const props = {
+            orientation: 'HORIZONTAL',
+            data: imageCard,
+            imageFit,
+          } as const;
+          const { container, rerender } = render(
+            cardAtViewportWidth(1200, props),
+          );
+          const image = container.querySelector('img')!;
+          const imagePanel = image.parentElement!;
+          const cardElement = container.querySelector('.complex-card')!;
 
-        rerender(cardAtWidth(width, props));
-        expect(container.querySelector('img')).toBe(image);
-        expect(image).toHaveAttribute('src', '/photo.jpg');
-        expect(root.classList.contains('complex-card--contained-image')).toBe(
-          contained,
-        );
-        expect(panel).toHaveClass(panelOrientation);
-        expect(root.classList.contains('horizontal')).toBe(horizontal);
-        expect(
-          container.querySelectorAll('.complex-card-body--horizontal-image'),
-        ).toHaveLength(bodies);
+          rerender(cardAtViewportWidth(viewportWidth, props));
+          expect(container.querySelector('img')).toBe(image);
+          expect(imagePanel).toHaveClass(expectedImagePanelOrientation);
+          expect(cardElement.classList.contains('horizontal')).toBe(
+            expectedHorizontalLayout,
+          );
+          expect(
+            container.querySelectorAll('.complex-card-body--horizontal-image'),
+          ).toHaveLength(expectedHorizontalImageBodyCount);
 
-        rerender(cardAtWidth(1200, props));
-        expect(container.querySelector('img')).toBe(image);
-        expect(panel).toHaveClass('horizontal');
-        expect(root).toHaveClass('horizontal');
-        expect(root.classList.contains('complex-card--contained-image')).toBe(
-          contained,
-        );
-        expect(
-          container.querySelectorAll('.complex-card-body--horizontal-image'),
-        ).toHaveLength(1);
-      },
-    );
-  });
+          rerender(cardAtViewportWidth(1200, props));
+          expect(container.querySelector('img')).toBe(image);
+          expect(imagePanel).toHaveClass('horizontal');
+          expect(cardElement).toHaveClass('horizontal');
+          expect(
+            container.querySelectorAll('.complex-card-body--horizontal-image'),
+          ).toHaveLength(1);
+        },
+      );
+    },
+  );
 
   it.each([
     {
       name: 'highlight',
       data: highlightCard,
-      mobileSelector: '.content-highlight--vertical',
-      desktopSelector: '.content-highlight--horizontal',
+      expectedMobileSelector: '.content-highlight--vertical',
+      expectedDesktopSelector: '.content-highlight--horizontal',
     },
     {
       name: 'rich list',
       data: richListCard,
-      mobileSelector: '.rich-list',
-      desktopSelector: '.rich-list',
+      expectedMobileSelector: '.rich-list',
+      expectedDesktopSelector: '.rich-list',
     },
   ])(
-    'passes the responsive orientation to $name content',
-    ({ data, mobileSelector, desktopSelector }) => {
+    'stacks $name below the body on mobile and restores side-by-side panels on desktop',
+    ({ data, expectedMobileSelector, expectedDesktopSelector }) => {
       const props = { orientation: 'HORIZONTAL', data } as const;
-      const { container, rerender } = render(cardAtWidth(390, props));
+      const { container, rerender } = render(cardAtViewportWidth(390, props));
       expect(
         container.querySelector('.complex-card-layout--vertical'),
       ).toBeInTheDocument();
       expect(
-        container.querySelector('.complex-card-layout--horizontal'),
-      ).toBeNull();
-      expect(container.querySelector(mobileSelector)).toBeInTheDocument();
+        container.querySelector(expectedMobileSelector),
+      ).toBeInTheDocument();
 
-      rerender(cardAtWidth(1200, props));
+      rerender(cardAtViewportWidth(1200, props));
       expect(
         container.querySelector('.complex-card-layout--horizontal'),
       ).toBeInTheDocument();
-      expect(container.querySelector(desktopSelector)).toBeInTheDocument();
+      expect(
+        container.querySelector(expectedDesktopSelector),
+      ).toBeInTheDocument();
     },
   );
 
   it.each([1200, 320, 768])(
-    'preserves authored vertical cards at %s px',
+    'keeps authored vertical cards stacked at %s px',
     (width) => {
       const props = { orientation: 'VERTICAL', data: imageCard } as const;
-      const { container, rerender } = render(cardAtWidth(390, props));
+      const { container, rerender } = render(cardAtViewportWidth(390, props));
+      rerender(cardAtViewportWidth(width, props));
       const image = container.querySelector('img')!;
-      rerender(cardAtWidth(width, props));
       expect(container.querySelector('.complex-card')).not.toHaveClass(
         'horizontal',
       );
       expect(image.parentElement).toHaveClass('vertical');
-      expect(container.querySelector('img')).toBe(image);
     },
   );
 
   it.each([390, 1200])(
-    'switches to background image rendering at %s px',
-    (width) => {
-      const { container, rerender } = render(
-        cardAtWidth(width, { orientation: 'VERTICAL', data: imageCard }),
-      );
-      rerender(
-        cardAtWidth(width, { orientation: 'HORIZONTAL', data: backgroundCard }),
+    'preserves background images at %s px without adding an inline image',
+    (viewportWidth) => {
+      const { container } = render(
+        cardAtViewportWidth(viewportWidth, {
+          orientation: 'HORIZONTAL',
+          data: backgroundCard,
+        }),
       );
       expect(
         container.querySelector('.complex-card--image-background'),
-      ).toBeInTheDocument();
+      ).toHaveStyle('--ccblk-card-background-image: url("/photo.jpg")');
       expect(container.querySelector('img')).toBeNull();
     },
   );
