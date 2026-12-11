@@ -33,6 +33,7 @@ def test_older_image_card_data_is_compatible():
             "location": "https://image-location",
             "altText": "description",
             "useAsBackground": False,
+            "position": "start",
         },
     }
 

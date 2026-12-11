@@ -54,6 +54,36 @@ beforeEach(() => {
 });
 
 describe('Studio UI', () => {
+  it('does not offer Grid image placement in the Carousel editor', () => {
+    renderWithConfig(
+      <StudioUI
+        initData={{
+          ...defaultInitData,
+          cards: [
+            {
+              id: 1,
+              name: 'Photo',
+              title: 'Photo',
+              orientation: 'HORIZONTAL',
+              secondaryContent: {
+                kind: 'IMAGE',
+                location: '/photo.jpg',
+                altText: 'Landscape',
+                position: 'end',
+              },
+            },
+          ],
+        }}
+      />,
+    );
+    expect(
+      screen.getByRole('checkbox', { name: 'Use image as card background' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('combobox', { name: 'Image position' }),
+    ).not.toBeInTheDocument();
+  });
+
   it('shows the Content tab with the carousel editor by default', () => {
     renderWithConfig(<StudioUI initData={defaultInitData} />);
 

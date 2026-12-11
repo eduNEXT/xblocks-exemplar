@@ -58,6 +58,56 @@ const makeInitData = (overrides: Partial<InitData> = {}): InitData => ({
 });
 
 describe('Card Grid StudentUI', () => {
+  it.each([
+    { name: 'legacy image', imageFields: {}, expectedOrder: 4 },
+    {
+      name: 'Start image',
+      imageFields: { position: 'start' },
+      expectedOrder: 4,
+    },
+    { name: 'End image', imageFields: { position: 'end' }, expectedOrder: 2 },
+  ] as const)(
+    'keeps $name placement through layout and viewport changes',
+    ({ imageFields, expectedOrder }) => {
+      const cards: CardData[] = [
+        {
+          id: 1,
+          name: 'Photo',
+          title: 'Card text',
+          secondaryContent: {
+            kind: 'IMAGE',
+            location: '/photo.jpg',
+            altText: 'Landscape',
+            ...imageFields,
+          },
+        },
+      ];
+      const ui = (orientation: InitData['orientation'], width: number) => (
+        <ResponsiveContext.Provider value={{ width }}>
+          <StudentUI
+            runtime={mockRuntime}
+            initData={makeInitData({ cards, orientation })}
+          />
+        </ResponsiveContext.Provider>
+      );
+      const { container, rerender } = render(ui('VERTICAL', 1440));
+      const checkOrder = () => {
+        const image = screen.getByRole('img', { name: 'Landscape' });
+        const body = container.querySelector('.complex-card-body')!;
+        expect(image.compareDocumentPosition(body)).toBe(expectedOrder);
+      };
+      checkOrder();
+      rerender(ui('HORIZONTAL', 1440));
+      checkOrder();
+      rerender(ui('HORIZONTAL', 390));
+      checkOrder();
+      rerender(ui('HORIZONTAL', 768));
+      checkOrder();
+      rerender(ui('VERTICAL', 1440));
+      checkOrder();
+    },
+  );
+
   it('marks highlights and updates the vertical layout scope when orientation changes', () => {
     const highlight: CardData = {
       id: 4,

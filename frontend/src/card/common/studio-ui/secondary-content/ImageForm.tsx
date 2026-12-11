@@ -9,7 +9,13 @@ import type {
   Orientation,
 } from '@/card/common/types';
 
-export default function ImageForm({ cardIndex }: { cardIndex: number }) {
+export default function ImageForm({
+  cardIndex,
+  enableImagePosition = false,
+}: {
+  cardIndex: number;
+  enableImagePosition?: boolean;
+}) {
   const { values, handleChange, setFieldValue } =
     useFormikContext<FormDataPartial>();
   const [isDecorative, setIsDecorative] = useState(false);
@@ -93,6 +99,25 @@ export default function ImageForm({ cardIndex }: { cardIndex: number }) {
           disabled={isDecorative}
         />
       </Form.Group>
+      {enableImagePosition && !image.useAsBackground && (
+        <Form.Group controlId={`card-${cardIndex}-image-position`}>
+          <Form.Label>Image position</Form.Label>
+          <Form.Control
+            as="select"
+            name={`${prefix}.position`}
+            value={image.position ?? 'start'}
+            onChange={handleChange}
+          >
+            <option value="start">Start</option>
+            <option value="end">End</option>
+          </Form.Control>
+          <Form.Text>
+            Start places the image above the text in vertical cards and to its
+            left in horizontal cards. End places it below or to the right. When
+            cards stack on small screens, Start is above and End is below.
+          </Form.Text>
+        </Form.Group>
+      )}
     </>
   );
 }

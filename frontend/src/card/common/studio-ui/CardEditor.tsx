@@ -21,6 +21,7 @@ import ContentHighlightForm from './secondary-content/ContentHiglightForm';
 interface CardEditorProps {
   cardIndex: number;
   enableOrientation?: boolean;
+  enableImagePosition?: boolean;
 }
 
 function blankContent(ct: CardType): CardData['secondaryContent'] {
@@ -49,14 +50,23 @@ function blankContent(ct: CardType): CardData['secondaryContent'] {
   }
 }
 
-const SecondaryForm: Record<CardType, FC<{ cardIndex: number }>> = {
+const SecondaryForm: Record<
+  CardType,
+  FC<{ cardIndex: number; enableImagePosition?: boolean }>
+> = {
   IMAGE: ImageForm,
   RICH_LIST: IconListItemForm,
   CONTENT_HIGHLIGHT: ContentHighlightForm,
   HOVER_LIST: HoverListItemForm,
 };
 
-function SecondaryContentForm({ cardIndex }: { cardIndex: number }) {
+function SecondaryContentForm({
+  cardIndex,
+  enableImagePosition,
+}: {
+  cardIndex: number;
+  enableImagePosition: boolean;
+}) {
   const { values, handleChange, handleBlur, setFieldValue } =
     useFormikContext<FormDataPartial>();
   const card = values.cards[cardIndex];
@@ -144,7 +154,12 @@ function SecondaryContentForm({ cardIndex }: { cardIndex: number }) {
         )}
       </div>
       <div className="col">
-        {ActiveForm && <ActiveForm cardIndex={cardIndex} />}
+        {ActiveForm && (
+          <ActiveForm
+            cardIndex={cardIndex}
+            enableImagePosition={enableImagePosition}
+          />
+        )}
       </div>
     </div>
   );
@@ -153,6 +168,7 @@ function SecondaryContentForm({ cardIndex }: { cardIndex: number }) {
 export default function CardEditor({
   cardIndex,
   enableOrientation = false,
+  enableImagePosition = false,
 }: CardEditorProps) {
   const { values, setFieldValue, handleChange, handleBlur } =
     useFormikContext<FormDataPartial>();
@@ -244,7 +260,10 @@ export default function CardEditor({
         </Form.Control>
       </Form.Group>
       {card.secondaryContent?.kind && (
-        <SecondaryContentForm cardIndex={cardIndex} />
+        <SecondaryContentForm
+          cardIndex={cardIndex}
+          enableImagePosition={enableImagePosition}
+        />
       )}
     </div>
   );

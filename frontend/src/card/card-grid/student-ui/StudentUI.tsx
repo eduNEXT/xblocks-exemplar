@@ -60,6 +60,11 @@ function StudentUI({
             >
               <ComplexCard
                 imageFit={orientation === 'HORIZONTAL' ? 'contain' : 'cover'}
+                imagePosition={
+                  c.secondaryContent?.kind === 'IMAGE'
+                    ? c.secondaryContent.position
+                    : undefined
+                }
                 orientation={orientation}
                 data={c}
                 position="" // disable the numbering that appears in carousel

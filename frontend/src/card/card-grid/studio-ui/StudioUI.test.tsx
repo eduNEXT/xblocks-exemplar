@@ -65,6 +65,76 @@ beforeEach(() => {
 });
 
 describe('Studio UI', () => {
+  it('saves independent image positions through card, background and layout changes', async () => {
+    const user = userEvent.setup();
+    const cards = [1, 2].map((id) => ({
+      id,
+      name: `Photo ${id}`,
+      title: `Photo ${id}`,
+      secondaryContent: {
+        kind: 'IMAGE' as const,
+        location: 'https://picsum.photos/600/400',
+        altText: `Landscape ${id}`,
+      },
+    }));
+    renderWithConfig(<StudioUI initData={{ ...defaultInitData, cards }} />);
+
+    expect(
+      screen.getByRole('combobox', { name: 'Image position' }),
+    ).toHaveValue('start');
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Image position' }),
+      'end',
+    );
+    await user.click(
+      screen.getByRole('checkbox', { name: 'Use image as card background' }),
+    );
+    expect(
+      screen.queryByRole('combobox', { name: 'Image position' }),
+    ).not.toBeInTheDocument();
+    await user.click(
+      screen.getByRole('checkbox', { name: 'Use image as card background' }),
+    );
+    expect(
+      screen.getByRole('combobox', { name: 'Image position' }),
+    ).toHaveValue('end');
+
+    await user.click(screen.getByText('Photo 2'));
+    expect(
+      screen.getByRole('combobox', { name: 'Image position' }),
+    ).toHaveValue('start');
+    await user.click(screen.getByText('Photo 1'));
+    expect(
+      screen.getByRole('combobox', { name: 'Image position' }),
+    ).toHaveValue('end');
+
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
+    await user.click(screen.getByRole('button', { name: /Vertical Cards/ }));
+    await user.click(screen.getByRole('button', { name: /Horizontal Cards/ }));
+    await user.click(screen.getByRole('tab', { name: 'Content' }));
+    expect(
+      screen.getByRole('combobox', { name: 'Image position' }),
+    ).toHaveValue('end');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(saveStudioBlock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          cards: [
+            {
+              ...cards[0],
+              secondaryContent: {
+                ...cards[0].secondaryContent,
+                position: 'end',
+                useAsBackground: false,
+              },
+            },
+            cards[1],
+          ],
+        }),
+      }),
+    );
+  });
+
   it('shows the Content tab with the card editor by default', () => {
     renderWithConfig(<StudioUI initData={defaultInitData} />);
 

@@ -10,7 +10,7 @@ export default function ContentForm() {
 
   return (
     <div>
-      <CardListEditor />
+      <CardListEditor enableImagePosition />
       <Form.Group className="card-studio-field">
         <Form.Label>Leading Content</Form.Label>
         <Form.Text muted>

@@ -113,6 +113,7 @@ class ImageData(BaseModel):
     location: str
     altText: str
     useAsBackground: bool = False
+    position: Literal["start", "end"] = "start"
 
     def searchable_text(self) -> str:
         """Learner-visible text for search indexing; the image URL is not indexed."""

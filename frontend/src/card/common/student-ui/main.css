@@ -186,6 +186,30 @@
   margin-top: var(--card-section-gap, var(--pgn-spacing-spacer-4-5, 32px));
 }
 
+/* End images meet the outside bottom/right corners instead of the top/left. */
+.card-grid-xblock
+  .complex-card.pgn__card.complex-card--image-end
+  .pgn__card-wrapper-image-cap {
+  overflow: hidden;
+  border-radius: 0;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.card-grid-xblock
+  .complex-card.pgn__card.complex-card--image-end.horizontal
+  .pgn__card-wrapper-image-cap {
+  border-radius: 0;
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.card-grid-xblock
+  .complex-card.pgn__card.complex-card--image-end
+  .pgn__card-image-cap {
+  border-radius: 0;
+}
+
 .card-grid-description,
 .card-grid-footer-description {
   line-height: var(

@@ -25,18 +25,21 @@ interface ComplexCardProps {
   data: CardData;
   position?: string;
   imageFit?: ImageFit;
+  imagePosition?: ImageData['position'];
 }
 
 interface ContentLayoutProps {
   orientation: Orientation;
   secondaryContent: Card['secondaryContent'];
   imageFit?: ImageFit;
+  imagePosition?: ImageData['position'];
 }
 
 export const ContentLayout = ({
   orientation,
   secondaryContent,
   imageFit = 'cover',
+  imagePosition = 'start',
   children,
 }: PropsWithChildren<ContentLayoutProps>) => {
   let secondaryContentElement = null;
@@ -49,6 +52,7 @@ export const ContentLayout = ({
       }
       return (
         <>
+          {imagePosition === 'end' && children}
           {imageFit === 'contain' ? (
             <ContainedImageCap
               src={imageContent.location}
@@ -60,7 +64,7 @@ export const ContentLayout = ({
               srcAlt={imageContent.altText}
             />
           )}
-          {children}
+          {imagePosition === 'start' && children}
         </>
       );
     }
@@ -105,6 +109,7 @@ export default function ComplexCard({
   data,
   position,
   imageFit = 'cover',
+  imagePosition = 'start',
 }: ComplexCardProps) {
   // Use minWidth so 768px matches Grid's tablet layout; small.maxWidth can include it.
   const isTabletUp = useMediaQuery({ minWidth: breakpoints.medium.minWidth });
@@ -115,6 +120,16 @@ export default function ComplexCard({
       ? (data.secondaryContent as ImageData)
       : null;
   const useImageBackground = imageContent?.useAsBackground ?? false;
+  let cardClassName = 'complex-card';
+  if (useImageBackground) {
+    cardClassName += ' complex-card--image-background';
+  }
+  if (containImage && imageContent && !useImageBackground) {
+    cardClassName += ' complex-card--contained-image';
+  }
+  if (imageContent && !useImageBackground && imagePosition === 'end') {
+    cardClassName += ' complex-card--image-end';
+  }
   const cardStyle = useImageBackground
     ? ({
         '--ccblk-card-background-image': `url("${imageContent?.location}")`,
@@ -124,19 +139,14 @@ export default function ComplexCard({
   return (
     <Card
       orientation={layoutOrientation.toLowerCase()}
-      className={
-        'complex-card' +
-        (useImageBackground ? ' complex-card--image-background' : '') +
-        (containImage && imageContent && !useImageBackground
-          ? ' complex-card--contained-image'
-          : '')
-      }
+      className={cardClassName}
       style={cardStyle}
     >
       <ContentLayout
         orientation={layoutOrientation}
         secondaryContent={data.secondaryContent}
         imageFit={imageFit}
+        imagePosition={imagePosition}
       >
         <Card.Body
           className={
