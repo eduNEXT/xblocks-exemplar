@@ -1,3 +1,4 @@
+import { ResponsiveContext } from '@openedx/paragon';
 import { render, screen } from '@opencraft/xblock-react-utils/testing';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import { describe, it, expect, vi } from 'vitest';
@@ -12,7 +13,11 @@ const mockCards: Array<CardData> = [
     id: 1,
     name: 'Card 1',
     title: 'Card 1',
-    secondaryContent: { kind: 'IMAGE', location: '', altText: '' },
+    secondaryContent: {
+      kind: 'IMAGE',
+      location: '/photo.jpg',
+      altText: 'Photo',
+    },
   },
   {
     id: 2,
@@ -52,7 +57,7 @@ const makeInitData = (overrides: Partial<InitData> = {}): InitData => ({
   ...overrides,
 });
 
-describe('StudentUI', () => {
+describe('Card Grid StudentUI', () => {
   it('marks highlights and updates the vertical layout scope when orientation changes', () => {
     const highlight: CardData = {
       id: 4,
@@ -72,11 +77,13 @@ describe('StudentUI', () => {
     expect(container.querySelector('.card-grid-xblock')).toHaveClass(
       'card-grid-xblock--vertical',
     );
-    const marked = container.querySelectorAll(
+    const highlightColumns = container.querySelectorAll(
       '.card-grid-card-column--highlight',
     );
-    expect(marked).toHaveLength(1);
-    expect(marked[0]).toContainElement(screen.getByText('Highlighted detail'));
+    expect(highlightColumns).toHaveLength(1);
+    expect(highlightColumns[0]).toContainElement(
+      screen.getByText('Highlighted detail'),
+    );
     rerender(
       <StudentUI
         runtime={mockRuntime}
@@ -150,6 +157,57 @@ describe('StudentUI', () => {
     expect(container.querySelectorAll('.col-lg-6').length).toBeGreaterThan(0);
     expect(container.querySelector('.col-lg-4')).not.toBeInTheDocument();
   });
+
+  it.each([
+    {
+      authoredOrientation: 'HORIZONTAL',
+      viewportWidth: 1200,
+      expectedContainedImage: true,
+      expectedHorizontalLayout: true,
+    },
+    {
+      authoredOrientation: 'HORIZONTAL',
+      viewportWidth: 390,
+      expectedContainedImage: true,
+      expectedHorizontalLayout: false,
+    },
+    {
+      authoredOrientation: 'VERTICAL',
+      viewportWidth: 1200,
+      expectedContainedImage: false,
+      expectedHorizontalLayout: false,
+    },
+    {
+      authoredOrientation: 'VERTICAL',
+      viewportWidth: 390,
+      expectedContainedImage: false,
+      expectedHorizontalLayout: false,
+    },
+  ] as const)(
+    'preserves image fitting for $authoredOrientation cards at $viewportWidth px',
+    ({
+      authoredOrientation,
+      viewportWidth,
+      expectedContainedImage,
+      expectedHorizontalLayout,
+    }) => {
+      const { container } = render(
+        <ResponsiveContext.Provider value={{ width: viewportWidth }}>
+          <StudentUI
+            runtime={mockRuntime}
+            initData={makeInitData({ orientation: authoredOrientation })}
+          />
+        </ResponsiveContext.Provider>,
+      );
+      const card = container.querySelector('.complex-card')!;
+      expect(card.classList.contains('complex-card--contained-image')).toBe(
+        expectedContainedImage,
+      );
+      expect(card.classList.contains('horizontal')).toBe(
+        expectedHorizontalLayout,
+      );
+    },
+  );
 
   it('renders no cards when the cards array is empty', () => {
     render(

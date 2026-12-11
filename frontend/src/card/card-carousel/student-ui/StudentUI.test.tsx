@@ -1,3 +1,4 @@
+import { ResponsiveContext } from '@openedx/paragon';
 import { render, screen } from '@opencraft/xblock-react-utils/testing';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import { describe, it, expect, vi } from 'vitest';
@@ -44,7 +45,7 @@ const mockCards: Array<CarouselCardData> = [
   },
 ];
 
-describe('StudentUI', () => {
+describe('Card Carousel StudentUI', () => {
   it('renders a CardCarousel with displayName as aria-label', () => {
     render(
       <StudentUI
@@ -104,17 +105,27 @@ describe('StudentUI', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders each card with its own orientation', () => {
-    const { container } = render(
-      <StudentUI
-        runtime={mockRuntime}
-        initData={{
-          cards: mockCards,
-          displayName: 'Test',
-        }}
-      />,
+  it('stacks every card on mobile and restores each authored orientation on desktop', () => {
+    const carouselAtWidth = (viewportWidth: number) => (
+      <ResponsiveContext.Provider value={{ width: viewportWidth }}>
+        <StudentUI
+          runtime={mockRuntime}
+          initData={{ cards: mockCards, displayName: 'Test' }}
+        />
+      </ResponsiveContext.Provider>
     );
-    expect(container.querySelectorAll('.pgn__card.horizontal')).toHaveLength(1);
+    const { container, rerender } = render(carouselAtWidth(1200));
+    const cardOrientations = () =>
+      [...container.querySelectorAll('.complex-card')].map((card) =>
+        card.classList.contains('horizontal'),
+      );
+    expect(cardOrientations()).toEqual([false, true, false]);
+
+    rerender(carouselAtWidth(390));
+    expect(cardOrientations()).toEqual([false, false, false]);
+
+    rerender(carouselAtWidth(1200));
+    expect(cardOrientations()).toEqual([false, true, false]);
   });
 
   it('uses horizontal carousel column sizes when any card is horizontal', () => {
@@ -179,7 +190,7 @@ describe('StudentUI', () => {
   });
 
   it('renders no cards when cards array is empty', () => {
-    render(
+    const { container } = render(
       <StudentUI
         runtime={mockRuntime}
         initData={{
@@ -188,7 +199,7 @@ describe('StudentUI', () => {
         }}
       />,
     );
-    expect(screen.queryAllByTestId('complex-card')).toHaveLength(0);
+    expect(container.querySelectorAll('.complex-card')).toHaveLength(0);
   });
 
   it('renders without error when displayName is empty', () => {
