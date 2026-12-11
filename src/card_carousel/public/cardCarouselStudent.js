@@ -1099,11 +1099,13 @@ var Be = ({ orientation: e, secondaryContent: t, imageFit: n = "cover", imagePos
 	});
 };
 function Ve({ orientation: e, data: t, position: n, imageFit: r = "cover", imagePosition: i = "start" }) {
-	let a = f({ minWidth: h.medium.minWidth }) ? e : "VERTICAL", o = r === "contain", s = t.secondaryContent?.kind === "IMAGE" ? t.secondaryContent : null, c = s?.useAsBackground ?? !1, l = c ? { "--ccblk-card-background-image": `url("${s?.location}")` } : void 0;
+	let a = f({ minWidth: h.medium.minWidth }) ? e : "VERTICAL", o = r === "contain", s = t.secondaryContent?.kind === "IMAGE" ? t.secondaryContent : null, c = s?.useAsBackground ?? !1, l = "complex-card";
+	c && (l += " complex-card--image-background"), o && s && !c && (l += " complex-card--contained-image"), s && !c && i === "end" && (l += " complex-card--image-end");
+	let d = c ? { "--ccblk-card-background-image": `url("${s?.location}")` } : void 0;
 	return /* @__PURE__ */ (0, Z.jsx)(X, {
 		orientation: a.toLowerCase(),
-		className: "complex-card" + (c ? " complex-card--image-background" : "") + (o && s && !c ? " complex-card--contained-image" : "") + (s && !c && i === "end" ? " complex-card--image-end" : ""),
-		style: l,
+		className: l,
+		style: d,
 		children: /* @__PURE__ */ (0, Z.jsx)(Be, {
 			orientation: a,
 			secondaryContent: t.secondaryContent,
