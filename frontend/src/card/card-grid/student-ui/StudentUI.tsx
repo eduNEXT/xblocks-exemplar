@@ -44,10 +44,7 @@ function StudentUI({
   }
 
   return (
-    <div
-      className={className}
-      style={{ backgroundColor }}
-    >
+    <div className={className} style={{ backgroundColor }}>
       <div className="card-grid-container">
         <Row className="card-grid-description-row">
           <Col xs={12}>
