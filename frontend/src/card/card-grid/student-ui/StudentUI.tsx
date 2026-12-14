@@ -36,11 +36,15 @@ function StudentUI({
     offset = { lg: { span: sizes.lg, offset: sizes.lg / 2 } };
   }
 
+  let className = 'card-grid-xblock';
+  if (orientation === 'HORIZONTAL') {
+    className += ' card-grid-xblock--horizontal';
+  } else if (orientation === 'VERTICAL') {
+    className += ' card-grid-xblock--vertical';
+  }
+
   return (
-    <div
-      className={`card-grid-xblock${orientation === 'VERTICAL' ? ' card-grid-xblock--vertical' : ''}`}
-      style={{ backgroundColor }}
-    >
+    <div className={className} style={{ backgroundColor }}>
       <div className="card-grid-container">
         <Row className="card-grid-description-row">
           <Col xs={12}>
