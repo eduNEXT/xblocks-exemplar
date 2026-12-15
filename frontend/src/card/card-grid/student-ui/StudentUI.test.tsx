@@ -3,7 +3,7 @@ import { render, screen } from '@opencraft/xblock-react-utils/testing';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import { describe, it, expect, vi } from 'vitest';
 import StudentUI from './StudentUI';
-import { type CardData } from '@/card/common/types';
+import type { CardData, ImageData } from '@/card/common/types';
 import type { InitData } from '@/card/card-grid/types';
 
 const mockRuntime: XBlockRuntime = { handlerUrl: vi.fn(), notify: vi.fn() };
@@ -58,6 +58,127 @@ const makeInitData = (overrides: Partial<InitData> = {}): InitData => ({
 });
 
 describe('Card Grid StudentUI', () => {
+  it.each([
+    {
+      name: 'legacy image',
+      imageFields: {},
+      expectedDocumentPosition: Node.DOCUMENT_POSITION_FOLLOWING,
+      expectedEndMarkers: 0,
+    },
+    {
+      name: 'Start image',
+      imageFields: { position: 'start' },
+      expectedDocumentPosition: Node.DOCUMENT_POSITION_FOLLOWING,
+      expectedEndMarkers: 0,
+    },
+    {
+      name: 'End image',
+      imageFields: { position: 'end' },
+      expectedDocumentPosition: Node.DOCUMENT_POSITION_PRECEDING,
+      expectedEndMarkers: 1,
+    },
+  ] as const)(
+    'keeps $name placement through layout and viewport changes',
+    ({ imageFields, expectedDocumentPosition, expectedEndMarkers }) => {
+      const cards: CardData[] = [
+        {
+          id: 1,
+          name: 'Photo',
+          title: 'Card text',
+          secondaryContent: {
+            kind: 'IMAGE',
+            location: '/photo.jpg',
+            altText: 'Landscape',
+            ...imageFields,
+          },
+        },
+      ];
+      const ui = (orientation: InitData['orientation'], width: number) => (
+        <ResponsiveContext.Provider value={{ width }}>
+          <StudentUI
+            runtime={mockRuntime}
+            initData={makeInitData({ cards, orientation })}
+          />
+        </ResponsiveContext.Provider>
+      );
+      const { container, rerender } = render(ui('VERTICAL', 1440));
+      const checkLayout = (expectedOrientation: 'vertical' | 'horizontal') => {
+        const image = screen.getByRole('img', { name: 'Landscape' });
+        const body = container.querySelector('.complex-card-body')!;
+        expect(image.compareDocumentPosition(body)).toBe(
+          expectedDocumentPosition,
+        );
+        expect(image.parentElement).toHaveClass(expectedOrientation);
+        expect(
+          container.querySelectorAll('.complex-card--image-end'),
+        ).toHaveLength(expectedEndMarkers);
+      };
+      checkLayout('vertical');
+      rerender(ui('HORIZONTAL', 1440));
+      checkLayout('horizontal');
+      rerender(ui('HORIZONTAL', 767));
+      checkLayout('vertical');
+      rerender(ui('HORIZONTAL', 768));
+      checkLayout('horizontal');
+      rerender(ui('VERTICAL', 1440));
+      checkLayout('vertical');
+    },
+  );
+
+  it.each(['VERTICAL', 'HORIZONTAL'] as const)(
+    'ignores End placement in %s background mode and restores it on exit',
+    (orientation) => {
+      const imageContent: ImageData = {
+        kind: 'IMAGE',
+        location: 'https://picsum.photos/600/400',
+        altText: 'Landscape',
+        position: 'end',
+        useAsBackground: true,
+      };
+      const imageCard: CardData = {
+        id: 1,
+        name: 'Background photo',
+        title: 'Card text',
+        secondaryContent: imageContent,
+      };
+      const ui = (card: CardData) => (
+        <ResponsiveContext.Provider value={{ width: 1440 }}>
+          <StudentUI
+            runtime={mockRuntime}
+            initData={makeInitData({ cards: [card], orientation })}
+          />
+        </ResponsiveContext.Provider>
+      );
+      const { container, rerender } = render(ui(imageCard));
+      const card = container.querySelector('.complex-card')!;
+      expect(card).toHaveClass('complex-card--image-background');
+      expect(card).toHaveStyle(
+        '--ccblk-card-background-image: url("https://picsum.photos/600/400")',
+      );
+      expect(card).not.toHaveClass('complex-card--image-end');
+      expect(screen.queryByRole('img')).not.toBeInTheDocument();
+      expect(screen.getByText('Card text')).toBeInTheDocument();
+
+      rerender(
+        ui({
+          ...imageCard,
+          secondaryContent: {
+            ...imageContent,
+            useAsBackground: false,
+          },
+        }),
+      );
+      const image = screen.getByRole('img', { name: 'Landscape' });
+      const body = container.querySelector('.complex-card-body')!;
+      expect(card).not.toHaveClass('complex-card--image-background');
+      expect(card).toHaveClass('complex-card--image-end');
+      expect(image.compareDocumentPosition(body)).toBe(
+        Node.DOCUMENT_POSITION_PRECEDING,
+      );
+      expect(screen.getAllByText('Card text')).toHaveLength(1);
+    },
+  );
+
   it('marks highlights and updates the vertical layout scope when orientation changes', () => {
     const highlight: CardData = {
       id: 4,
