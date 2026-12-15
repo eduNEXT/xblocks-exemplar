@@ -44,21 +44,20 @@
       var(--pgn-color-light-100)
     );
 
-    // The styles below make an overlay on the image to put the image in the background.
-    // This is done via pseudo style so that the text is given more attention. Hence all other elements
-    // here are given a higher z-index.
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 0;
-      pointer-events: none;
-    }
+    .card-grid-xblock & {
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 0;
+        pointer-events: none;
+      }
 
-    > * {
-      position: relative;
-      z-index: 1;
+      > * {
+        position: relative;
+        z-index: 1;
+      }
     }
 
     .pgn__card-section,
