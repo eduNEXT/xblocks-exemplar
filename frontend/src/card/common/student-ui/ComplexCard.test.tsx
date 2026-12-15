@@ -244,22 +244,6 @@ describe('ComplexCard — card content', () => {
     altText: 'Alt',
   };
 
-  it('renders a badge when position is provided', () => {
-    render(
-      <ComplexCard
-        orientation="HORIZONTAL"
-        data={{
-          name: 'image card',
-          id: 1,
-          title: 'My Card Title',
-          secondaryContent: imageData,
-        }}
-        position="1/3"
-      />,
-    );
-    expect(screen.getByText('1/3')).toBeInTheDocument();
-  });
-
   it('renders tittle, subtitle and description', () => {
     render(
       <ComplexCard

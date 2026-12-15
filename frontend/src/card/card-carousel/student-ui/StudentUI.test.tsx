@@ -1,7 +1,7 @@
 import { ResponsiveContext } from '@openedx/paragon';
 import { render, screen } from '@opencraft/xblock-react-utils/testing';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, onTestFinished } from 'vitest';
 import StudentUI from './StudentUI';
 import { type CarouselCardData } from '@/card/card-carousel/types';
 
@@ -73,6 +73,32 @@ describe('Card Carousel StudentUI', () => {
       />,
     );
     expect(screen.getAllByText(/Card \d/)).toHaveLength(3);
+  });
+
+  it('renders the carousel navigation', () => {
+    // jsdom computes no layout, so Paragon would treat every card as visible
+    // and hide the controls. Fake a track whose cards overflow it.
+    const offsetWidth = vi
+      .spyOn(HTMLElement.prototype, 'offsetWidth', 'get')
+      .mockReturnValue(400);
+    const scrollWidth = vi
+      .spyOn(HTMLElement.prototype, 'scrollWidth', 'get')
+      .mockReturnValue(1200);
+    onTestFinished(() => {
+      offsetWidth.mockRestore();
+      scrollWidth.mockRestore();
+    });
+    render(
+      <StudentUI
+        runtime={mockRuntime}
+        initData={{ cards: mockCards, displayName: 'Test' }}
+      />,
+    );
+    expect(
+      screen.getByRole('navigation', {
+        name: 'Choose a card',
+      }),
+    ).toBeVisible();
   });
 
   it('sets the configured background color on the outer container', () => {
@@ -158,35 +184,6 @@ describe('Card Carousel StudentUI', () => {
     );
     expect(container.querySelectorAll('.col-lg-6').length).toBeGreaterThan(0);
     expect(container.querySelector('.col-lg-10')).not.toBeInTheDocument();
-  });
-
-  it('renders cards with position indicators', () => {
-    render(
-      <StudentUI
-        runtime={mockRuntime}
-        initData={{
-          cards: mockCards,
-          displayName: 'Test',
-        }}
-      />,
-    );
-    expect(screen.getByText('1 / 3')).toBeInTheDocument();
-    expect(screen.getByText('2 / 3')).toBeInTheDocument();
-    expect(screen.getByText('3 / 3')).toBeInTheDocument();
-  });
-
-  it('renders cards without position indicators when numbering is disabled', () => {
-    render(
-      <StudentUI
-        runtime={mockRuntime}
-        initData={{
-          cards: mockCards,
-          displayName: 'Test',
-          disableNumbering: true,
-        }}
-      />,
-    );
-    expect(screen.queryAllByText(/\d \/ \d/)).toHaveLength(0);
   });
 
   it('renders no cards when cards array is empty', () => {
