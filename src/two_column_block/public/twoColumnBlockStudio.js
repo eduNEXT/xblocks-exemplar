@@ -8074,7 +8074,7 @@ of.defaultProps = {
 };
 // src/two-column-block/types.ts
 var sf = /* @__PURE__ */ function(e) {
-	return e.Text = "text", e.LessonList = "lessonList", e.LessonIntro = "lessonIntro", e.ImageGrid = "imageGrid", e.RawHTML = "rawHTML", e;
+	return e.Text = "text", e.LessonList = "lessonList", e.LessonIntro = "lessonIntro", e.ImageGrid = "imageGrid", e.RawHTML = "rawHTML", e.Image = "image", e.TextCallout = "textCallout", e;
 }({}), cf = (e) => {
 	switch (e) {
 		case "text": return {
@@ -8126,6 +8126,21 @@ var sf = /* @__PURE__ */ function(e) {
 		case "rawHTML": return {
 			kind: e,
 			html: ""
+		};
+		case "image": return {
+			kind: e,
+			url: "",
+			decorative: !1,
+			alt: "",
+			onClickUrl: ""
+		};
+		case "textCallout": return {
+			kind: e,
+			content: "",
+			alignment: "start",
+			fontSize: "small",
+			backgroundColor: "#FFFAF0",
+			color: "#2F4F4F"
 		};
 	}
 }, lf = function() {
@@ -50686,7 +50701,10 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 		/* @__PURE__ */ (0, J.jsxs)(U.Group, {
 			className: "two-column-editor-field",
 			children: [
-				/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Alt text" }),
+				/* @__PURE__ */ (0, J.jsx)(U.Label, {
+					className: "d-block",
+					children: "Alt text"
+				}),
 				/* @__PURE__ */ (0, J.jsx)(U.Checkbox, {
 					className: "two-column-editor-checkbox",
 					checked: e.featuredImage.decorative,
@@ -50775,7 +50793,10 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 		/* @__PURE__ */ (0, J.jsxs)(U.Group, {
 			className: "two-column-editor-field",
 			children: [
-				/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Alt text" }),
+				/* @__PURE__ */ (0, J.jsx)(U.Label, {
+					className: "d-block",
+					children: "Alt text"
+				}),
 				/* @__PURE__ */ (0, J.jsx)(U.Checkbox, {
 					className: "two-column-editor-checkbox",
 					checked: e.bottomImage.decorative,
@@ -50912,7 +50933,138 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 			})] })]
 		})
 	] });
-}, Gf = ({ data: e, onUpdate: t }) => /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+}, Gf = ({ data: e, onUpdate: t }) => {
+	let n = (0, T.useCallback)(async (n) => t({
+		...e,
+		url: n
+	}), [e, t]), r = (0, T.useCallback)(async (e) => await n(e.target.value), [n]);
+	return /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+		/* @__PURE__ */ (0, J.jsxs)(U.Group, {
+			className: "two-column-editor-field",
+			children: [/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Image Source URL" }), /* @__PURE__ */ (0, J.jsx)(Bf, {
+				setValue: n,
+				fileTypes: ["image"],
+				children: /* @__PURE__ */ (0, J.jsx)(U.Control, {
+					value: e.url,
+					onChange: r,
+					placeholder: ""
+				})
+			})]
+		}),
+		/* @__PURE__ */ (0, J.jsxs)(U.Group, {
+			className: "two-column-editor-field",
+			children: [
+				/* @__PURE__ */ (0, J.jsx)(U.Label, {
+					className: "d-block",
+					children: "Alt text"
+				}),
+				/* @__PURE__ */ (0, J.jsx)(U.Checkbox, {
+					className: "two-column-editor-checkbox",
+					checked: e.decorative,
+					onChange: (n) => t({
+						...e,
+						alt: n.target.checked ? "" : e.alt,
+						decorative: n.target.checked
+					}),
+					children: "Decorative image"
+				}),
+				!e.decorative && /* @__PURE__ */ (0, J.jsx)(U.Control, {
+					value: e.alt,
+					onChange: (n) => t({
+						...e,
+						alt: n.target.value
+					}),
+					placeholder: "Alt text"
+				})
+			]
+		}),
+		/* @__PURE__ */ (0, J.jsxs)(U.Group, {
+			className: "two-column-editor-field",
+			children: [/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Image link (optional)" }), /* @__PURE__ */ (0, J.jsx)(U.Control, {
+				value: e.onClickUrl,
+				onChange: (n) => t({
+					...e,
+					onClickUrl: n.target.value
+				}),
+				placeholder: "URL"
+			})]
+		})
+	] });
+}, Kf = ({ data: e, onUpdate: t }) => /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsxs)(U.Group, {
+	className: "two-column-editor-field",
+	children: [/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Text" }), /* @__PURE__ */ (0, J.jsx)(U.Control, {
+		value: e.content,
+		onChange: (n) => t({
+			...e,
+			content: n.target.value
+		}),
+		placeholder: "Enter text"
+	})]
+}), /* @__PURE__ */ (0, J.jsxs)(f, {
+	xs: 2,
+	children: [/* @__PURE__ */ (0, J.jsxs)(a, { children: [/* @__PURE__ */ (0, J.jsxs)(U.Group, {
+		className: "two-column-editor-field",
+		children: [/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Text alignment" }), /* @__PURE__ */ (0, J.jsxs)(U.Control, {
+			value: e.alignment,
+			onChange: (n) => t({
+				...e,
+				alignment: n.target.value
+			}),
+			as: "select",
+			children: [
+				/* @__PURE__ */ (0, J.jsx)("option", {
+					value: "start",
+					children: "Left-aligned"
+				}),
+				/* @__PURE__ */ (0, J.jsx)("option", {
+					value: "center",
+					children: "Centered"
+				}),
+				/* @__PURE__ */ (0, J.jsx)("option", {
+					value: "end",
+					children: "Right-aligned"
+				})
+			]
+		})]
+	}), /* @__PURE__ */ (0, J.jsxs)(U.Group, {
+		className: "two-column-editor-inline-color-field",
+		children: [/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Background color" }), /* @__PURE__ */ (0, J.jsx)(of, {
+			color: e.backgroundColor,
+			setColor: (n) => t({
+				...e,
+				backgroundColor: n
+			}),
+			size: "sm"
+		})]
+	})] }), /* @__PURE__ */ (0, J.jsxs)(a, { children: [/* @__PURE__ */ (0, J.jsxs)(U.Group, {
+		className: "two-column-editor-field",
+		children: [/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Font size" }), /* @__PURE__ */ (0, J.jsxs)(U.Control, {
+			value: e.fontSize,
+			onChange: (n) => t({
+				...e,
+				fontSize: n.target.value
+			}),
+			as: "select",
+			children: [/* @__PURE__ */ (0, J.jsx)("option", {
+				value: "small",
+				children: "Small"
+			}), /* @__PURE__ */ (0, J.jsx)("option", {
+				value: "large",
+				children: "Large"
+			})]
+		})]
+	}), /* @__PURE__ */ (0, J.jsxs)(U.Group, {
+		className: "two-column-editor-inline-color-field",
+		children: [/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Text color" }), /* @__PURE__ */ (0, J.jsx)(of, {
+			color: e.color,
+			setColor: (n) => t({
+				...e,
+				color: n
+			}),
+			size: "sm"
+		})]
+	})] })]
+})] }), qf = ({ data: e, onUpdate: t }) => /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 	/* @__PURE__ */ (0, J.jsxs)(U.Group, {
 		className: "two-column-editor-field",
 		children: [/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Title" }), /* @__PURE__ */ (0, J.jsx)(U.Control, {
@@ -51051,7 +51203,7 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 			placeholder: "URL"
 		})]
 	}) }) })] })
-] }), Kf = ({ data: e, onUpdate: t }) => /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+] }), Jf = ({ data: e, onUpdate: t }) => /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 	/* @__PURE__ */ (0, J.jsxs)(U.Group, {
 		className: "two-column-editor-field",
 		children: [/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Title" }), /* @__PURE__ */ (0, J.jsx)(U.Control, {
@@ -51087,7 +51239,7 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 	(e.lessons.length > 0 ? e.lessons : [{
 		id: "",
 		title: ""
-	}]).map((n, r) => /* @__PURE__ */ (0, J.jsx)(qf, {
+	}]).map((n, r) => /* @__PURE__ */ (0, J.jsx)(Yf, {
 		lesson: n,
 		onUpdate: (n) => t({
 			...e,
@@ -51113,7 +51265,7 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 		}),
 		children: "Add Lesson"
 	}) }) })
-] }), qf = ({ lesson: e, onUpdate: t, onDelete: n }) => /* @__PURE__ */ (0, J.jsxs)(f, {
+] }), Yf = ({ lesson: e, onUpdate: t, onDelete: n }) => /* @__PURE__ */ (0, J.jsxs)(f, {
 	className: "two-column-editor-entry",
 	children: [
 		/* @__PURE__ */ (0, J.jsx)(a, {
@@ -51165,7 +51317,7 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 			})
 		})
 	]
-}), Jf = ({ data: e, onUpdate: t }) => /* @__PURE__ */ (0, J.jsx)(J.Fragment, { children: /* @__PURE__ */ (0, J.jsxs)(U.Group, {
+}), Xf = ({ data: e, onUpdate: t }) => /* @__PURE__ */ (0, J.jsx)(J.Fragment, { children: /* @__PURE__ */ (0, J.jsxs)(U.Group, {
 	className: "two-column-editor-field",
 	children: [/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Raw HTML (e.g. an embed code or interactive activity)" }), /* @__PURE__ */ (0, J.jsx)(U.Control, {
 		value: e.html,
@@ -51177,7 +51329,7 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 		as: "textarea",
 		className: "two-column-editor-raw-html"
 	})]
-}) }), Yf = ({ initialData: e, onSave: t, onCancel: n }) => {
+}) }), Zf = ({ initialData: e, onSave: t, onCancel: n }) => {
 	let [r, i] = (0, T.useState)(e);
 	return /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: "two-column-block-editor editor-with-buttons",
@@ -51207,7 +51359,7 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 							children: "Left Column"
 						}), /* @__PURE__ */ (0, J.jsxs)("div", {
 							className: "two-column-editor-panel",
-							children: [/* @__PURE__ */ (0, J.jsx)(Zf, {
+							children: [/* @__PURE__ */ (0, J.jsx)($f, {
 								layoutType: r.columns.left.kind,
 								onUpdate: (e) => i({
 									...r,
@@ -51216,7 +51368,7 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 										left: cf(e)
 									}
 								})
-							}), /* @__PURE__ */ (0, J.jsx)(Xf, {
+							}), /* @__PURE__ */ (0, J.jsx)(Qf, {
 								data: r.columns.left,
 								onUpdate: (e) => i({
 									...r,
@@ -51253,7 +51405,7 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 							]
 						}), /* @__PURE__ */ (0, J.jsxs)("div", {
 							className: "two-column-editor-panel",
-							children: [/* @__PURE__ */ (0, J.jsx)(Zf, {
+							children: [/* @__PURE__ */ (0, J.jsx)($f, {
 								layoutType: r.columns.right.kind,
 								onUpdate: (e) => i({
 									...r,
@@ -51262,7 +51414,7 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 										right: cf(e)
 									}
 								})
-							}), /* @__PURE__ */ (0, J.jsx)(Xf, {
+							}), /* @__PURE__ */ (0, J.jsx)(Qf, {
 								data: r.columns.right,
 								onUpdate: (e) => i({
 									...r,
@@ -51370,17 +51522,17 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 			})] })
 		})]
 	});
-}, Xf = ({ data: e, onUpdate: t }) => {
+}, Qf = ({ data: e, onUpdate: t }) => {
 	switch (e.kind) {
 		case "text": return /* @__PURE__ */ (0, J.jsx)(If, {
 			data: e,
 			onUpdate: t
 		});
-		case "lessonList": return /* @__PURE__ */ (0, J.jsx)(Kf, {
+		case "lessonList": return /* @__PURE__ */ (0, J.jsx)(Jf, {
 			data: e,
 			onUpdate: t
 		});
-		case "lessonIntro": return /* @__PURE__ */ (0, J.jsx)(Gf, {
+		case "lessonIntro": return /* @__PURE__ */ (0, J.jsx)(qf, {
 			data: e,
 			onUpdate: t
 		});
@@ -51388,12 +51540,20 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 			data: e,
 			onUpdate: t
 		});
-		case "rawHTML": return /* @__PURE__ */ (0, J.jsx)(Jf, {
+		case "rawHTML": return /* @__PURE__ */ (0, J.jsx)(Xf, {
+			data: e,
+			onUpdate: t
+		});
+		case "image": return /* @__PURE__ */ (0, J.jsx)(Gf, {
+			data: e,
+			onUpdate: t
+		});
+		case "textCallout": return /* @__PURE__ */ (0, J.jsx)(Kf, {
 			data: e,
 			onUpdate: t
 		});
 	}
-}, Zf = ({ layoutType: e, onUpdate: t }) => /* @__PURE__ */ (0, J.jsxs)(U.Group, {
+}, $f = ({ layoutType: e, onUpdate: t }) => /* @__PURE__ */ (0, J.jsxs)(U.Group, {
 	className: "two-column-editor-field",
 	children: [/* @__PURE__ */ (0, J.jsx)(U.Label, { children: "Template" }), /* @__PURE__ */ (0, J.jsxs)(U.Control, {
 		value: e,
@@ -51403,6 +51563,10 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 			/* @__PURE__ */ (0, J.jsx)("option", {
 				value: sf.Text,
 				children: "Text"
+			}),
+			/* @__PURE__ */ (0, J.jsx)("option", {
+				value: sf.TextCallout,
+				children: "Text Callout"
 			}),
 			/* @__PURE__ */ (0, J.jsx)("option", {
 				value: sf.LessonList,
@@ -51417,21 +51581,25 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 				children: "Image and Text Grid"
 			}),
 			/* @__PURE__ */ (0, J.jsx)("option", {
+				value: sf.Image,
+				children: "Image"
+			}),
+			/* @__PURE__ */ (0, J.jsx)("option", {
 				value: sf.RawHTML,
 				children: "Raw HTML"
 			})
 		]
 	})]
-}), Qf = ".wrapper.xblock-iframe-content .xblock-v1-studio_view{display:flex}.xblock-root,.xblock-root .react-studio-block,.xblock-root .react-studio-block .container-fluid{height:100%}.react-studio-block{flex-grow:1}.react-studio-block *,.react-studio-block :before,.react-studio-block :after{box-sizing:border-box}.react-studio-block{margin-bottom:0!important}.xblock-actions{border-top:1px solid var(--pgn-color-gray-200);background:var(--pgn-color-white);z-index:1;justify-content:flex-end;gap:.5em;padding:.75em 1em;display:flex;position:sticky;bottom:0;box-shadow:0 -2px 6px #0000000d}.react-colorful{-webkit-user-select:none;user-select:none;cursor:default;flex-direction:column;width:200px;height:200px;display:flex;position:relative}.react-colorful__saturation{background-image:linear-gradient(#0000,#000),linear-gradient(90deg,#fff,#fff0);border-color:#0000 #0000 #000;border-bottom-style:solid;border-bottom-width:12px;border-radius:8px 8px 0 0;flex-grow:1;position:relative}.react-colorful__pointer-fill,.react-colorful__alpha-gradient{content:\"\";pointer-events:none;border-radius:inherit;position:absolute;inset:0}.react-colorful__alpha-gradient,.react-colorful__saturation{box-shadow:inset 0 0 0 1px #0000000d}.react-colorful__hue,.react-colorful__alpha{height:24px;position:relative}.react-colorful__hue{background:linear-gradient(90deg,red 0%,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,red 100%)}.react-colorful__last-control{border-radius:0 0 8px 8px}.react-colorful__interactive{border-radius:inherit;touch-action:none;outline:none;position:absolute;inset:0}.react-colorful__pointer{z-index:1;box-sizing:border-box;background-color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;position:absolute;transform:translate(-50%,-50%);box-shadow:0 2px 4px #0003}.react-colorful__interactive:focus .react-colorful__pointer{transform:translate(-50%,-50%)scale(1.1)}.react-colorful__alpha,.react-colorful__alpha-pointer{background-color:#fff;background-image:url(\"data:image/svg+xml,<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"16\\\" height=\\\"16\\\" fill-opacity=\\\".05\\\"><rect x=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/><rect y=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/></svg>\")}.react-colorful__saturation-pointer{z-index:3}.react-colorful__hue-pointer{z-index:2}.edit-xblock-modal>.modal-actions{display:none!important}.two-column-block-editor{flex-direction:column;justify-content:space-between;display:flex}.two-column-editor-body{padding:var(--two-column-studio-stack-padding,16px)}.two-column-editor-columns{row-gap:var(--two-column-studio-section-gap,24px)}.two-column-editor-column{flex-direction:column;display:flex}.two-column-editor-column-header{margin:var(--two-column-studio-field-gap,16px) 0}.two-column-editor-column-title,.two-column-editor-section-title{font-weight:700}.two-column-editor-column-title{margin:var(--two-column-studio-field-gap,16px) 0}.two-column-editor-column-header .two-column-editor-column-title{margin:0}.two-column-editor-section-title{margin:var(--two-column-studio-section-gap,24px) 0 var(--two-column-studio-field-gap,16px)}.two-column-editor-panel{padding:var(--two-column-studio-entry-padding,24px);border:1px solid var(--two-column-studio-panel-border-color,var(--pgn-color-gray-200));border-radius:var(--two-column-studio-entry-radius,8px);flex-grow:1}.two-column-editor-field{margin-bottom:var(--two-column-studio-field-gap,16px)}.two-column-editor-control-auto{width:auto}.two-column-editor-color-field{display:block}.two-column-editor-actions{padding:var(--two-column-studio-actions-padding,16px)}.two-column-editor-tall-textarea{min-height:160px}.two-column-editor-raw-html{height:7lh}.two-column-editor-subsection-title{margin:var(--two-column-studio-section-gap,24px) 0 0}.two-column-editor-subsection-description{margin-top:0}.two-column-editor-entry{align-items:flex-end}.two-column-editor-label-sm{font-size:var(--two-column-studio-label-font-size,var(--pgn-typography-font-size-sm,.875rem))}.two-column-editor-checkbox{display:flex}.two-column-editor-selectable-content{text-align:center;justify-content:center}.two-column-editor-inline-color-field{gap:var(--two-column-studio-field-gap,16px);display:flex}", $f = (e, t, n) => {
+}), ep = ".wrapper.xblock-iframe-content .xblock-v1-studio_view{display:flex}.xblock-root,.xblock-root .react-studio-block,.xblock-root .react-studio-block .container-fluid{height:100%}.react-studio-block{flex-grow:1}.react-studio-block *,.react-studio-block :before,.react-studio-block :after{box-sizing:border-box}.react-studio-block{margin-bottom:0!important}.xblock-actions{border-top:1px solid var(--pgn-color-gray-200);background:var(--pgn-color-white);z-index:1;justify-content:flex-end;gap:.5em;padding:.75em 1em;display:flex;position:sticky;bottom:0;box-shadow:0 -2px 6px #0000000d}.react-colorful{-webkit-user-select:none;user-select:none;cursor:default;flex-direction:column;width:200px;height:200px;display:flex;position:relative}.react-colorful__saturation{background-image:linear-gradient(#0000,#000),linear-gradient(90deg,#fff,#fff0);border-color:#0000 #0000 #000;border-bottom-style:solid;border-bottom-width:12px;border-radius:8px 8px 0 0;flex-grow:1;position:relative}.react-colorful__pointer-fill,.react-colorful__alpha-gradient{content:\"\";pointer-events:none;border-radius:inherit;position:absolute;inset:0}.react-colorful__alpha-gradient,.react-colorful__saturation{box-shadow:inset 0 0 0 1px #0000000d}.react-colorful__hue,.react-colorful__alpha{height:24px;position:relative}.react-colorful__hue{background:linear-gradient(90deg,red 0%,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,red 100%)}.react-colorful__last-control{border-radius:0 0 8px 8px}.react-colorful__interactive{border-radius:inherit;touch-action:none;outline:none;position:absolute;inset:0}.react-colorful__pointer{z-index:1;box-sizing:border-box;background-color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;position:absolute;transform:translate(-50%,-50%);box-shadow:0 2px 4px #0003}.react-colorful__interactive:focus .react-colorful__pointer{transform:translate(-50%,-50%)scale(1.1)}.react-colorful__alpha,.react-colorful__alpha-pointer{background-color:#fff;background-image:url(\"data:image/svg+xml,<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"16\\\" height=\\\"16\\\" fill-opacity=\\\".05\\\"><rect x=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/><rect y=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/></svg>\")}.react-colorful__saturation-pointer{z-index:3}.react-colorful__hue-pointer{z-index:2}.edit-xblock-modal>.modal-actions{display:none!important}.two-column-block-editor{flex-direction:column;justify-content:space-between;display:flex}.two-column-editor-body{padding:var(--two-column-studio-stack-padding,16px)}.two-column-editor-columns{row-gap:var(--two-column-studio-section-gap,24px)}.two-column-editor-column{flex-direction:column;display:flex}.two-column-editor-column-header{margin:var(--two-column-studio-field-gap,16px) 0}.two-column-editor-column-title,.two-column-editor-section-title{font-weight:700}.two-column-editor-column-title{margin:var(--two-column-studio-field-gap,16px) 0}.two-column-editor-column-header .two-column-editor-column-title{margin:0}.two-column-editor-section-title{margin:var(--two-column-studio-section-gap,24px) 0 var(--two-column-studio-field-gap,16px)}.two-column-editor-panel{padding:var(--two-column-studio-entry-padding,24px);border:1px solid var(--two-column-studio-panel-border-color,var(--pgn-color-gray-200));border-radius:var(--two-column-studio-entry-radius,8px);flex-grow:1}.two-column-editor-field{margin-bottom:var(--two-column-studio-field-gap,16px)}.two-column-editor-control-auto{width:auto}.two-column-editor-color-field{display:block}.two-column-editor-actions{padding:var(--two-column-studio-actions-padding,16px)}.two-column-editor-tall-textarea{min-height:160px}.two-column-editor-raw-html{height:7lh}.two-column-editor-subsection-title{margin:var(--two-column-studio-section-gap,24px) 0 0}.two-column-editor-subsection-description{margin-top:0}.two-column-editor-entry{align-items:flex-end}.two-column-editor-label-sm{font-size:var(--two-column-studio-label-font-size,var(--pgn-typography-font-size-sm,.875rem))}.two-column-editor-checkbox{display:flex}.two-column-editor-selectable-content{text-align:center;justify-content:center}.two-column-editor-inline-color-field{gap:var(--two-column-studio-field-gap,16px);display:flex}", tp = (e, t, n) => {
 	let r = m(t), i = e.handlerUrl(r, "studio_save");
 	_({
 		runtime: e,
 		element: t,
 		config: n.config,
-		styles: Qf
+		styles: ep
 	})(/* @__PURE__ */ (0, J.jsx)(Lf.Provider, {
 		value: n.config,
-		children: /* @__PURE__ */ (0, J.jsx)(Yf, {
+		children: /* @__PURE__ */ (0, J.jsx)(Zf, {
 			initialData: n.data,
 			onSave: (t) => {
 				d({
@@ -51445,4 +51613,4 @@ var J = u(), Ff = ({ value: e, onEditorChange: t, ariaLabel: n, height: r, plugi
 		})
 	}));
 };
-export { $f as renderBlock };
+export { tp as renderBlock };

@@ -14,6 +14,8 @@ import {
 import { CompareArrows } from '@openedx/paragon/icons';
 import { TextLayoutEditor } from './components/TextLayoutEditor.tsx';
 import { ImageGridLayoutEditor } from './components/ImageGridLayoutEditor.tsx';
+import { ImageLayoutEditor } from './components/ImageLayoutEditor.tsx';
+import { TextCalloutLayoutEditor } from './components/TextCalloutLayoutEditor.tsx';
 import { LessonIntroLayoutEditor } from './components/LessonIntroLayoutEditor.tsx';
 import { LessonListLayoutEditor } from './components/LessonListLayoutEditor.tsx';
 import { RawHTMLLayoutEditor } from './components/RawHTMLLayoutEditor.tsx';
@@ -204,6 +206,10 @@ const LayoutEditor = ({ data, onUpdate }: LayoutEditorProps): ReactElement => {
       return <ImageGridLayoutEditor data={data} onUpdate={onUpdate} />;
     case 'rawHTML':
       return <RawHTMLLayoutEditor data={data} onUpdate={onUpdate} />;
+    case 'image':
+      return <ImageLayoutEditor data={data} onUpdate={onUpdate} />;
+    case 'textCallout':
+      return <TextCalloutLayoutEditor data={data} onUpdate={onUpdate} />;
   }
 };
 
@@ -224,9 +230,11 @@ const LayoutSwitcher = ({ layoutType, onUpdate }: LayoutSwitcherProps) => {
         as="select"
       >
         <option value={LayoutType.Text}>Text</option>
+        <option value={LayoutType.TextCallout}>Text Callout</option>
         <option value={LayoutType.LessonList}>Bulleted Lesson List</option>
         <option value={LayoutType.LessonIntro}>Lesson Intro</option>
         <option value={LayoutType.ImageGrid}>Image and Text Grid</option>
+        <option value={LayoutType.Image}>Image</option>
         <option value={LayoutType.RawHTML}>Raw HTML</option>
       </Form.Control>
     </Form.Group>

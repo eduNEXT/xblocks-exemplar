@@ -4,6 +4,8 @@ import type {
   LessonListLayoutData,
   TextLayoutData,
   RawHTMLLayoutData,
+  ImageLayoutData,
+  TextCalloutLayoutData,
 } from './apiTypes';
 
 // Some helper types to complement ./apiTypes.ts , to address some missing features.
@@ -14,6 +16,8 @@ export const enum LayoutType {
   LessonIntro = 'lessonIntro',
   ImageGrid = 'imageGrid',
   RawHTML = 'rawHTML',
+  Image = 'image',
+  TextCallout = 'textCallout',
 }
 
 export type LayoutData =
@@ -21,7 +25,9 @@ export type LayoutData =
   | LessonListLayoutData
   | LessonIntroLayoutData
   | ImageGridLayoutData
-  | RawHTMLLayoutData;
+  | RawHTMLLayoutData
+  | ImageLayoutData
+  | TextCalloutLayoutData;
 
 export const defaultLayout = (kind: LayoutData['kind']): LayoutData => {
   switch (kind) {
@@ -70,6 +76,23 @@ export const defaultLayout = (kind: LayoutData['kind']): LayoutData => {
       return {
         kind,
         html: '',
+      };
+    case 'image':
+      return {
+        kind,
+        url: '',
+        decorative: false,
+        alt: '',
+        onClickUrl: '',
+      };
+    case 'textCallout':
+      return {
+        kind,
+        content: '',
+        alignment: 'start',
+        fontSize: 'small',
+        backgroundColor: '#FFFAF0',
+        color: '#2F4F4F',
       };
   }
 };

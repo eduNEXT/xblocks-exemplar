@@ -175,3 +175,40 @@
   border-bottom-left-radius: var(--two-column-image-border-radius-lg, 24px);
   border-bottom-right-radius: var(--two-column-image-border-radius-lg, 24px);
 }
+
+.two-column-text-callout-wrapper {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  .two-column-text-callout {
+    border-radius: var(
+      --pgn-two-column-block-callout-size-border-radius-lg,
+      var(--pgn-size-border-radius-lg)
+    );
+    border-bottom-right-radius: var(
+      --pgn-two-column-block-callout-size-border-radius-sm,
+      calc(var(--pgn-size-border-radius-sm) * 0.5)
+    );
+    padding: 1rem;
+    &.large {
+      font-size: var(
+        --pgn-two-column-block-callout-font-size-lg,
+        var(--pgn-typography-font-size-lg)
+      );
+      font-weight: var(
+        --pgn-two-column-block-callout-font-weight-lg,
+        var(--pgn-typography-font-weight-base)
+      );
+    }
+    &.small {
+      font-size: var(
+        --pgn-two-column-block-callout-font-size-sm,
+        var(--pgn-typography-font-size-base)
+      );
+      font-weight: var(
+        --pgn-two-column-block-callout-font-weight-sm,
+        var(--pgn-typography-font-weight-base)
+      );
+    }
+  }
+}

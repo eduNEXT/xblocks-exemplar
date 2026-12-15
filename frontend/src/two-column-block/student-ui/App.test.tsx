@@ -79,4 +79,34 @@ describe('App.tsx', () => {
     screen.getByAltText('this is featured image alttext');
     screen.getByAltText('and the bottom image alttext');
   });
+
+  it('renders with text callout and image', () => {
+    const data: Data = {
+      displayName: '',
+      columns: {
+        left: {
+          kind: 'textCallout',
+          content: 'my text',
+          alignment: 'start',
+          fontSize: 'small',
+          backgroundColor: '#FFFAF0',
+          color: '#2F4F4F',
+        },
+        right: {
+          kind: 'image',
+          url: 'https://picsum.photos/200/300',
+          decorative: false,
+          alt: 'my image',
+          onClickUrl: '',
+        },
+        ratio: '6:6',
+        order: 'leftAboveRight',
+      },
+      backgroundColor: '#FFFFFF',
+    };
+    const screen = render(<App data={data} />);
+
+    screen.getByAltText('my image');
+    screen.getByText('my text');
+  });
 });

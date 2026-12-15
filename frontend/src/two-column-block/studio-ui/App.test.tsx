@@ -314,4 +314,99 @@ describe('App.tsx', () => {
 
     expect(mockOnSave).toHaveBeenCalledExactlyOnceWith(expectedData);
   });
+
+  it('edits image column as expected', async () => {
+    const initialData: Data = {
+      displayName: '',
+      columns: {
+        left: defaultLayout('text'),
+        right: defaultLayout('image'),
+        ratio: '9:3',
+        order: 'leftAboveRight',
+      },
+      backgroundColor: '#FFFFFF',
+    };
+
+    const expectedData: Data = {
+      displayName: '',
+      columns: {
+        left: defaultLayout('text'),
+        right: {
+          kind: 'image',
+          url: 'https://picsum.photos/200/300',
+          decorative: false,
+          alt: 'an example photo',
+          onClickUrl: 'https://example.com/',
+        },
+        ratio: '9:3',
+        order: 'leftAboveRight',
+      },
+      backgroundColor: '#FFFFFF',
+    };
+
+    const { screen, mockOnSave, user } = specRender(initialData);
+
+    const imageUrlInput = screen.getByLabelText(/Image Source/);
+    await user.clear(imageUrlInput);
+    await user.type(imageUrlInput, 'https://picsum.photos/200/300');
+
+    const altInput = screen.getByLabelText(/Alt text/, {
+      selector: 'input',
+    });
+    await user.clear(altInput);
+    await user.type(altInput, 'an example photo');
+
+    const linkInput = screen.getByLabelText(/Image link/);
+    await user.clear(linkInput);
+    await user.type(linkInput, 'https://example.com/');
+
+    // save the changes
+    await user.click(screen.getByText('Save'));
+
+    // assert the data was updated
+    expect(mockOnSave).toHaveBeenCalledExactlyOnceWith(expectedData);
+  });
+
+  it('edits text callout column as expected', async () => {
+    const initialData: Data = {
+      displayName: '',
+      columns: {
+        left: defaultLayout('text'),
+        right: defaultLayout('textCallout'),
+        ratio: '9:3',
+        order: 'leftAboveRight',
+      },
+      backgroundColor: '#FFFFFF',
+    };
+
+    const expectedData: Data = {
+      displayName: '',
+      columns: {
+        left: defaultLayout('text'),
+        right: {
+          kind: 'textCallout',
+          content: 'example text callout',
+          alignment: 'start',
+          fontSize: 'small',
+          backgroundColor: '#FFFAF0',
+          color: '#2F4F4F',
+        },
+        ratio: '9:3',
+        order: 'leftAboveRight',
+      },
+      backgroundColor: '#FFFFFF',
+    };
+
+    const { screen, mockOnSave, user } = specRender(initialData);
+
+    const textInput = screen.getByLabelText('Text');
+    await user.clear(textInput);
+    await user.type(textInput, 'example text callout');
+
+    // save the changes
+    await user.click(screen.getByText('Save'));
+
+    // assert the data was updated
+    expect(mockOnSave).toHaveBeenCalledExactlyOnceWith(expectedData);
+  });
 });

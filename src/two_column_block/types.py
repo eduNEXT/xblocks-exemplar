@@ -175,6 +175,35 @@ class ImageGridLayoutData(BaseModel):
         )
 
 
+class ImageLayoutData(BaseModel):
+    model_config = ConfigDict(use_enum_values=True, extra="forbid")
+
+    kind: Literal["image"]
+    url: str
+    decorative: bool  # if decorative, doesn't need alt text
+    alt: str
+    onClickUrl: str
+
+    def searchable_text(self) -> str:
+        """Learner-visible text; the URL is not indexed."""
+        return "" if self.decorative else self.alt
+
+
+class TextCalloutLayoutData(BaseModel):
+    model_config = ConfigDict(use_enum_values=True, extra="forbid")
+
+    kind: Literal["textCallout"]
+    content: str
+    alignment: Alignment
+    fontSize: FontSize
+    backgroundColor: str
+    color: str
+
+    def searchable_text(self) -> str:
+        """Learner-visible text; style settings are not indexed."""
+        return self.content
+
+
 class RawHTMLLayoutData(BaseModel):
     model_config = ConfigDict(use_enum_values=True, extra="forbid")
 
@@ -197,6 +226,8 @@ class ColumnData(BaseModel):
         | LessonIntroLayoutData
         | ImageGridLayoutData
         | RawHTMLLayoutData
+        | ImageLayoutData
+        | TextCalloutLayoutData
     ) = Field(discriminator="kind")
     right: (
         TextLayoutData
@@ -204,6 +235,8 @@ class ColumnData(BaseModel):
         | LessonIntroLayoutData
         | ImageGridLayoutData
         | RawHTMLLayoutData
+        | ImageLayoutData
+        | TextCalloutLayoutData
     ) = Field(discriminator="kind")
     ratio: Ratio
     order: ColumnOrder

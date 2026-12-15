@@ -102,6 +102,8 @@ var T = a(), E = ({ data: e }) => {
 		case "lessonIntro": return /* @__PURE__ */ (0, T.jsx)(A, { data: e });
 		case "imageGrid": return /* @__PURE__ */ (0, T.jsx)(j, { data: e });
 		case "rawHTML": return /* @__PURE__ */ (0, T.jsx)(M, { data: e });
+		case "image": return /* @__PURE__ */ (0, T.jsx)(N, { data: e });
+		case "textCallout": return /* @__PURE__ */ (0, T.jsx)(P, { data: e });
 	}
 }, O = ({ data: e }) => {
 	let t = { "--two-column-text-vertical-alignment": e.verticalAlignment };
@@ -241,12 +243,37 @@ var T = a(), E = ({ data: e }) => {
 }, M = ({ data: e }) => /* @__PURE__ */ (0, T.jsx)("div", {
 	className: "two-column-raw-html",
 	dangerouslySetInnerHTML: { __html: e.html }
-}), N = ".xblock-two-column-wrapper{background-color:var(--two-column-background-color,transparent)}.two-column-container{max-width:var(--two-column-container-max-width,1280px);padding:var(--two-column-container-padding,32px);margin:0 auto}.xblock-two-column{padding:var(--two-column-card-padding,32px)}.xblock-two-column .lesson-list-item+.lesson-list-item{border-top:1px solid var(--two-column-list-divider-color,var(--pgn-color-gray-200))}.xblock-two-column.two-column-reverse{flex-direction:column-reverse}@media (width>=576px){.xblock-two-column.two-column-reverse{flex-direction:row}}.two-column-column{min-width:0}.two-column-text-column,.two-column-raw-html{min-height:100%}.two-column-text-column{align-items:var(--two-column-text-vertical-alignment,start);display:flex}.lesson-list-title,.lesson-list-intro,.lesson-intro-heading,.lesson-intro-summary{margin-top:0}.lesson-list-item{padding-block:var(--two-column-list-item-spacing,24px)}.lesson-list-item-number{color:var(--two-column-list-number-color,var(--pgn-color-secondary-base));font-weight:700}.lesson-intro-title{margin:0 0 var(--two-column-section-gap,32px)}.lesson-intro-heading{line-height:var(--two-column-heading-line-height,2)}.lesson-intro-id{color:var(--two-column-intro-id-color,var(--pgn-color-secondary-base))}.lesson-intro-actions{justify-content:flex-start}.image-grid-featured{padding-bottom:var(--two-column-image-grid-gap,var(--pgn-spacing-spacer-1,4px))}.image-grid-bottom-cell-left{padding-right:var(--two-column-image-grid-gap,var(--pgn-spacing-spacer-1,4px))}.image-grid-bottom-cell-right{padding-left:var(--two-column-image-grid-gap,var(--pgn-spacing-spacer-1,4px))}.image-grid-link{width:100%;display:block;overflow:hidden}.image-grid-image{width:100%}.image-grid-bottom-text{height:100%;padding:var(--two-column-card-padding,32px);background-color:var(--two-column-image-grid-text-background-color,transparent);color:var(--two-column-image-grid-text-color,inherit);align-items:center;display:flex}.image-grid-text-align-start{justify-content:flex-start}.image-grid-text-align-center{justify-content:center}.image-grid-text-align-end{justify-content:flex-end}.image-grid-text-content-large{font-size:var(--two-column-lead-font-size,var(--pgn-typography-font-size-lead-base,1.25rem));font-weight:var(--two-column-lead-font-weight,var(--pgn-typography-font-weight-lead-base,300))}.top-image-grid-item{border-top-left-radius:var(--two-column-image-border-radius-lg,24px);border-top-right-radius:var(--two-column-image-border-radius-lg,24px);border-bottom-left-radius:var(--two-column-image-border-radius-sm,8px);border-bottom-right-radius:var(--two-column-image-border-radius-sm,8px)}.bottom-image-grid-item,.image-grid-bottom-text{border-top-left-radius:var(--two-column-image-border-radius-sm,8px);border-top-right-radius:var(--two-column-image-border-radius-sm,8px);border-bottom-left-radius:var(--two-column-image-border-radius-lg,24px);border-bottom-right-radius:var(--two-column-image-border-radius-lg,24px)}", P = (e, t, n) => {
+}), N = ({ data: e }) => e.onClickUrl ? /* @__PURE__ */ (0, T.jsx)(w, {
+	target: "_blank",
+	showLaunchIcon: !1,
+	destination: e.onClickUrl,
+	children: /* @__PURE__ */ (0, T.jsx)(x, {
+		fluid: !0,
+		style: { width: "100%" },
+		src: e.url,
+		alt: e.alt
+	})
+}) : /* @__PURE__ */ (0, T.jsx)(x, {
+	fluid: !0,
+	style: { width: "100%" },
+	src: e.url,
+	alt: e.alt
+}), P = ({ data: e }) => /* @__PURE__ */ (0, T.jsx)("div", {
+	className: "two-column-text-callout-wrapper",
+	children: /* @__PURE__ */ (0, T.jsx)("div", {
+		className: `two-column-text-callout ${e.fontSize}`,
+		style: {
+			backgroundColor: e.backgroundColor,
+			color: e.color
+		},
+		children: e.content
+	})
+}), F = ".xblock-two-column-wrapper{background-color:var(--two-column-background-color,transparent)}.two-column-container{max-width:var(--two-column-container-max-width,1280px);padding:var(--two-column-container-padding,32px);margin:0 auto}.xblock-two-column{padding:var(--two-column-card-padding,32px)}.xblock-two-column .lesson-list-item+.lesson-list-item{border-top:1px solid var(--two-column-list-divider-color,var(--pgn-color-gray-200))}.xblock-two-column.two-column-reverse{flex-direction:column-reverse}@media (width>=576px){.xblock-two-column.two-column-reverse{flex-direction:row}}.two-column-column{min-width:0}.two-column-text-column,.two-column-raw-html{min-height:100%}.two-column-text-column{align-items:var(--two-column-text-vertical-alignment,start);display:flex}.lesson-list-title,.lesson-list-intro,.lesson-intro-heading,.lesson-intro-summary{margin-top:0}.lesson-list-item{padding-block:var(--two-column-list-item-spacing,24px)}.lesson-list-item-number{color:var(--two-column-list-number-color,var(--pgn-color-secondary-base));font-weight:700}.lesson-intro-title{margin:0 0 var(--two-column-section-gap,32px)}.lesson-intro-heading{line-height:var(--two-column-heading-line-height,2)}.lesson-intro-id{color:var(--two-column-intro-id-color,var(--pgn-color-secondary-base))}.lesson-intro-actions{justify-content:flex-start}.image-grid-featured{padding-bottom:var(--two-column-image-grid-gap,var(--pgn-spacing-spacer-1,4px))}.image-grid-bottom-cell-left{padding-right:var(--two-column-image-grid-gap,var(--pgn-spacing-spacer-1,4px))}.image-grid-bottom-cell-right{padding-left:var(--two-column-image-grid-gap,var(--pgn-spacing-spacer-1,4px))}.image-grid-link{width:100%;display:block;overflow:hidden}.image-grid-image{width:100%}.image-grid-bottom-text{height:100%;padding:var(--two-column-card-padding,32px);background-color:var(--two-column-image-grid-text-background-color,transparent);color:var(--two-column-image-grid-text-color,inherit);align-items:center;display:flex}.image-grid-text-align-start{justify-content:flex-start}.image-grid-text-align-center{justify-content:center}.image-grid-text-align-end{justify-content:flex-end}.image-grid-text-content-large{font-size:var(--two-column-lead-font-size,var(--pgn-typography-font-size-lead-base,1.25rem));font-weight:var(--two-column-lead-font-weight,var(--pgn-typography-font-weight-lead-base,300))}.top-image-grid-item{border-top-left-radius:var(--two-column-image-border-radius-lg,24px);border-top-right-radius:var(--two-column-image-border-radius-lg,24px);border-bottom-left-radius:var(--two-column-image-border-radius-sm,8px);border-bottom-right-radius:var(--two-column-image-border-radius-sm,8px)}.bottom-image-grid-item,.image-grid-bottom-text{border-top-left-radius:var(--two-column-image-border-radius-sm,8px);border-top-right-radius:var(--two-column-image-border-radius-sm,8px);border-bottom-left-radius:var(--two-column-image-border-radius-lg,24px);border-bottom-right-radius:var(--two-column-image-border-radius-lg,24px)}.two-column-text-callout-wrapper{align-items:center;height:100%;display:flex}.two-column-text-callout-wrapper .two-column-text-callout{border-radius:var(--pgn-two-column-block-callout-size-border-radius-lg,var(--pgn-size-border-radius-lg));border-bottom-right-radius:var(--pgn-two-column-block-callout-size-border-radius-sm,calc(var(--pgn-size-border-radius-sm) * .5));padding:1rem}.two-column-text-callout-wrapper .two-column-text-callout.large{font-size:var(--pgn-two-column-block-callout-font-size-lg,var(--pgn-typography-font-size-lg));font-weight:var(--pgn-two-column-block-callout-font-weight-lg,var(--pgn-typography-font-weight-base))}.two-column-text-callout-wrapper .two-column-text-callout.small{font-size:var(--pgn-two-column-block-callout-font-size-sm,var(--pgn-typography-font-size-base));font-weight:var(--pgn-two-column-block-callout-font-weight-sm,var(--pgn-typography-font-weight-base))}", I = (e, t, n) => {
 	u({
 		runtime: e,
 		element: t,
 		config: n.config,
-		styles: N
+		styles: F
 	})(/* @__PURE__ */ (0, T.jsx)(E, { data: n.data }));
 };
-export { P as renderBlock };
+export { I as renderBlock };

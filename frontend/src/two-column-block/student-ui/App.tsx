@@ -13,6 +13,8 @@ import {
   type LessonIntroLayoutData,
   type LessonListLayoutData,
   type TextLayoutData,
+  type ImageLayoutData,
+  type TextCalloutLayoutData,
 } from '../apiTypes';
 import { type LayoutData } from '../types';
 import type { CSSProperties, ReactElement } from 'react';
@@ -63,6 +65,10 @@ const ColumnView = ({ data }: ColumnViewProps): ReactElement => {
       return <ImageGridColumnView data={data} />;
     case 'rawHTML':
       return <RawHTMLColumnView data={data} />;
+    case 'image':
+      return <ImageColumnView data={data} />;
+    case 'textCallout':
+      return <TextCalloutColumnView data={data} />;
   }
 };
 
@@ -265,5 +271,43 @@ const RawHTMLColumnView = ({ data }: RawHTMLColumnViewProps) => {
       className="two-column-raw-html"
       dangerouslySetInnerHTML={{ __html: data.html }}
     />
+  );
+};
+
+type ImageColumnViewProps = {
+  data: ImageLayoutData;
+};
+
+const ImageColumnView = ({ data }: ImageColumnViewProps) => {
+  return data.onClickUrl ? (
+    <Hyperlink
+      target="_blank"
+      showLaunchIcon={false}
+      destination={data.onClickUrl}
+    >
+      <Image fluid style={{ width: '100%' }} src={data.url} alt={data.alt} />
+    </Hyperlink>
+  ) : (
+    <Image fluid style={{ width: '100%' }} src={data.url} alt={data.alt} />
+  );
+};
+
+type TextCalloutColumnViewProps = {
+  data: TextCalloutLayoutData;
+};
+
+const TextCalloutColumnView = ({ data }: TextCalloutColumnViewProps) => {
+  return (
+    <div className="two-column-text-callout-wrapper">
+      <div
+        className={`two-column-text-callout ${data.fontSize}`}
+        style={{
+          backgroundColor: data.backgroundColor,
+          color: data.color,
+        }}
+      >
+        {data.content}
+      </div>
+    </div>
   );
 };

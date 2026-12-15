@@ -12,8 +12,22 @@ export type Ratio = "9:3" | "8:4" | "7:5" | "6:6" | "5:7" | "4:8" | "3:9";
 export type ColumnOrder = "leftAboveRight" | "rightAboveLeft";
 
 export interface ColumnData {
-  left: TextLayoutData | LessonListLayoutData | LessonIntroLayoutData | ImageGridLayoutData | RawHTMLLayoutData;
-  right: TextLayoutData | LessonListLayoutData | LessonIntroLayoutData | ImageGridLayoutData | RawHTMLLayoutData;
+  left:
+    | TextLayoutData
+    | LessonListLayoutData
+    | LessonIntroLayoutData
+    | ImageGridLayoutData
+    | RawHTMLLayoutData
+    | ImageLayoutData
+    | TextCalloutLayoutData;
+  right:
+    | TextLayoutData
+    | LessonListLayoutData
+    | LessonIntroLayoutData
+    | ImageGridLayoutData
+    | RawHTMLLayoutData
+    | ImageLayoutData
+    | TextCalloutLayoutData;
   ratio: Ratio;
   order: ColumnOrder;
 }
@@ -68,6 +82,21 @@ export interface ImageGridText {
 export interface RawHTMLLayoutData {
   kind: "rawHTML";
   html: string;
+}
+export interface ImageLayoutData {
+  kind: "image";
+  url: string;
+  decorative: boolean;
+  alt: string;
+  onClickUrl: string;
+}
+export interface TextCalloutLayoutData {
+  kind: "textCallout";
+  content: string;
+  alignment: Alignment;
+  fontSize: FontSize;
+  backgroundColor: string;
+  color: string;
 }
 export interface Data {
   displayName: string;

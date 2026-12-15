@@ -68,7 +68,7 @@ export const ImageGridLayoutEditor = ({
       </Form.Group>
 
       <Form.Group className="two-column-editor-field">
-        <Form.Label>Alt text</Form.Label>
+        <Form.Label className="d-block">Alt text</Form.Label>
         <Form.Checkbox
           className="two-column-editor-checkbox"
           checked={data.featuredImage.decorative}
@@ -163,7 +163,7 @@ export const ImageGridLayoutEditor = ({
       </Form.Group>
 
       <Form.Group className="two-column-editor-field">
-        <Form.Label>Alt text</Form.Label>
+        <Form.Label className="d-block">Alt text</Form.Label>
         <Form.Checkbox
           className="two-column-editor-checkbox"
           checked={data.bottomImage.decorative}
