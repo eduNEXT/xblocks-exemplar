@@ -6,9 +6,6 @@ import Card from '@openedx/paragon/dist/Card';
 
 import {
   type CardData,
-  type ContentHighlightData,
-  type RichListData,
-  type HoverListData,
   type ImageData,
   type Orientation,
 } from '@/card/common/types';
@@ -23,30 +20,34 @@ interface ComplexCardProps {
   orientation: Orientation;
   data: CardData;
   imageFit?: ImageFit;
+  imagePosition?: ImageData['position'];
 }
 
 interface ContentLayoutProps {
   orientation: Orientation;
-  secondaryContent: Card['secondaryContent'];
+  secondaryContent: CardData['secondaryContent'];
   imageFit?: ImageFit;
+  imagePosition?: ImageData['position'];
 }
 
 export const ContentLayout = ({
   orientation,
   secondaryContent,
   imageFit = 'cover',
+  imagePosition = 'start',
   children,
 }: PropsWithChildren<ContentLayoutProps>) => {
   let secondaryContentElement = null;
 
   switch (secondaryContent?.kind) {
     case 'IMAGE': {
-      const imageContent = secondaryContent as ImageData;
+      const imageContent = secondaryContent;
       if (imageContent.useAsBackground) {
         return children;
       }
       return (
         <>
+          {imagePosition === 'end' && children}
           {imageFit === 'contain' ? (
             <ContainedImageCap
               src={imageContent.location}
@@ -58,22 +59,17 @@ export const ContentLayout = ({
               srcAlt={imageContent.altText}
             />
           )}
-          {children}
+          {imagePosition === 'start' && children}
         </>
       );
     }
     case 'CONTENT_HIGHLIGHT':
       secondaryContentElement = (
-        <ContentHighlight
-          {...(secondaryContent as ContentHighlightData)}
-          orientation={orientation}
-        />
+        <ContentHighlight {...secondaryContent} orientation={orientation} />
       );
       break;
     case 'RICH_LIST':
-      secondaryContentElement = (
-        <RichList {...(secondaryContent as RichListData)} />
-      );
+      secondaryContentElement = <RichList {...secondaryContent} />;
       break;
     // The HOVER_LIST's contents are rendered as a part of the primary content itself.
     case 'HOVER_LIST':
@@ -102,16 +98,25 @@ export default function ComplexCard({
   orientation,
   data,
   imageFit = 'cover',
+  imagePosition = 'start',
 }: ComplexCardProps) {
   // Use minWidth so 768px matches Grid's tablet layout; small.maxWidth can include it.
   const isTabletUp = useMediaQuery({ minWidth: breakpoints.medium.minWidth });
   const layoutOrientation = isTabletUp ? orientation : 'VERTICAL';
   const containImage = imageFit === 'contain';
   const imageContent =
-    data.secondaryContent?.kind === 'IMAGE'
-      ? (data.secondaryContent as ImageData)
-      : null;
+    data.secondaryContent?.kind === 'IMAGE' ? data.secondaryContent : null;
   const useImageBackground = imageContent?.useAsBackground ?? false;
+  let cardClassName = 'complex-card';
+  if (useImageBackground) {
+    cardClassName += ' complex-card--image-background';
+  }
+  if (containImage && imageContent && !useImageBackground) {
+    cardClassName += ' complex-card--contained-image';
+  }
+  if (imageContent && !useImageBackground && imagePosition === 'end') {
+    cardClassName += ' complex-card--image-end';
+  }
   const cardStyle = useImageBackground
     ? ({
         '--ccblk-card-background-image': `url("${imageContent?.location}")`,
@@ -121,19 +126,14 @@ export default function ComplexCard({
   return (
     <Card
       orientation={layoutOrientation.toLowerCase()}
-      className={
-        'complex-card' +
-        (useImageBackground ? ' complex-card--image-background' : '') +
-        (containImage && imageContent && !useImageBackground
-          ? ' complex-card--contained-image'
-          : '')
-      }
+      className={cardClassName}
       style={cardStyle}
     >
       <ContentLayout
         orientation={layoutOrientation}
         secondaryContent={data.secondaryContent}
         imageFit={imageFit}
+        imagePosition={imagePosition}
       >
         <Card.Body
           className={
@@ -161,7 +161,7 @@ export default function ComplexCard({
           )}
           {data.secondaryContent?.kind === 'HOVER_LIST' && (
             <Card.Section>
-              <HoverList {...(data.secondaryContent as HoverListData)} />
+              <HoverList {...data.secondaryContent} />
             </Card.Section>
           )}
         </Card.Body>
