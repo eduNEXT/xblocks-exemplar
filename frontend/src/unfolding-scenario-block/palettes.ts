@@ -48,3 +48,7 @@ export const resolveColourPalette = (
 /** Class that applies a stored palette, falling back to the default one. */
 export const paletteClass = (id: string | null | undefined): string =>
   `us-palette-${resolveColourPalette(id).id}`;
+
+/** Selector for the stored palette, falling back to the default one. */
+export const paletteSelector = (id: string | null | undefined): string =>
+  `.xblock-unfolding-scenario-wrapper.${paletteClass(id)}, .us-editor .${paletteClass(id)}`;

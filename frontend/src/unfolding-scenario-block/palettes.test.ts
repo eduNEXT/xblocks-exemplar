@@ -85,7 +85,7 @@ describe('palettes.scss contract', () => {
       for (const property of [
         '--unfolding-scenario-color-bg-main',
         '--unfolding-scenario-color-bg-emphasis',
-        '--unfolding-scenario-color-text-content',
+        '--unfolding-scenario-color-txt-content',
       ]) {
         expect(declarations).toContain(property);
       }

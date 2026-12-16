@@ -2,7 +2,7 @@
 @import '../../shared/components/StudioHeader.css';
 // Palette classes set the block's colour variables; imported after the base
 // declarations so they win regardless of selector specificity luck.
-@import '../palettes';
+@import '../styles/palettes';
 
 // Hide the "close" button at the bottom of the editor modal.
 // We want our own save and cancel buttons.
@@ -441,7 +441,7 @@
   // Painted from the palette class on the tile itself, so the preview and the
   // block share one definition of the colours.
   background: var(--unfolding-scenario-color-bg-main);
-  color: var(--unfolding-scenario-color-text-content);
+  color: var(--unfolding-scenario-color-txt-content);
 
   &--emphasis {
     background: var(--unfolding-scenario-color-bg-emphasis);
