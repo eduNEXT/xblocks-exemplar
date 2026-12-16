@@ -7,6 +7,7 @@
     "dev": "vite",
     "build:typescript": "tsc -b",
     "build:vite": "vite build",
+    "build:tokens": "cd src && node build-tokens.js",
     "build": "pnpm run build:typescript && pnpm run build:vite",
     "build:watch": "vite build --watch",
     "lint": "oxfmt --check && eslint .",
