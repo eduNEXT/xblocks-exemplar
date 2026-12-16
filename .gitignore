@@ -12,3 +12,5 @@ frontend/dist
 frontend/src/node_modules
 .DS_Store
 .gitlab-ci-local
+site/
+docs/tokens/tokens.json

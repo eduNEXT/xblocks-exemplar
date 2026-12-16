@@ -33,18 +33,18 @@ Use multiples of 4px and 8px.
 
 Common values:
 
-| Value | Paragon spacer | Typical use |
-|---:|---|---|
-| 4px | spacer 1 | smallest spacing |
-| 8px | spacer 2 | compact spacing |
-| 12px | spacer 2.5 | compact component spacing |
-| 16px | spacer 3 | standard small spacing |
-| 20px | spacer 3.5 | intermediate spacing |
-| 24px | spacer 4 | medium spacing |
-| 32px | spacer 4.5 | grid gutter / major internal padding |
-| 48px | spacer 5 | large spacing, use intentionally |
-| 64px | spacer 5.5 | major section spacing |
-| 80px | spacer 6 | extra-large spacing |
+| Value | Paragon spacer                       | Typical use                          |
+| ----: | ------------------------------------ | ------------------------------------ |
+|   4px | spacer 1                             | smallest spacing                     |
+|   8px | spacer 2                             | compact spacing                      |
+|  12px | spacer 2.5                           | compact component spacing            |
+|  16px | spacer 3                             | standard small spacing               |
+|  20px | spacer 3.5                           | intermediate spacing                 |
+|  24px | spacer 4                             | medium spacing                       |
+|  32px | spacer 4.5                           | grid gutter / major internal padding |
+|  48px | spacer 5                             | large spacing, use intentionally     |
+|  64px | spacer 5.5                           | major section spacing                |
+|  80px | spacer 6                             | extra-large spacing                  |
 | 136px | special block container side padding |
 
 Important: `48px` is valid in the design system, but it should not be accidentally introduced via `p-5`, `pt-5`, or similar utilities when the intended grid gap is `32px`.
