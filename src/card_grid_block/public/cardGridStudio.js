@@ -58287,6 +58287,7 @@ function Mw(e) {
 				hoverContent: ""
 			}]
 		};
+		case "TEXT_ONLY": return { kind: e };
 		default: return null;
 	}
 }
@@ -58297,13 +58298,13 @@ var Nw = {
 	HOVER_LIST: Tw
 };
 function Pw({ cardIndex: e, enableImagePosition: t }) {
-	let { values: n, handleChange: r, handleBlur: i, setFieldValue: a } = Ax(), o = n.cards[e], s = `cards[${e}]`, c = !!(o?.ctaLink && o?.ctaLabel), [l, u] = (0, N.useState)(c), d = o.secondaryContent?.kind ? Nw[o.secondaryContent.kind] : null;
+	let { values: n, handleChange: r, handleBlur: i, setFieldValue: a } = Ax(), o = n.cards[e], s = `cards[${e}]`, c = !!(o?.ctaLink && o?.ctaLabel), [l, u] = (0, N.useState)(c), d = o.secondaryContent?.kind, f = d && d !== "TEXT_ONLY" ? Nw[d] : null;
 	return (0, N.useEffect)(() => {
 		u(c);
 	}, [c]), /* @__PURE__ */ (0, I.jsxs)("div", {
 		className: "row mt-5",
 		children: [/* @__PURE__ */ (0, I.jsxs)("div", {
-			className: "col border-right",
+			className: f ? "col border-right" : "col",
 			children: [
 				/* @__PURE__ */ (0, I.jsxs)(Y.Group, { children: [/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Title" }), /* @__PURE__ */ (0, I.jsx)(Y.Control, {
 					name: `${s}.title`,
@@ -58344,9 +58345,9 @@ function Pw({ cardIndex: e, enableImagePosition: t }) {
 					})] })] })
 				] })
 			]
-		}), /* @__PURE__ */ (0, I.jsx)("div", {
+		}), f && /* @__PURE__ */ (0, I.jsx)("div", {
 			className: "col",
-			children: d && /* @__PURE__ */ (0, I.jsx)(d, {
+			children: /* @__PURE__ */ (0, I.jsx)(f, {
 				cardIndex: e,
 				enableImagePosition: t
 			})
@@ -58442,6 +58443,10 @@ function Fw({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = 
 				/* @__PURE__ */ (0, I.jsx)("option", {
 					value: "HOVER_LIST",
 					children: "Interactive List"
+				}),
+				/* @__PURE__ */ (0, I.jsx)("option", {
+					value: "TEXT_ONLY",
+					children: "Text Only"
 				})
 			]
 		})] }),

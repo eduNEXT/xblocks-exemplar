@@ -44,6 +44,54 @@ const CardEditorWithContext = ({
 };
 
 describe('CardEditor', () => {
+  it('offers the Text Only content type', () => {
+    render(<CardEditorWithContext />);
+    expect(
+      screen.getByRole('option', { name: 'Text Only' }),
+    ).toBeInTheDocument();
+  });
+
+  it('shows only the primary content form for a Text Only card', async () => {
+    const user = userEvent.setup();
+    render(<CardEditorWithContext />);
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Supporting Content' }),
+      'TEXT_ONLY',
+    );
+    expect(
+      screen.getByRole('combobox', { name: 'Supporting Content' }),
+    ).toHaveValue('TEXT_ONLY');
+    expect(screen.getByRole('textbox', { name: 'Title' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('textbox', { name: 'Body Content' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('checkbox', { name: 'Add a button' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Image URL')).not.toBeInTheDocument();
+  });
+
+  it('uses a single column form for a Text Only card', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<CardEditorWithContext />);
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Supporting Content' }),
+      'TEXT_ONLY',
+    );
+    expect(container.querySelectorAll('.row > .col')).toHaveLength(1);
+    expect(container.querySelector('.row > .border-right')).toBeNull();
+  });
+
+  it('keeps the two column form when the card has supporting content', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<CardEditorWithContext />);
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Supporting Content' }),
+      'IMAGE',
+    );
+    expect(container.querySelectorAll('.row > .col')).toHaveLength(2);
+  });
+
   it('starts with the card name and provided type', () => {
     render(<CardEditorWithContext />);
     expect(screen.getByRole('textbox', { name: 'Card Name' })).toHaveValue(
