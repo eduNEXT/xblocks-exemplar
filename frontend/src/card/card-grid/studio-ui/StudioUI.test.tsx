@@ -65,6 +65,96 @@ beforeEach(() => {
 });
 
 describe('Studio UI', () => {
+  it('saves independent image sizes through background and orientation changes', async () => {
+    const user = userEvent.setup();
+    const cards = [1, 2].map((id) => ({
+      id,
+      name: `Photo ${id}`,
+      title: `Photo ${id}`,
+      secondaryContent: {
+        kind: 'IMAGE' as const,
+        location: '/photo.svg',
+        altText: 'Landscape',
+      },
+    }));
+    renderWithConfig(
+      <StudioUI
+        initData={{ ...defaultInitData, cards, orientation: 'VERTICAL' }}
+      />,
+    );
+    expect(screen.getByRole('combobox', { name: 'Image size' })).toHaveValue(
+      '1/3',
+    );
+    expect(
+      screen.getByRole('option', { name: '1/3 — 800 × 534 px' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('option', { name: '2/3 — 800 × 1068 px' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('combobox', { name: 'Image size' }),
+    ).toHaveAccessibleDescription(/Images stay fully visible/);
+    expect(
+      screen.getByRole('combobox', { name: 'Image size' }),
+    ).toHaveAccessibleDescription(
+      /Selecting 2\/3 may make the row taller.*Long text takes priority.*less than the selected share.*Recommended dimensions are a guide/i,
+    );
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Image size' }),
+      '2/3',
+    );
+    await user.click(screen.getByText('Photo 2'));
+    expect(screen.getByRole('combobox', { name: 'Image size' })).toHaveValue(
+      '1/3',
+    );
+    await user.click(screen.getByText('Photo 1'));
+    expect(screen.getByRole('combobox', { name: 'Image size' })).toHaveValue(
+      '2/3',
+    );
+    await user.click(
+      screen.getByRole('checkbox', { name: 'Use image as card background' }),
+    );
+    expect(
+      screen.queryByRole('combobox', { name: 'Image size' }),
+    ).not.toBeInTheDocument();
+    await user.click(
+      screen.getByRole('checkbox', { name: 'Use image as card background' }),
+    );
+    expect(screen.getByRole('combobox', { name: 'Image size' })).toHaveValue(
+      '2/3',
+    );
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
+    await user.click(screen.getByRole('button', { name: /Horizontal Cards/ }));
+    await user.click(screen.getByRole('tab', { name: 'Content' }));
+    expect(
+      screen.queryByRole('combobox', { name: 'Image size' }),
+    ).not.toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
+    await user.click(screen.getByRole('button', { name: /Vertical Cards/ }));
+    await user.click(screen.getByRole('tab', { name: 'Content' }));
+    expect(screen.getByRole('combobox', { name: 'Image size' })).toHaveValue(
+      '2/3',
+    );
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(saveStudioBlock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          cards: [
+            {
+              ...cards[0],
+              secondaryContent: {
+                ...cards[0].secondaryContent,
+                size: '2/3',
+                useAsBackground: false,
+              },
+            },
+            cards[1],
+          ],
+        }),
+      }),
+    );
+  });
+
   it('saves independent image positions through card, background and layout changes', async () => {
     const user = userEvent.setup();
     const cards = [1, 2].map((id) => ({

@@ -23,6 +23,7 @@ interface CardEditorProps {
   cardIndex: number;
   enableOrientation?: boolean;
   enableImagePosition?: boolean;
+  enableImageSize?: boolean;
 }
 
 function blankContent(ct: CardType): CardData['secondaryContent'] {
@@ -55,7 +56,14 @@ function blankContent(ct: CardType): CardData['secondaryContent'] {
 
 // TEXT_ONLY has no supporting content, hence no form.
 const SecondaryForm: Omit<
-  Record<CardType, FC<{ cardIndex: number; enableImagePosition?: boolean }>>,
+  Record<
+    CardType,
+    FC<{
+      cardIndex: number;
+      enableImagePosition?: boolean;
+      enableImageSize?: boolean;
+    }>
+  >,
   'TEXT_ONLY'
 > = {
   IMAGE: ImageForm,
@@ -67,9 +75,11 @@ const SecondaryForm: Omit<
 function SecondaryContentForm({
   cardIndex,
   enableImagePosition,
+  enableImageSize,
 }: {
   cardIndex: number;
   enableImagePosition: boolean;
+  enableImageSize: boolean;
 }) {
   const { values, handleChange, handleBlur, setFieldValue } =
     useFormikContext<FormDataPartial>();
@@ -161,6 +171,7 @@ function SecondaryContentForm({
           <ActiveForm
             cardIndex={cardIndex}
             enableImagePosition={enableImagePosition}
+            enableImageSize={enableImageSize}
           />
         </div>
       )}
@@ -172,6 +183,7 @@ export default function CardEditor({
   cardIndex,
   enableOrientation = false,
   enableImagePosition = false,
+  enableImageSize = false,
 }: CardEditorProps) {
   const { values, setFieldValue, handleChange, handleBlur } =
     useFormikContext<FormDataPartial>();
@@ -267,6 +279,7 @@ export default function CardEditor({
         <SecondaryContentForm
           cardIndex={cardIndex}
           enableImagePosition={enableImagePosition}
+          enableImageSize={enableImageSize}
         />
       )}
     </div>

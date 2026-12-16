@@ -64,11 +64,13 @@ function CardItem({
 interface CardListEditorProps {
   enableCardOrientation?: boolean;
   enableImagePosition?: boolean;
+  enableImageSize?: boolean;
 }
 
 export default function CardListEditor({
   enableCardOrientation = false,
   enableImagePosition = false,
+  enableImageSize = false,
 }: CardListEditorProps) {
   const { values, setFieldValue } = useFormikContext<FormDataPartial>();
   const [activeCard, setActiveCard] = useState(0);
@@ -124,6 +126,7 @@ export default function CardListEditor({
                   cardIndex={activeCard}
                   enableOrientation={enableCardOrientation}
                   enableImagePosition={enableImagePosition}
+                  enableImageSize={enableImageSize}
                 />
               )}
             </div>

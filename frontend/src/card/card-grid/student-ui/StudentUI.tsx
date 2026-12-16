@@ -1,4 +1,6 @@
 import { Col, Row } from '@openedx/paragon';
+import { useRef } from 'react';
+import { useRowImageProportions } from './useRowImageProportions';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import ComplexCard from '@/card/common/student-ui/ComplexCard';
 import type { InitData } from '@/card/card-grid/types';
@@ -17,6 +19,9 @@ function StudentUI({
     footerDescription,
   },
 }: StudentUIProps) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  useRowImageProportions(rowRef, orientation === 'VERTICAL', cards);
+
   // 1 card for small screens
   // 2 cards for medium screens
   // 3 cards for large screens
@@ -54,7 +59,7 @@ function StudentUI({
             />
           </Col>
         </Row>
-        <Row className="card-grid-cards-row">
+        <Row ref={rowRef} className="card-grid-cards-row">
           {cards.map((c, i) => (
             <Col
               {...sizes}
@@ -63,6 +68,12 @@ function StudentUI({
               key={c.id ?? i}
             >
               <ComplexCard
+                imageSize={
+                  orientation === 'VERTICAL' &&
+                  c.secondaryContent?.kind === 'IMAGE'
+                    ? (c.secondaryContent.size ?? '1/3')
+                    : undefined
+                }
                 imageFit={orientation === 'HORIZONTAL' ? 'contain' : 'cover'}
                 imagePosition={
                   c.secondaryContent?.kind === 'IMAGE'

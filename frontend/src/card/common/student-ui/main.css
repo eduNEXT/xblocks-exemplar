@@ -207,6 +207,53 @@
   margin-top: var(--card-section-gap, var(--pgn-spacing-spacer-4-5, 32px));
 }
 
+/* Brief rows fit their selected proportions; dense rows bound image growth
+   while reserving enough room for all text. */
+.card-grid-xblock--vertical
+  .card-grid-card-column:has(> .complex-card--sized-image) {
+  display: flex;
+}
+
+.card-grid-xblock--vertical .complex-card.pgn__card.complex-card--sized-image {
+  --card-image-height: 0px;
+  display: grid;
+  height: auto;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--card-image-height) minmax(0, 1fr);
+}
+
+/* XB-002 puts End images after the body; reverse the tracks with the content. */
+.card-grid-xblock--vertical
+  .complex-card.pgn__card.complex-card--sized-image.complex-card--image-end {
+  grid-template-rows: minmax(0, 1fr) var(--card-image-height);
+}
+
+.complex-card.pgn__card.complex-card--sized-image .complex-card-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.complex-card.pgn__card.complex-card--sized-image .pgn__card-wrapper-image-cap {
+  position: relative;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.complex-card.pgn__card.complex-card--sized-image .pgn__card-image-cap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+}
+
 /* End images meet the outside bottom/right corners instead of the top/left. */
 .card-grid-xblock
   .complex-card.pgn__card.complex-card--image-end
