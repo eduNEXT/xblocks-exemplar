@@ -1,5 +1,5 @@
 import { useWindowSize, breakpoints } from '@openedx/paragon';
-import { Button, Icon } from '@openedx/paragon';
+import { Button } from '@openedx/paragon';
 import {
   type InteractionType,
   type Outcome,
@@ -69,19 +69,23 @@ export const OutcomeComponent = ({
         <div className="fixed-bottom align-content-end text-right p-3 m-3">
           <Button
             variant="outline-primary"
-            className={`${variant == 'mobile' ? 'w-100 mb-3' : ''}`}
+            size="lg"
+            iconAfter={Replay}
+            className={`rounded-pill ${variant == 'mobile' ? 'w-100 mb-3' : ''}`}
             onClick={onRestart}
             block={variant == 'mobile'}
           >
-            Restart <Icon src={Replay} />
+            Restart
           </Button>
           <Button
             variant="primary"
-            className={`${variant == 'mobile' ? 'w-100' : 'ml-3'}`}
+            size="lg"
+            iconAfter={Close}
+            className={`rounded-pill ${variant == 'mobile' ? 'w-100' : 'ml-3'}`}
             onClick={onExit}
             block={variant == 'mobile'}
           >
-            Exit <Icon src={Close} />
+            Exit
           </Button>
         </div>
       </div>

@@ -297,18 +297,22 @@ var R = _(), z = ({ name: e, introduction: t, onLaunch: n }) => {
 			},
 			children: /* @__PURE__ */ (0, R.jsxs)("div", {
 				className: "fixed-bottom align-content-end text-right p-3 m-3",
-				children: [/* @__PURE__ */ (0, R.jsxs)(f, {
+				children: [/* @__PURE__ */ (0, R.jsx)(f, {
 					variant: "outline-primary",
-					className: `${l == "mobile" ? "w-100 mb-3" : ""}`,
+					size: "lg",
+					iconAfter: P,
+					className: `rounded-pill ${l == "mobile" ? "w-100 mb-3" : ""}`,
 					onClick: i,
 					block: l == "mobile",
-					children: ["Restart ", /* @__PURE__ */ (0, R.jsx)(b, { src: P })]
-				}), /* @__PURE__ */ (0, R.jsxs)(f, {
+					children: "Restart"
+				}), /* @__PURE__ */ (0, R.jsx)(f, {
 					variant: "primary",
-					className: `${l == "mobile" ? "w-100" : "ml-3"}`,
+					size: "lg",
+					iconAfter: v,
+					className: `rounded-pill ${l == "mobile" ? "w-100" : "ml-3"}`,
 					onClick: a,
 					block: l == "mobile",
-					children: ["Exit ", /* @__PURE__ */ (0, R.jsx)(b, { src: v })]
+					children: "Exit"
 				})]
 			})
 		})]
