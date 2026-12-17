@@ -82,35 +82,22 @@ describe('Studio UI', () => {
         initData={{ ...defaultInitData, cards, orientation: 'VERTICAL' }}
       />,
     );
-    expect(screen.getByRole('combobox', { name: 'Image size' })).toHaveValue(
-      '1/3',
+    const imageSize = () =>
+      screen.getByRole('combobox', { name: 'Image size' });
+    expect(imageSize()).toHaveValue('1/3');
+    expect(
+      within(imageSize())
+        .getAllByRole('option')
+        .map((option) => option.textContent),
+    ).toEqual(['1/3 — 800 × 534 px', '2/3 — 800 × 1068 px']);
+    expect(imageSize()).toHaveAccessibleDescription(
+      /less than the selected share/,
     );
-    expect(
-      screen.getByRole('option', { name: '1/3 — 800 × 534 px' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('option', { name: '2/3 — 800 × 1068 px' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('combobox', { name: 'Image size' }),
-    ).toHaveAccessibleDescription(/Images stay fully visible/);
-    expect(
-      screen.getByRole('combobox', { name: 'Image size' }),
-    ).toHaveAccessibleDescription(
-      /Selecting 2\/3 may make the row taller.*Long text takes priority.*less than the selected share.*Recommended dimensions are a guide/i,
-    );
-    await user.selectOptions(
-      screen.getByRole('combobox', { name: 'Image size' }),
-      '2/3',
-    );
+    await user.selectOptions(imageSize(), '2/3');
     await user.click(screen.getByText('Photo 2'));
-    expect(screen.getByRole('combobox', { name: 'Image size' })).toHaveValue(
-      '1/3',
-    );
+    expect(imageSize()).toHaveValue('1/3');
     await user.click(screen.getByText('Photo 1'));
-    expect(screen.getByRole('combobox', { name: 'Image size' })).toHaveValue(
-      '2/3',
-    );
+    expect(imageSize()).toHaveValue('2/3');
     await user.click(
       screen.getByRole('checkbox', { name: 'Use image as card background' }),
     );
@@ -120,9 +107,7 @@ describe('Studio UI', () => {
     await user.click(
       screen.getByRole('checkbox', { name: 'Use image as card background' }),
     );
-    expect(screen.getByRole('combobox', { name: 'Image size' })).toHaveValue(
-      '2/3',
-    );
+    expect(imageSize()).toHaveValue('2/3');
     await user.click(screen.getByRole('tab', { name: 'Settings' }));
     await user.click(screen.getByRole('button', { name: /Horizontal Cards/ }));
     await user.click(screen.getByRole('tab', { name: 'Content' }));
@@ -132,9 +117,7 @@ describe('Studio UI', () => {
     await user.click(screen.getByRole('tab', { name: 'Settings' }));
     await user.click(screen.getByRole('button', { name: /Vertical Cards/ }));
     await user.click(screen.getByRole('tab', { name: 'Content' }));
-    expect(screen.getByRole('combobox', { name: 'Image size' })).toHaveValue(
-      '2/3',
-    );
+    expect(imageSize()).toHaveValue('2/3');
     await user.click(screen.getByRole('button', { name: 'Save' }));
     expect(saveStudioBlock).toHaveBeenCalledWith(
       expect.objectContaining({

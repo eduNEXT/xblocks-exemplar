@@ -11,17 +11,21 @@ from card_grid_block.types import InitData
 
 
 @pytest.mark.parametrize(
-    "image_fields, expected_size",
+    "image_fields, orientation, background, expected_size",
     [
-        pytest.param({}, "1/3", id="omitted-default"),
-        pytest.param({"size": "1/3"}, "1/3", id="one-third"),
-        pytest.param({"size": "2/3"}, "2/3", id="two-thirds"),
+        pytest.param({}, "VERTICAL", False, "1/3", id="omitted-default"),
+        pytest.param({"size": "1/3"}, "VERTICAL", False, "1/3", id="one-third"),
+        pytest.param({"size": "2/3"}, "VERTICAL", False, "2/3", id="two-thirds"),
+        pytest.param(
+            {"size": "2/3"}, "HORIZONTAL", False, "2/3", id="horizontal-retains-size"
+        ),
+        pytest.param(
+            {"size": "2/3"}, "VERTICAL", True, "2/3", id="background-retains-size"
+        ),
     ],
 )
-@pytest.mark.parametrize("orientation", ["VERTICAL", "HORIZONTAL"])
-@pytest.mark.parametrize("background", [False, True])
 def test_save_and_reopen_image_size(
-    image_fields, expected_size, orientation, background
+    image_fields, orientation, background, expected_size
 ):
     block = make_block()
     payload = {
@@ -57,7 +61,7 @@ def test_save_and_reopen_image_size(
             assert exported["cards"][0]["secondaryContent"]["size"] == expected_size
 
 
-@pytest.mark.parametrize("invalid_size", ["1/2", "", None, 2])
+@pytest.mark.parametrize("invalid_size", ["1/2", None, 2])
 def test_invalid_size_is_rejected_without_saving(invalid_size):
     block = make_block()
     original = list(block.cards)

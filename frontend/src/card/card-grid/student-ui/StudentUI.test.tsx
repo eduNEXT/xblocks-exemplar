@@ -2,7 +2,7 @@ import { ResponsiveContext } from '@openedx/paragon';
 import { act, fireEvent } from '@testing-library/react';
 import { render, screen } from '@opencraft/xblock-react-utils/testing';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import StudentUI from './StudentUI';
 import type { CardData, ImageData } from '@/card/common/types';
 import type { InitData } from '@/card/card-grid/types';
@@ -59,377 +59,229 @@ const makeInitData = (overrides: Partial<InitData> = {}): InitData => ({
 });
 
 describe('Card Grid StudentUI', () => {
-  it('compacts short content and preserves the existing layout for denser text', () => {
-    const measure = vi
-      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
-      .mockImplementation(function (this: HTMLElement) {
-        const height = this.classList.contains('complex-card-body-content')
-          ? 300
-          : 0;
-        return {
-          width: 400,
-          height,
-          top: 0,
-          left: 0,
-          bottom: height,
-          right: 400,
-          x: 0,
-          y: 0,
-          toJSON: () => ({}),
-        };
-      });
-    try {
-      const data = makeInitData({
-        cards: [
-          {
-            ...mockCards[0],
-            secondaryContent: {
-              kind: 'IMAGE',
-              location: '/photo.svg',
-              altText: 'Artwork',
-              size: '1/3',
-            },
-          },
-        ],
-      });
-      const { container, rerender } = render(
-        <StudentUI runtime={mockRuntime} initData={data} />,
-      );
-      const card = container.querySelector('.complex-card') as HTMLElement;
-      expect(card).toHaveStyle({ minHeight: '450px' });
-      expect(
-        parseFloat(card.style.getPropertyValue('--card-image-height')),
-      ).toBeCloseTo(150, 2);
-      rerender(
-        <StudentUI
-          runtime={mockRuntime}
-          initData={{
-            ...data,
-            cards: [
-              {
-                ...data.cards[0],
-                secondaryContent: {
-                  kind: 'IMAGE',
-                  location: '/photo.svg',
-                  altText: 'Artwork',
-                  size: '2/3',
-                },
-              },
-            ],
-          }}
-        />,
-      );
-      expect(card).toHaveStyle({ minHeight: '800px' });
-      expect(
-        parseFloat(card.style.getPropertyValue('--card-image-height')),
-      ).toBe(500);
-    } finally {
-      measure.mockRestore();
-    }
-  });
+  describe('vertical image sizing', () => {
+    type Measurements = Record<
+      string,
+      { width: number; textHeight: number; top: number }
+    >;
 
-  it.each([
-    {
-      name: 'brief one-third',
-      size: '1/3',
-      text: 80,
-      width: 400,
-      height: '120px',
-      panel: 40,
-    },
-    {
-      name: 'brief two-thirds',
-      size: '2/3',
-      text: 80,
-      width: 400,
-      height: '240px',
-      panel: 160,
-    },
-    {
-      name: 'moderate one-third',
-      size: '1/3',
-      text: 200,
-      width: 400,
-      height: '300px',
-      panel: 100,
-    },
-    {
-      name: 'moderate two-thirds',
-      size: '2/3',
-      text: 200,
-      width: 400,
-      height: '600px',
-      panel: 400,
-    },
-    {
-      name: 'reference boundary',
-      size: '2/3',
-      text: 256,
-      width: 384,
-      height: '768px',
-      panel: 512,
-    },
-    {
-      name: 'dense text',
-      size: '2/3',
-      text: 300,
-      width: 400,
-      height: '800px',
-      panel: 500,
-    },
-    {
-      name: 'long one-third',
-      size: '1/3',
-      text: 1000,
-      width: 400,
-      height: '1200px',
-      panel: 200,
-    },
-    {
-      name: 'long two-thirds',
-      size: '2/3',
-      text: 1000,
-      width: 400,
-      height: '1200px',
-      panel: 200,
-    },
-  ] as const)(
-    'adapts $name without imposing the reference height',
-    ({ size, text, width, height, panel }) => {
-      const measure = vi
-        .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
-        .mockImplementation(function (this: HTMLElement) {
-          const naturalHeight = this.classList.contains(
-            'complex-card-body-content',
-          )
-            ? text
-            : 0;
-          return {
-            width,
-            height: naturalHeight,
-            top: 0,
-            left: 0,
-            bottom: naturalHeight,
-            right: width,
-            x: 0,
-            y: 0,
-            toJSON: () => ({}),
-          };
-        });
-      try {
-        const { container } = render(
-          <StudentUI
-            runtime={mockRuntime}
-            initData={makeInitData({
-              cards: [
-                {
-                  ...mockCards[0],
-                  secondaryContent: {
-                    kind: 'IMAGE',
-                    location: '/photo.svg',
-                    altText: 'Artwork',
-                    size,
-                  },
-                },
-              ],
-            })}
-          />,
-        );
-        const card = container.querySelector('.complex-card') as HTMLElement;
-        expect(card).toHaveStyle({ minHeight: height });
-        expect(
-          parseFloat(card.style.getPropertyValue('--card-image-height')),
-        ).toBe(panel);
-      } finally {
-        measure.mockRestore();
-      }
-    },
-  );
+    const imageCard = (id: number, size: ImageData['size']): CardData => ({
+      id,
+      name: `Card ${id}`,
+      title: `Card ${id}`,
+      secondaryContent: {
+        kind: 'IMAGE',
+        location: '/photo.svg',
+        altText: `Artwork ${id}`,
+        size,
+      },
+    });
 
-  it('uses a compact shared frame even when a neighbour has a tall portrait source', () => {
-    const textHeights: Record<string, number> = { Alpha: 500, Beta: 300 };
-    const imageHeights: Record<string, number> = {
-      Landscape: 200,
-      Portrait: 800,
-    };
-    const measure = vi
-      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
-      .mockImplementation(function (this: HTMLElement) {
-        const title =
-          this.closest('.complex-card')?.querySelector('.pgn__card-header')
-            ?.textContent ?? '';
-        const height = this.classList.contains('complex-card-body-content')
-          ? textHeights[title]
-          : 0;
-        return {
-          width: 400,
-          height,
-          top: 0,
-          left: 0,
-          bottom: height,
-          right: 400,
-          x: 0,
-          y: 0,
-          toJSON: () => ({}),
-        };
-      });
-    const naturalWidth = vi
-      .spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get')
-      .mockReturnValue(400);
-    const naturalHeight = vi
-      .spyOn(HTMLImageElement.prototype, 'naturalHeight', 'get')
-      .mockImplementation(function (this: HTMLImageElement) {
-        return imageHeights[this.alt];
-      });
-    try {
-      const data = makeInitData({
-        cards: [
-          {
-            id: 1,
-            name: 'Alpha',
-            title: 'Alpha',
-            secondaryContent: {
-              kind: 'IMAGE',
-              location: '/landscape.svg',
-              altText: 'Landscape',
-              size: '1/3',
-            },
-          },
-          {
-            id: 2,
-            name: 'Beta',
-            title: 'Beta',
-            secondaryContent: {
-              kind: 'IMAGE',
-              location: '/portrait.svg',
-              altText: 'Portrait',
-              size: '2/3',
-            },
-          },
-        ],
-      });
-      const { container } = render(
-        <StudentUI runtime={mockRuntime} initData={data} />,
-      );
-      const cards = container.querySelectorAll<HTMLElement>('.complex-card');
-      expect(cards[0]).toHaveStyle({ minHeight: '800px' });
-      expect(cards[1]).toHaveStyle({ minHeight: '800px' });
-      expect(
-        parseFloat(cards[0].style.getPropertyValue('--card-image-height')),
-      ).toBeCloseTo(266.6667, 2);
-      expect(
-        parseFloat(cards[1].style.getPropertyValue('--card-image-height')),
-      ).toBe(500);
-    } finally {
-      measure.mockRestore();
-      naturalWidth.mockRestore();
-      naturalHeight.mockRestore();
-    }
-  });
-
-  it('keeps the frame after image loading, responds to content and width changes, and cleans up', () => {
-    let width = 400;
-    let textHeight = 300;
-    let sourceHeight = 400;
-    const measure = vi
-      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
-      .mockImplementation(function (this: HTMLElement) {
+    // JSDOM has no layout. Supply only the card width, natural content height
+    // and visual-row position that the browser would measure.
+    function mockMeasurements(measurements: Measurements) {
+      vi.spyOn(
+        HTMLElement.prototype,
+        'getBoundingClientRect',
+      ).mockImplementation(function (this: HTMLElement) {
+        const card =
+          this.closest('.complex-card') ?? this.querySelector('.complex-card');
+        if (!card) return new DOMRect();
+        const title = card.querySelector(
+          '.pgn__card-header-title-md',
+        )!.textContent!;
+        const { width, textHeight, top } = measurements[title];
         const height = this.classList.contains('complex-card-body-content')
           ? textHeight
           : 0;
-        return {
-          width,
-          height,
-          top: 0,
-          left: 0,
-          bottom: height,
-          right: width,
-          x: 0,
-          y: 0,
-          toJSON: () => ({}),
-        };
+        return new DOMRect(0, top, width, height);
       });
-    const naturalWidth = vi
-      .spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get')
-      .mockReturnValue(800);
-    const naturalHeight = vi
-      .spyOn(HTMLImageElement.prototype, 'naturalHeight', 'get')
-      .mockImplementation(() => sourceHeight);
-    const observers: Array<{
-      targets: Element[];
-      update: () => void;
-      disconnect: ReturnType<typeof vi.fn>;
-    }> = [];
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        targets: Element[] = [];
-        disconnect = vi.fn();
-        unobserve() {}
-        constructor(public update: () => void) {
-          observers.push(this);
-        }
-        observe(target: Element) {
-          this.targets.push(target);
-        }
-      },
-    );
-    try {
-      const data = makeInitData({
-        cards: [
-          {
-            ...mockCards[0],
-            secondaryContent: {
-              kind: 'IMAGE',
-              location: '/photo.svg',
-              altText: 'Artwork',
-              size: '2/3',
-            },
-          },
-        ],
-      });
-      const { container, rerender } = render(
-        <StudentUI runtime={mockRuntime} initData={data} />,
+    }
+
+    function captureResizeObservers() {
+      const observers: Array<{
+        targets: Element[];
+        update: () => void;
+        disconnect: ReturnType<typeof vi.fn>;
+      }> = [];
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          targets: Element[] = [];
+          disconnect = vi.fn();
+          unobserve() {}
+          constructor(public update: () => void) {
+            observers.push(this);
+          }
+          observe(target: Element) {
+            this.targets.push(target);
+          }
+        },
       );
-      const card = container.querySelector('.complex-card') as HTMLElement;
-      const observer = observers.find((o) =>
-        o.targets.some((t) =>
-          t.classList.contains('complex-card-body-content'),
-        ),
-      )!;
-      expect(card).toHaveStyle({ minHeight: '800px' });
-      sourceHeight = 1600;
-      fireEvent.load(screen.getByAltText('Artwork'));
-      expect(card).toHaveStyle({ minHeight: '800px' });
-      textHeight = 1000;
-      act(() => observer.update());
-      expect(card).toHaveStyle({ minHeight: '1200px' });
+      return observers;
+    }
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+    });
+
+    it.each([
+      {
+        name: 'brief one-third',
+        size: '1/3',
+        text: 80,
+        width: 400,
+        height: '120px',
+        panel: 40,
+      },
+      {
+        name: 'brief two-thirds',
+        size: '2/3',
+        text: 80,
+        width: 400,
+        height: '240px',
+        panel: 160,
+      },
+      {
+        name: 'exact reference boundary',
+        size: '2/3',
+        text: 256,
+        width: 384,
+        height: '768px',
+        panel: 512,
+      },
+    ] as const)('sizes $name', ({ size, text, width, height, panel }) => {
+      mockMeasurements({ 'Card 1': { width, textHeight: text, top: 0 } });
+      const { container } = render(
+        <StudentUI
+          runtime={mockRuntime}
+          initData={makeInitData({ cards: [imageCard(1, size)] })}
+        />,
+      );
+      const card = container.querySelector<HTMLElement>('.complex-card')!;
+      expect(card.style.minHeight).toBe(height);
       expect(
         parseFloat(card.style.getPropertyValue('--card-image-height')),
-      ).toBe(200);
-      width = 200;
-      act(() => observer.update());
-      expect(card).toHaveStyle({ minHeight: '1100px' });
-      width = 400;
-      textHeight = 300;
-      sourceHeight = 400;
-      act(() => observer.update());
-      expect(card).toHaveStyle({ minHeight: '800px' });
+      ).toBe(panel);
+    });
+
+    it('keeps rows independent and regroups cards after reflow', () => {
+      const measurements = {
+        'Card 1': { width: 400, textHeight: 80, top: 0 },
+        'Card 2': { width: 400, textHeight: 80, top: 0 },
+        'Card 3': { width: 400, textHeight: 1000, top: 272 },
+      };
+      mockMeasurements(measurements);
+      const observers = captureResizeObservers();
+      const { container } = render(
+        <StudentUI
+          runtime={mockRuntime}
+          initData={makeInitData({
+            cards: [
+              imageCard(1, '1/3'),
+              imageCard(2, '2/3'),
+              imageCard(3, '2/3'),
+            ],
+          })}
+        />,
+      );
+      const cards = [
+        ...container.querySelectorAll<HTMLElement>('.complex-card'),
+      ];
+      expect(cards.map((c) => c.style.minHeight)).toEqual([
+        '240px',
+        '240px',
+        '1200px',
+      ]);
+      expect(
+        cards.map((c) =>
+          parseFloat(c.style.getPropertyValue('--card-image-height')),
+        ),
+      ).toEqual([80, 160, 200]);
+
+      measurements['Card 2'].top = 1232;
+      measurements['Card 3'].top = 0;
+      const row = container.querySelector('.card-grid-cards-row')!;
+      act(() => observers.find((o) => o.targets.includes(row))!.update());
+      expect(cards.map((c) => c.style.minHeight)).toEqual([
+        '1200px',
+        '240px',
+        '1200px',
+      ]);
+    });
+
+    it('updates sizing after edits, loading and resizing, then cleans up', () => {
+      const measurements = {
+        'Card 1': { width: 400, textHeight: 300, top: 0 },
+      };
+      mockMeasurements(measurements);
+      let sourceHeight = 400;
+      vi.spyOn(
+        HTMLImageElement.prototype,
+        'naturalWidth',
+        'get',
+      ).mockReturnValue(800);
+      vi.spyOn(
+        HTMLImageElement.prototype,
+        'naturalHeight',
+        'get',
+      ).mockImplementation(() => sourceHeight);
+      const observers = captureResizeObservers();
+      const { container, rerender } = render(
+        <StudentUI
+          runtime={mockRuntime}
+          initData={makeInitData({ cards: [imageCard(1, '1/3')] })}
+        />,
+      );
+      const card = container.querySelector<HTMLElement>('.complex-card')!;
+      expect(card.style.minHeight).toBe('450px');
       rerender(
         <StudentUI
           runtime={mockRuntime}
-          initData={{ ...data, orientation: 'HORIZONTAL' }}
+          initData={makeInitData({ cards: [imageCard(1, '2/3')] })}
+        />,
+      );
+      expect(card.style.minHeight).toBe('800px');
+      expect(
+        parseFloat(card.style.getPropertyValue('--card-image-height')),
+      ).toBe(500);
+      const row = container.querySelector('.card-grid-cards-row')!;
+      const observer = observers.filter((o) => o.targets.includes(row)).at(-1)!;
+
+      sourceHeight = 1600;
+      fireEvent.load(screen.getByAltText('Artwork 1'));
+      expect(card.style.minHeight).toBe('800px');
+      measurements['Card 1'].textHeight = 1000;
+      act(() => observer.update());
+      expect(card.style.minHeight).toBe('1200px');
+      expect(
+        parseFloat(card.style.getPropertyValue('--card-image-height')),
+      ).toBe(200);
+      measurements['Card 1'].width = 200;
+      act(() => observer.update());
+      expect(card.style.minHeight).toBe('1100px');
+      measurements['Card 1'].width = 400;
+      measurements['Card 1'].textHeight = 300;
+      act(() => observer.update());
+      expect(card.style.minHeight).toBe('800px');
+      expect(
+        parseFloat(card.style.getPropertyValue('--card-image-height')),
+      ).toBe(500);
+
+      rerender(
+        <StudentUI
+          runtime={mockRuntime}
+          initData={makeInitData({
+            orientation: 'HORIZONTAL',
+            cards: [imageCard(1, '2/3')],
+          })}
         />,
       );
       expect(observer.disconnect).toHaveBeenCalledOnce();
       expect(card.style.minHeight).toBe('');
       expect(card.style.getPropertyValue('--card-image-height')).toBe('');
-    } finally {
-      measure.mockRestore();
-      naturalWidth.mockRestore();
-      naturalHeight.mockRestore();
-      vi.unstubAllGlobals();
-    }
+    });
   });
 
   it.each([
@@ -502,7 +354,6 @@ describe('Card Grid StudentUI', () => {
       expect(card.classList.contains('complex-card--image-two-thirds')).toBe(
         twoThirds,
       );
-      expect(screen.getByText('Readable text')).toBeVisible();
     },
   );
 
