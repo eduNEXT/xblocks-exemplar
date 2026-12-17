@@ -1,5 +1,6 @@
 import json
 
+import pytest
 from django.test import override_settings
 from webob import Request
 from xblock.field_data import DictFieldData
@@ -109,3 +110,31 @@ def test_index_dictionary():
     assert result["content"]["cover_block_content"] == (
         "Neural Function How neurons communicate A descriptive paragraph."
     )
+
+
+@pytest.mark.parametrize("position", ["top", "bottom", "left", "right", "center"])
+def test_separator_description_alignment(position):
+    block = make_block(variant="separator")
+    data = block.field_data()
+    assert data["description_alignment"] == "center"
+    data["description_alignment"] = position
+    result = block.handle("studio_save", make_post_request(data))
+    assert result.status_code == 200
+    assert block.field_data()["description_alignment"] == position
+
+
+def test_legacy_separator_without_alignment():
+    block = make_block(variant="separator")
+    data = block.field_data()
+    data.pop("description_alignment", None)
+    result = block.handle("studio_save", make_post_request(data))
+    assert result.status_code == 200
+    assert block.field_data()["description_alignment"] == "center"
+
+
+def test_invalid_alignment_does_not_replace_saved_position():
+    block = make_block(variant="separator", description_alignment="left")
+    data = {**block.field_data(), "description_alignment": "diagonal"}
+    result = block.handle("studio_save", make_post_request(data))
+    assert result.status_code == 400
+    assert block.field_data()["description_alignment"] == "left"

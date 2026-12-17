@@ -106,4 +106,42 @@ describe('App.tsx', () => {
       expect(courseScreen.queryByLabelText('Image Position')).toBeNull(),
     );
   });
+  it('saves Text alignment only shown for Separators', async () => {
+    const data = initDataFactory({ variant: Variant.separator });
+    const { screen, runtime } = specRender(<App {...data} />);
+    const user = userEvent.setup();
+    const label = 'Text alignment';
+    const select = screen.getByLabelText(label) as HTMLSelectElement;
+    expect(select.value).toBe('center');
+    expect(Array.from(select.options, (option) => option.text)).toEqual([
+      'Top',
+      'Bottom',
+      'Left',
+      'Right',
+      'Center',
+    ]);
+    await user.selectOptions(select, 'right');
+    for (const variant of [Variant.course, Variant.section]) {
+      await user.selectOptions(screen.getByLabelText('Variant'), variant);
+      expect(screen.queryByLabelText(label)).toBeNull();
+    }
+    await user.selectOptions(
+      screen.getByLabelText('Variant'),
+      Variant.separator,
+    );
+    expect((screen.getByLabelText(label) as HTMLSelectElement).value).toBe(
+      'right',
+    );
+    $.mockjax({
+      url: '/handler/studio_save',
+      method: 'POST',
+      data: JSON.stringify({ ...data, description_alignment: 'right' }),
+      contentType: 'application/json',
+      responseText: {},
+    });
+    await user.click(screen.getByText('Save'));
+    await waitFor(() =>
+      expect(runtime.notify).toHaveBeenCalledWith('save', { state: 'end' }),
+    );
+  });
 });

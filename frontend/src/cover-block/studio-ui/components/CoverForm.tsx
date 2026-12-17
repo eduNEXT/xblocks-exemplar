@@ -2,13 +2,18 @@ import { Col, Form, Row } from '@openedx/paragon';
 import { Field, useField } from 'formik';
 import { URLFilePickerWrapper } from '../../../shared/components/URLFilePickerWrapper.tsx';
 import type { XBlockConfig } from '../../../types.ts';
-import { Variant, ImagePosition } from '../../apiTypes.ts';
+import {
+  Variant,
+  ImagePosition,
+  DescriptionAlignment,
+} from '../../apiTypes.ts';
 
 const CoverForm = () => {
   const [variant] = useField<Variant>('variant');
   const [imagePosition] = useField<ImagePosition>('image_position');
   const [mediaUrl, , { setValue: setMediaUrl }] = useField<string>('media_url');
   const [description] = useField<string>('description');
+  const [alignment] = useField<DescriptionAlignment>('description_alignment');
   const colorsEnabled = variant.value !== Variant.section;
   const sectionVariant = variant.value === Variant.section;
   const mainColumSizes = {
@@ -47,6 +52,28 @@ const CoverForm = () => {
             <option value={Variant.separator}>Separator</option>
           </Form.Control>
         </Form.Group>
+        {variant.value === Variant.separator && (
+          <Form.Group
+            className="cover-editor-field"
+            as={Col}
+            controlId="cover-form-text-alignment"
+            xs={12}
+            sm={6}
+          >
+            <Form.Label>Text alignment</Form.Label>
+            <Form.Control
+              as="select"
+              {...alignment}
+              value={alignment.value ?? DescriptionAlignment.center}
+            >
+              <option value={DescriptionAlignment.top}>Top</option>
+              <option value={DescriptionAlignment.bottom}>Bottom</option>
+              <option value={DescriptionAlignment.left}>Left</option>
+              <option value={DescriptionAlignment.right}>Right</option>
+              <option value={DescriptionAlignment.center}>Center</option>
+            </Form.Control>
+          </Form.Group>
+        )}
         <Form.Group
           className="cover-editor-field"
           as={Col}
