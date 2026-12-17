@@ -1,0 +1,67 @@
+{
+  "displayName": "XB-016 image placement",
+  "backgroundColor": "#E9EEF0",
+  "cards": [
+    {
+      "id": 1,
+      "name": "First image",
+      "title": "First image",
+      "orientation": "HORIZONTAL",
+      "description": "The image follows the carousel setting. Resize to stack it above this text.",
+      "secondaryContent": {
+        "kind": "IMAGE",
+        "location": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23166b87%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22160%22%20r%3D%22100%22%20fill%3D%22%23f7c464%22/%3E%3Cpath%20d%3D%22M0%20400L220%20220L400%20400Z%22%20fill%3D%22%23062b40%22/%3E%3C/svg%3E",
+        "altText": "Gold circle over a blue landscape",
+        "position": "end"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Second image",
+      "title": "Second image",
+      "orientation": "HORIZONTAL",
+      "description": "The image follows the carousel setting. Resize to stack it above this text.",
+      "secondaryContent": {
+        "kind": "IMAGE",
+        "location": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23166b87%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22160%22%20r%3D%22100%22%20fill%3D%22%23f7c464%22/%3E%3Cpath%20d%3D%22M0%20400L220%20220L400%20400Z%22%20fill%3D%22%23062b40%22/%3E%3C/svg%3E",
+        "altText": "Gold circle over a blue landscape",
+        "position": "start"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Vertical control",
+      "title": "Vertical control",
+      "orientation": "VERTICAL",
+      "description": "The image follows the carousel setting. Resize to stack it above this text.",
+      "secondaryContent": {
+        "kind": "IMAGE",
+        "location": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23166b87%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22160%22%20r%3D%22100%22%20fill%3D%22%23f7c464%22/%3E%3Cpath%20d%3D%22M0%20400L220%20220L400%20400Z%22%20fill%3D%22%23062b40%22/%3E%3C/svg%3E",
+        "altText": "Gold circle over a blue landscape",
+        "position": "end"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Background control",
+      "title": "Background control",
+      "orientation": "HORIZONTAL",
+      "description": "The image follows the carousel setting. Resize to stack it above this text.",
+      "secondaryContent": {
+        "kind": "IMAGE",
+        "location": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23166b87%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22160%22%20r%3D%22100%22%20fill%3D%22%23f7c464%22/%3E%3Cpath%20d%3D%22M0%20400L220%20220L400%20400Z%22%20fill%3D%22%23062b40%22/%3E%3C/svg%3E",
+        "altText": "Gold circle over a blue landscape",
+        "position": "end",
+        "useAsBackground": true
+      }
+    },
+    {
+      "id": 5,
+      "name": "Text control",
+      "title": "Text control",
+      "orientation": "HORIZONTAL",
+      "description": "The image follows the carousel setting. Resize to stack it above this text.",
+      "secondaryContent": null
+    }
+  ]
+}

@@ -7,7 +7,7 @@ These need to be in sync with the frontend types. Update the corresponding
 types in the `frontend/src/card/card-crousel/types.ts` file, when making changes here.
 """
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, ValidationInfo, model_validator
 from exemplar_common.card_types import CardData, Orientation
@@ -70,3 +70,5 @@ class InitData(BaseModel):
 
     # Background color for the block
     backgroundColor: str = "#FFFFFF"
+
+    imagePosition: Literal["left", "right"] = "left"

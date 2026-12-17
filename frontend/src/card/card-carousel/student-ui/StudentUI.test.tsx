@@ -3,7 +3,10 @@ import { render, screen } from '@opencraft/xblock-react-utils/testing';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import { describe, it, expect, vi, onTestFinished } from 'vitest';
 import StudentUI from './StudentUI';
-import { type CarouselCardData } from '@/card/card-carousel/types';
+import {
+  type CarouselCardData,
+  type InitData,
+} from '@/card/card-carousel/types';
 
 const mockRuntime: XBlockRuntime = { handlerUrl: vi.fn(), notify: vi.fn() };
 
@@ -46,6 +49,141 @@ const mockCards: Array<CarouselCardData> = [
 ];
 
 describe('Card Carousel StudentUI', () => {
+  it.each([
+    { name: 'legacy Left', placement: {}, expectedDesktop: ['image', 'body'] },
+    {
+      name: 'explicit Left',
+      placement: { imagePosition: 'left' },
+      expectedDesktop: ['image', 'body'],
+    },
+    {
+      name: 'Right',
+      placement: { imagePosition: 'right' },
+      expectedDesktop: ['body', 'image'],
+    },
+  ])(
+    'applies $name uniformly and restores it after mobile stacking',
+    ({ placement, expectedDesktop }) => {
+      const imageCard: CarouselCardData = {
+        id: 1,
+        name: 'Photo',
+        title: 'Photo',
+        orientation: 'HORIZONTAL',
+        secondaryContent: {
+          kind: 'IMAGE',
+          location: '/photo.jpg',
+          altText: 'Photo',
+          position: 'end',
+        },
+      };
+      const cards: CarouselCardData[] = [
+        imageCard,
+        {
+          ...imageCard,
+          id: 2,
+          name: 'Second photo',
+          title: 'Second photo',
+          secondaryContent: {
+            kind: 'IMAGE',
+            location: '/second.jpg',
+            altText: 'Second',
+            position: 'start',
+          },
+        },
+        {
+          ...imageCard,
+          id: 3,
+          name: 'Vertical',
+          title: 'Vertical',
+          orientation: 'VERTICAL',
+        },
+        {
+          ...imageCard,
+          id: 4,
+          name: 'Background',
+          title: 'Background',
+          secondaryContent: {
+            kind: 'IMAGE',
+            location: '/background.jpg',
+            altText: '',
+            useAsBackground: true,
+          },
+        },
+        {
+          id: 5,
+          name: 'Text',
+          title: 'Text',
+          orientation: 'HORIZONTAL',
+          secondaryContent: null,
+        },
+      ];
+      const atWidth = (width: number) => (
+        <ResponsiveContext.Provider value={{ width }}>
+          <StudentUI
+            runtime={mockRuntime}
+            initData={
+              { cards, displayName: 'Placement', ...placement } as InitData
+            }
+          />
+        </ResponsiveContext.Provider>
+      );
+      const { container, rerender } = render(atWidth(1440));
+      const contentOrder = () =>
+        [...container.querySelectorAll('.complex-card')].map((card) =>
+          [...card.children].map((child) =>
+            child.classList.contains('pgn__card-wrapper-image-cap')
+              ? 'image'
+              : 'body',
+          ),
+        );
+      expect(contentOrder()).toEqual([
+        expectedDesktop,
+        expectedDesktop,
+        ['image', 'body'],
+        ['body'],
+        ['body'],
+      ]);
+      rerender(atWidth(390));
+      expect(contentOrder()).toEqual([
+        ['image', 'body'],
+        ['image', 'body'],
+        ['image', 'body'],
+        ['body'],
+        ['body'],
+      ]);
+      rerender(atWidth(767));
+      expect(contentOrder()).toEqual([
+        ['image', 'body'],
+        ['image', 'body'],
+        ['image', 'body'],
+        ['body'],
+        ['body'],
+      ]);
+      rerender(atWidth(768));
+      expect(contentOrder()).toEqual([
+        expectedDesktop,
+        expectedDesktop,
+        ['image', 'body'],
+        ['body'],
+        ['body'],
+      ]);
+      rerender(atWidth(1440));
+      expect(contentOrder()).toEqual([
+        expectedDesktop,
+        expectedDesktop,
+        ['image', 'body'],
+        ['body'],
+        ['body'],
+      ]);
+      expect(
+        container.querySelectorAll('.complex-card--image-background'),
+      ).toHaveLength(1);
+      expect(
+        container.querySelector('.complex-card--image-background'),
+      ).toHaveStyle('--ccblk-card-background-image: url("/background.jpg")');
+    },
+  );
+
   it('renders a CardCarousel with displayName as aria-label', () => {
     render(
       <StudentUI

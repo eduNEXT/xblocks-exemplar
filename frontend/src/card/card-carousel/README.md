@@ -18,6 +18,12 @@ An Open edX Paragon based UI that renders a horizontally scrollable carousel of 
 
 Each card chooses its own orientation. The carousel uses the wider horizontal column width if any card is horizontal; otherwise it uses the narrower vertical column width.
 
+In **Settings → Image position**, choose **Left** (default) or **Right** for all
+horizontal image cards. Below 768px, images stay above the text. Vertical cards
+and background images are unchanged; the carousel retains its selected side.
+JSON uses the carousel-level `imagePosition` field with `left` or `right` values.
+See the [XB-016 fixtures](../../../../docs/fixtures/xb016/README.md) for examples.
+
 ## Data Models
 
 The data models for this application are defined in the XBlocks [types.py](../../../src/card_carousel/types.py) file. They are synced using the `pydantic2ts` CLI.
@@ -33,4 +39,3 @@ This is used in place of Paragon's icons or the `@mui/icons-material` React libr
 ## Dev Notes
 
 The `index.html` file is useful for developing the libraries without involving the XBlock workbench. It along with `studio-ui/demo.tsx` acts as entry point for `pnpm run dev`.
-

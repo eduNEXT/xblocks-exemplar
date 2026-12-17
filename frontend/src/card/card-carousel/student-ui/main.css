@@ -1,2 +1,17 @@
 @import '@/card/common/student-ui/main.css';
 @import './CarouselNavigation.css';
+
+.card-carousel-xblock
+  .complex-card.pgn__card.complex-card--image-end.horizontal
+  .pgn__card-wrapper-image-cap {
+  overflow: hidden;
+  border-radius: 0;
+  border-top-right-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+.card-carousel-xblock
+  .complex-card.pgn__card.complex-card--image-end.horizontal
+  .pgn__card-image-cap {
+  border-radius: 0;
+}

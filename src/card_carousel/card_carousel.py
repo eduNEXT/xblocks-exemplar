@@ -92,6 +92,12 @@ class CardCarouselXBlock(XBlock, XBlockWithSettingsMixin):
         default="#FFFFFF",
         scope=Scope.content,
     )
+    image_position = String(
+        display_name="Image position",
+        default="left",
+        values=["left", "right"],
+        scope=Scope.content,
+    )
 
     def resource_string(self, path: str | Path) -> str:
         """Handy helper for getting resources from our kit."""
@@ -111,6 +117,7 @@ class CardCarouselXBlock(XBlock, XBlockWithSettingsMixin):
             "cards": [self._normalized_card(card).model_dump() for card in self.cards],
             "displayName": self.display_name,
             "backgroundColor": self.background_color,
+            "imagePosition": self.image_position,
         }
 
     def _render_student_view(self, is_author_view: bool = False):
@@ -205,6 +212,7 @@ class CardCarouselXBlock(XBlock, XBlockWithSettingsMixin):
         # persisted data. If it was never stored, deletion is a no-op.
         del self.orientation
         self.background_color = carousel.backgroundColor
+        self.image_position = carousel.imagePosition
         logger.info("Successfully saved Card Carousel data.")
         return {"result": "success"}
 

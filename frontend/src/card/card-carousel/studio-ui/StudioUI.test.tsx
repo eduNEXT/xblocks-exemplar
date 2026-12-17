@@ -54,6 +54,100 @@ beforeEach(() => {
 });
 
 describe('Studio UI', () => {
+  it.each([
+    { name: 'legacy default', placement: {}, expected: 'left' },
+    {
+      name: 'saved right',
+      placement: { imagePosition: 'right' },
+      expected: 'right',
+    },
+  ])(
+    'loads $name and saves a carousel-wide choice',
+    async ({ placement, expected }) => {
+      const user = userEvent.setup();
+      const initData = { ...defaultInitData, ...placement } as InitData;
+      renderWithConfig(<StudioUI initData={initData} />);
+      await user.click(screen.getByRole('tab', { name: 'Settings' }));
+      const selector = screen.getByRole('combobox', { name: 'Image position' });
+      expect(selector).toHaveValue(expected);
+      expect(
+        within(selector)
+          .getAllByRole('option')
+          .map((option) => option.textContent),
+      ).toEqual(['Left', 'Right']);
+      await user.selectOptions(selector, 'right');
+      await user.click(screen.getByRole('tab', { name: 'Content' }));
+      await user.click(screen.getByRole('button', { name: /Add Card/i }));
+      await user.click(screen.getByRole('tab', { name: 'Settings' }));
+      expect(
+        screen.getByRole('combobox', { name: 'Image position' }),
+      ).toHaveValue('right');
+      await user.click(screen.getByRole('button', { name: 'Save' }));
+      expect(saveStudioBlock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            imagePosition: 'right',
+            cards: expect.any(Array),
+          }),
+        }),
+      );
+    },
+  );
+
+  it('retains carousel placement across background and orientation changes', async () => {
+    const user = userEvent.setup();
+    renderWithConfig(
+      <StudioUI
+        initData={{
+          ...defaultInitData,
+          imagePosition: 'right',
+          cards: [
+            {
+              id: 1,
+              name: 'Photo',
+              title: 'Photo',
+              orientation: 'HORIZONTAL',
+              secondaryContent: {
+                kind: 'IMAGE',
+                location: '/photo.jpg',
+                altText: 'Photo',
+              },
+            },
+          ],
+        }}
+      />,
+    );
+    await user.click(
+      screen.getByRole('checkbox', { name: 'Use image as card background' }),
+    );
+    await user.click(screen.getByRole('button', { name: /Vertical Card/ }));
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
+    expect(
+      screen.getByRole('combobox', { name: 'Image position' }),
+    ).toHaveValue('right');
+    await user.click(screen.getByRole('tab', { name: 'Content' }));
+    await user.click(
+      screen.getByRole('checkbox', { name: 'Use image as card background' }),
+    );
+    await user.click(screen.getByRole('button', { name: /Horizontal Card/ }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(saveStudioBlock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          imagePosition: 'right',
+          cards: [
+            expect.objectContaining({
+              orientation: 'HORIZONTAL',
+              secondaryContent: expect.objectContaining({
+                useAsBackground: false,
+              }),
+            }),
+          ],
+        }),
+      }),
+    );
+  });
+
   it('does not offer Grid image placement in the Carousel editor', () => {
     renderWithConfig(
       <StudioUI

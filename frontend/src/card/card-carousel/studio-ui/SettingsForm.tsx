@@ -19,6 +19,28 @@ export default function CreateCarouselForm() {
         />
       </Form.Group>
 
+      <Form.Group
+        className="card-studio-field"
+        controlId="carousel-image-position"
+      >
+        <Form.Label>Image position</Form.Label>
+        <Form.Control
+          as="select"
+          name="imagePosition"
+          value={values.imagePosition ?? 'left'}
+          onChange={handleChange}
+          aria-describedby="carousel-image-position-help"
+        >
+          <option value="left">Left</option>
+          <option value="right">Right</option>
+        </Form.Control>
+        <Form.Text id="carousel-image-position-help">
+          Applies to all horizontal cards with regular images. Images stay above
+          the text on small screens. Vertical cards and background images are
+          unchanged.
+        </Form.Text>
+      </Form.Group>
+
       <Form.Group className="card-studio-field card-studio-field--last">
         <Form.Label>Background Color</Form.Label>
         <ColorPicker

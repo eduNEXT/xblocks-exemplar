@@ -12063,28 +12063,56 @@ function ry() {
 	let { values: e, setFieldValue: t, handleChange: n } = Sv();
 	return /* @__PURE__ */ (0, L.jsxs)("div", {
 		className: "card-studio-form",
-		children: [/* @__PURE__ */ (0, L.jsxs)(U.Group, {
-			className: "card-studio-field",
-			children: [
-				/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Display Name" }),
-				/* @__PURE__ */ (0, L.jsx)(U.Text, {
-					muted: !0,
-					children: "Name of the XBlock component in Studio."
-				}),
-				/* @__PURE__ */ (0, L.jsx)(U.Control, {
-					type: "text",
-					name: "displayName",
-					value: e.displayName,
-					onChange: n
-				})
-			]
-		}), /* @__PURE__ */ (0, L.jsxs)(U.Group, {
-			className: "card-studio-field card-studio-field--last",
-			children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Background Color" }), /* @__PURE__ */ (0, L.jsx)(Bf, {
-				color: e.backgroundColor,
-				setColor: (e) => t("backgroundColor", e)
-			})]
-		})]
+		children: [
+			/* @__PURE__ */ (0, L.jsxs)(U.Group, {
+				className: "card-studio-field",
+				children: [
+					/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Display Name" }),
+					/* @__PURE__ */ (0, L.jsx)(U.Text, {
+						muted: !0,
+						children: "Name of the XBlock component in Studio."
+					}),
+					/* @__PURE__ */ (0, L.jsx)(U.Control, {
+						type: "text",
+						name: "displayName",
+						value: e.displayName,
+						onChange: n
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, L.jsxs)(U.Group, {
+				className: "card-studio-field",
+				controlId: "carousel-image-position",
+				children: [
+					/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Image position" }),
+					/* @__PURE__ */ (0, L.jsxs)(U.Control, {
+						as: "select",
+						name: "imagePosition",
+						value: e.imagePosition ?? "left",
+						onChange: n,
+						"aria-describedby": "carousel-image-position-help",
+						children: [/* @__PURE__ */ (0, L.jsx)("option", {
+							value: "left",
+							children: "Left"
+						}), /* @__PURE__ */ (0, L.jsx)("option", {
+							value: "right",
+							children: "Right"
+						})]
+					}),
+					/* @__PURE__ */ (0, L.jsx)(U.Text, {
+						id: "carousel-image-position-help",
+						children: "Applies to all horizontal cards with regular images. Images stay above the text on small screens. Vertical cards and background images are unchanged."
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, L.jsxs)(U.Group, {
+				className: "card-studio-field card-studio-field--last",
+				children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Background Color" }), /* @__PURE__ */ (0, L.jsx)(Bf, {
+					color: e.backgroundColor,
+					setColor: (e) => t("backgroundColor", e)
+				})]
+			})
+		]
 	});
 }
 // src/card/common/studio-ui/secondary-content/ListItemContainer.tsx
