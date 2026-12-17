@@ -94,6 +94,15 @@
   margin-inline: 0;
 }
 
+/* Keep the content-sized highlight track first when the panels swap. */
+.card-grid-xblock--highlight-top .card-grid-cards-row {
+  grid-auto-rows: fit-content(0px) auto;
+}
+
+.card-grid-xblock--highlight-top .content-highlight--vertical {
+  border-radius: var(--ccblk-card-radius-lg) var(--ccblk-card-radius-lg) 0 0;
+}
+
 .card-grid-xblock--vertical .card-grid-card-column {
   display: grid;
   grid-template-rows: subgrid;
