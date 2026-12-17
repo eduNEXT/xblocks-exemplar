@@ -546,24 +546,24 @@ var te = ({ orientation: e, secondaryContent: t, imageFit: n = "cover", imagePos
 		})]
 	});
 };
-function ne({ orientation: e, data: t, imageFit: n = "cover", imagePosition: r = "start" }) {
-	let i = c({ minWidth: u.medium.minWidth }) ? e : "VERTICAL", a = n === "contain", o = t.secondaryContent?.kind === "IMAGE" ? t.secondaryContent : null, l = o?.useAsBackground ?? !1, d = t.secondaryContent?.kind === "TEXT_ONLY", f = "complex-card";
-	l && (f += " complex-card--image-background"), a && o && !l && (f += " complex-card--contained-image"), o && !l && r === "end" && (f += " complex-card--image-end"), d && (f += " complex-card--text-only");
-	let p = l ? { "--ccblk-card-background-image": `url("${o?.location}")` } : void 0;
+function ne({ orientation: e, data: t, beforeTitle: n, imageFit: r = "cover", imagePosition: i = "start" }) {
+	let a = c({ minWidth: u.medium.minWidth }) ? e : "VERTICAL", o = r === "contain", l = t.secondaryContent?.kind === "IMAGE" ? t.secondaryContent : null, d = l?.useAsBackground ?? !1, f = t.secondaryContent?.kind === "TEXT_ONLY", p = "complex-card";
+	d && (p += " complex-card--image-background"), o && l && !d && (p += " complex-card--contained-image"), l && !d && i === "end" && (p += " complex-card--image-end"), f && (p += " complex-card--text-only");
+	let m = d ? { "--ccblk-card-background-image": `url("${l?.location}")` } : void 0, h = n ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [n, t.title && /* @__PURE__ */ (0, J.jsx)("span", { children: t.title })] }) : t.title;
 	return /* @__PURE__ */ (0, J.jsx)(q, {
-		orientation: i.toLowerCase(),
-		className: f,
-		style: p,
+		orientation: a.toLowerCase(),
+		className: p,
+		style: m,
 		children: /* @__PURE__ */ (0, J.jsx)(te, {
-			orientation: i,
+			orientation: a,
 			secondaryContent: t.secondaryContent,
-			imageFit: n,
-			imagePosition: r,
+			imageFit: r,
+			imagePosition: i,
 			children: /* @__PURE__ */ (0, J.jsxs)(q.Body, {
-				className: t.secondaryContent?.kind === "IMAGE" && i === "HORIZONTAL" && !l ? "complex-card-body complex-card-body--horizontal-image" : "complex-card-body",
+				className: t.secondaryContent?.kind === "IMAGE" && a === "HORIZONTAL" && !d ? "complex-card-body complex-card-body--horizontal-image" : "complex-card-body",
 				children: [
 					/* @__PURE__ */ (0, J.jsx)(q.Header, {
-						title: t.title,
+						title: h,
 						subtitle: t.subtitle
 					}),
 					t.description && /* @__PURE__ */ (0, J.jsx)(q.Section, { children: t.description }),
