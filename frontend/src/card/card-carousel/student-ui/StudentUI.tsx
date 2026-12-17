@@ -39,21 +39,21 @@ function StudentUI({
             columnSizes={columnSizes}
             CardCarouselControls={CarouselNavigation}
           >
-            {cards.map((c, i) => {
+            {cards.map((card, index) => {
               let cardImagePosition: 'start' | 'end' = 'start';
               if (
                 isTabletUp &&
-                c.orientation === 'HORIZONTAL' &&
+                card.orientation === 'HORIZONTAL' &&
                 imagePosition === 'right'
               ) {
                 cardImagePosition = 'end';
               }
               return (
                 <ComplexCard
-                  orientation={c.orientation}
-                  data={c}
+                  orientation={card.orientation}
+                  data={card}
                   imagePosition={cardImagePosition}
-                  key={i}
+                  key={index}
                 />
               );
             })}

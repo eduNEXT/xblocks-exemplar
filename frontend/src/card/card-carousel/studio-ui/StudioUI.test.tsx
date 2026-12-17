@@ -55,38 +55,44 @@ beforeEach(() => {
 
 describe('Studio UI', () => {
   it.each([
-    { name: 'legacy default', placement: {}, expected: 'left' },
+    {
+      name: 'legacy default',
+      placement: {},
+      expectedInitialPosition: 'left',
+      selectedPosition: 'right',
+    },
     {
       name: 'saved right',
       placement: { imagePosition: 'right' },
-      expected: 'right',
+      expectedInitialPosition: 'right',
+      selectedPosition: 'left',
     },
-  ])(
+  ] as const)(
     'loads $name and saves a carousel-wide choice',
-    async ({ placement, expected }) => {
+    async ({ placement, expectedInitialPosition, selectedPosition }) => {
       const user = userEvent.setup();
-      const initData = { ...defaultInitData, ...placement } as InitData;
+      const initData: InitData = { ...defaultInitData, ...placement };
       renderWithConfig(<StudioUI initData={initData} />);
       await user.click(screen.getByRole('tab', { name: 'Settings' }));
       const selector = screen.getByRole('combobox', { name: 'Image position' });
-      expect(selector).toHaveValue(expected);
+      expect(selector).toHaveValue(expectedInitialPosition);
       expect(
         within(selector)
           .getAllByRole('option')
           .map((option) => option.textContent),
       ).toEqual(['Left', 'Right']);
-      await user.selectOptions(selector, 'right');
+      await user.selectOptions(selector, selectedPosition);
       await user.click(screen.getByRole('tab', { name: 'Content' }));
       await user.click(screen.getByRole('button', { name: /Add Card/i }));
       await user.click(screen.getByRole('tab', { name: 'Settings' }));
       expect(
         screen.getByRole('combobox', { name: 'Image position' }),
-      ).toHaveValue('right');
+      ).toHaveValue(selectedPosition);
       await user.click(screen.getByRole('button', { name: 'Save' }));
       expect(saveStudioBlock).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({
-            imagePosition: 'right',
+            imagePosition: selectedPosition,
             cards: expect.any(Array),
           }),
         }),
