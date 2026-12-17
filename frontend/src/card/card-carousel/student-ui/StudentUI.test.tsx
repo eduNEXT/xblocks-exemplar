@@ -1,4 +1,5 @@
 import { ResponsiveContext } from '@openedx/paragon';
+import { within } from '@testing-library/react';
 import { render, screen } from '@opencraft/xblock-react-utils/testing';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import { describe, it, expect, vi, onTestFinished } from 'vitest';
@@ -215,6 +216,36 @@ describe('Card Carousel StudentUI', () => {
       />,
     );
     expect(screen.getAllByText(/Card \d/)).toHaveLength(3);
+  });
+
+  it('renders the eyebrow before the title only on the card that defines it', () => {
+    render(
+      <StudentUI
+        runtime={mockRuntime}
+        initData={{
+          displayName: 'Carousel',
+          cards: [
+            {
+              ...mockCards[0],
+              title: 'Scenario card',
+              eyebrow: { text: 'Scenario', icon: 'theater_comedy' },
+              secondaryContent: { kind: 'TEXT_ONLY' },
+            },
+            mockCards[1],
+          ],
+        }}
+      />,
+    );
+
+    const eyebrow = screen.getByText('Scenario', { exact: true });
+    const title = screen.getByText('Scenario card');
+    expect(
+      eyebrow.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      within(eyebrow.parentElement!).getByText('theater_comedy'),
+    ).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getAllByText('Scenario', { exact: true })).toHaveLength(1);
   });
 
   it('renders the carousel navigation', () => {

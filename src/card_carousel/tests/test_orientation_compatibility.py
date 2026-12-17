@@ -152,6 +152,9 @@ def test_old_save_removes_legacy_default_and_persists_card_overrides():
         {"cards": [card(orientation="")]},
         {"cards": [card(orientation="DIAGONAL")]},
         {"cards": [None]},
+        {"cards": [card(eyebrow={"text": "Scenario", "icon": ""})]},
+        {"cards": [card(eyebrow={"text": "  ", "icon": "help"})]},
+        {"cards": [card(eyebrow={"text": "Scenario", "icon": "not_a_material_icon"})]},
     ],
 )
 def test_invalid_save_does_not_write_fields(payload):
@@ -170,10 +173,14 @@ def test_invalid_stored_orientation_is_not_silently_defaulted():
 
 
 def test_index_skips_only_malformed_cards():
-    cards = [card(), None, card(orientation="DIAGONAL")]
+    cards = [
+        card(eyebrow={"text": "Scenario", "icon": "theater_comedy"}),
+        None,
+        card(orientation="DIAGONAL"),
+    ]
     instance = block(cards=deepcopy(cards), orientation="VERTICAL")
     result = instance.index_dictionary()
-    assert result["content"]["card_carousel_content"] == "Searchable title"
+    assert result["content"]["card_carousel_content"] == "Scenario Searchable title"
     assert instance.cards == cards
 
 
@@ -244,3 +251,31 @@ def test_secondary_content_without_kind_is_not_text_only():
         CarouselCardData.model_validate(
             {**card(orientation="HORIZONTAL"), "secondaryContent": {}}
         )
+
+
+@pytest.mark.parametrize("view", ["student_view", "author_view", "studio_view"])
+def test_eyebrow_round_trips_through_save_and_view(view):
+    eyebrow = {"text": "Scenario", "icon": "theater_comedy"}
+    instance = block()
+    response = save(
+        instance, {"displayName": "Carousel", "cards": [card(eyebrow=eyebrow), card()]}
+    )
+    assert response.status_int == 200
+    with patch("card_carousel.card_carousel.get_xblock_config", return_value={}):
+        fragment = getattr(instance, view)()
+    cards = fragment.json_init_args["data"]["cards"]
+    assert cards[0]["eyebrow"] == {"text": "Scenario", "icon": "theater_comedy"}
+    assert "eyebrow" not in cards[1]
+
+
+def test_blank_eyebrow_is_omitted_on_save():
+    instance = block()
+    response = save(
+        instance,
+        {
+            "displayName": "Carousel",
+            "cards": [card(eyebrow={"text": "  ", "icon": ""})],
+        },
+    )
+    assert response.status_int == 200
+    assert "eyebrow" not in instance.cards[0]

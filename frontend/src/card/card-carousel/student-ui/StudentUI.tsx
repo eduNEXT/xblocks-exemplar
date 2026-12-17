@@ -40,10 +40,23 @@ function StudentUI({
           >
             {cards.map((card, index) => (
               <ComplexCard
+                key={index}
                 orientation={card.orientation}
                 data={card}
                 imagePosition={imagePosition}
-                key={index}
+                beforeTitle={
+                  card.eyebrow && (
+                    <span className="card-carousel-eyebrow">
+                      <span
+                        className="material-icons-outlined"
+                        aria-hidden="true"
+                      >
+                        {card.eyebrow.icon}
+                      </span>
+                      <span>{card.eyebrow.text}</span>
+                    </span>
+                  )
+                }
               />
             ))}
           </CardCarousel>

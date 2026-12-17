@@ -18,6 +18,7 @@ interface StudioFormProps {
   id: string;
   contentTab: ReactNode;
   settingsTab: ReactNode;
+  saveError?: string;
 }
 
 /**
@@ -28,6 +29,7 @@ export default function StudioForm({
   id,
   contentTab,
   settingsTab,
+  saveError,
 }: StudioFormProps) {
   const defaultTab = EDITOR_TABS[0].key;
   const [activeTab, setActiveTab] = useState<string>(defaultTab);
@@ -66,6 +68,11 @@ export default function StudioForm({
               )}
             </TabContent>
           </ModalDialog.Body>
+          {saveError && (
+            <div className="px-4 py-2 text-danger" role="alert">
+              {saveError}
+            </div>
+          )}
           <ModalFooter showingEditor onContinue={() => {}} />
         </div>
       </TabContainer>

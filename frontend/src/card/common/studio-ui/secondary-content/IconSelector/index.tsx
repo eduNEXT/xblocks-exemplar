@@ -9,7 +9,10 @@ import {
 } from 'react';
 import IconPicker from '@/shared/components/IconPicker';
 
-interface IconSelectorProps {
+interface IconSelectorProps extends Pick<
+  React.AriaAttributes,
+  'aria-label' | 'aria-describedby' | 'aria-invalid'
+> {
   currentIcon: string;
   onIconSelected: (icon: string) => void;
 }
@@ -109,6 +112,7 @@ const DEFAULT_ICONS = [
 export default function IconSelector({
   currentIcon,
   onIconSelected,
+  ...ariaProps
 }: IconSelectorProps) {
   // Changes on every open, so the picker remounts with an empty search.
   const [openCount, setOpenCount] = useState(0);
@@ -125,8 +129,12 @@ export default function IconSelector({
         variant={currentIcon ? 'outline-dark' : 'success'}
         className="d-block icon-selector pb-1"
         id={toggleId}
+        {...ariaProps}
       >
-        <span className="material-icons-outlined mb-0">
+        <span
+          className="material-icons-outlined mb-0"
+          aria-hidden={ariaProps['aria-label'] ? true : undefined}
+        >
           {currentIcon || 'add'}
         </span>
       </Dropdown.Toggle>

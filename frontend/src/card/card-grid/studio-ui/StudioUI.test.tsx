@@ -65,6 +65,28 @@ beforeEach(() => {
 });
 
 describe('Studio UI', () => {
+  it('keeps Carousel eyebrow fields out of the Grid editor', () => {
+    renderWithConfig(
+      <StudioUI
+        initData={{
+          ...defaultInitData,
+          cards: [
+            {
+              ...defaultInitData.cards[0],
+              secondaryContent: { kind: 'TEXT_ONLY' },
+            },
+          ],
+        }}
+      />,
+    );
+    expect(
+      screen.queryByRole('textbox', { name: 'Eyebrow text' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Eyebrow icon' }),
+    ).not.toBeInTheDocument();
+  });
+
   it('saves independent image positions through card, background and layout changes', async () => {
     const user = userEvent.setup();
     const cards = [1, 2].map((id) => ({

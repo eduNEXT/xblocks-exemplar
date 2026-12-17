@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC } from 'react';
+import { useEffect, useState, type FC, type ReactNode } from 'react';
 import Button from '@openedx/paragon/dist/Button';
 import Form from '@openedx/paragon/dist/Form';
 import Stack from '@openedx/paragon/dist/Stack';
@@ -23,6 +23,7 @@ interface CardEditorProps {
   cardIndex: number;
   enableOrientation?: boolean;
   enableImagePosition?: boolean;
+  beforeTitle?: ReactNode;
 }
 
 function blankContent(ct: CardType): CardData['secondaryContent'] {
@@ -67,9 +68,11 @@ const SecondaryForm: Omit<
 function SecondaryContentForm({
   cardIndex,
   enableImagePosition,
+  beforeTitle,
 }: {
   cardIndex: number;
   enableImagePosition: boolean;
+  beforeTitle?: ReactNode;
 }) {
   const { values, handleChange, handleBlur, setFieldValue } =
     useFormikContext<FormDataPartial>();
@@ -87,6 +90,7 @@ function SecondaryContentForm({
   return (
     <div className="row mt-5">
       <div className={ActiveForm ? 'col border-right' : 'col'}>
+        {beforeTitle}
         <Form.Group>
           <Form.Label>Title</Form.Label>
           <Form.Control
@@ -172,6 +176,7 @@ export default function CardEditor({
   cardIndex,
   enableOrientation = false,
   enableImagePosition = false,
+  beforeTitle,
 }: CardEditorProps) {
   const { values, setFieldValue, handleChange, handleBlur } =
     useFormikContext<FormDataPartial>();
@@ -263,11 +268,14 @@ export default function CardEditor({
           <option value="TEXT_ONLY">Text Only</option>
         </Form.Control>
       </Form.Group>
-      {card.secondaryContent?.kind && (
+      {card.secondaryContent?.kind ? (
         <SecondaryContentForm
           cardIndex={cardIndex}
           enableImagePosition={enableImagePosition}
+          beforeTitle={beforeTitle}
         />
+      ) : (
+        beforeTitle
       )}
     </div>
   );
