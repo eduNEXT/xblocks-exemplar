@@ -9030,7 +9030,7 @@ var k_ = (0, w.createContext)(null), A_ = () => (0, w.useContext)(k_), $ = v(), 
 						children: [
 							/* @__PURE__ */ (0, $.jsx)("option", {
 								value: h.section,
-								children: "Section Cover"
+								children: "Lesson cover"
 							}),
 							/* @__PURE__ */ (0, $.jsx)("option", {
 								value: h.course,

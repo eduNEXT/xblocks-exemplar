@@ -42,7 +42,7 @@ const CoverForm = () => {
         >
           <Form.Label>Variant</Form.Label>
           <Form.Control as="select" {...variant}>
-            <option value={Variant.section}>Section Cover</option>
+            <option value={Variant.section}>Lesson cover</option>
             <option value={Variant.course}>Course Cover</option>
             <option value={Variant.separator}>Separator</option>
           </Form.Control>
