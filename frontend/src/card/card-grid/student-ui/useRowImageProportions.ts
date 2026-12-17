@@ -11,114 +11,169 @@ function paddingHeight(element: Element) {
   );
 }
 
-function naturalHeight(element: Element | null) {
+/**
+ * Estimate content height from stacked children, avoiding a stretched parent.
+ * Assumes no collapsed margins or CSS gaps; excludes parent borders and direct
+ * text nodes. Children with display:none do not contribute.
+ */
+function contentHeight(element: Element | null) {
   if (!element) return 0;
-  return (
-    paddingHeight(element) +
-    Array.from(element.children).reduce((height, child) => {
-      const style = getComputedStyle(child);
-      if (style.display === 'none') return height;
-      return (
-        height +
-        child.getBoundingClientRect().height +
-        (parseFloat(style.marginTop) || 0) +
-        (parseFloat(style.marginBottom) || 0)
-      );
-    }, 0)
-  );
+
+  let height = paddingHeight(element);
+  for (const child of element.children) {
+    const style = getComputedStyle(child);
+    if (style.display === 'none') continue;
+
+    height += child.getBoundingClientRect().height;
+    height += parseFloat(style.marginTop) || 0;
+    height += parseFloat(style.marginBottom) || 0;
+  }
+  return height;
 }
 
+interface CardMeasurement {
+  card: HTMLElement;
+  width: number;
+  textHeight: number;
+  /** Width-based image allowance, or measured highlight/list content, in pixels. */
+  secondaryHeight: number;
+  hasSizedImage: boolean;
+  imageFraction: number;
+}
+
+/**
+ * Group measured cards by column top so rows follow responsive reflow.
+ * Round tops to 1/64 px to ignore tiny subpixel differences. Non-image cards
+ * also contribute content measurements to their row.
+ */
+function measureRows(container: HTMLElement) {
+  const rows = new Map<number, CardMeasurement[]>();
+
+  for (const column of container.querySelectorAll<HTMLElement>(
+    '.card-grid-card-column',
+  )) {
+    const card = column.querySelector<HTMLElement>('.complex-card');
+    if (!card) continue;
+
+    const { width } = card.getBoundingClientRect();
+    if (width <= 0) continue;
+
+    const body = card.querySelector('.complex-card-body');
+    const content = body?.querySelector('.complex-card-body-content');
+    const textHeight =
+      content && body
+        ? content.getBoundingClientRect().height + paddingHeight(body)
+        : contentHeight(body);
+    const hasSizedImage = card.classList.contains('complex-card--sized-image');
+    // Reserve image space independently of the source image's dimensions.
+    const secondaryHeight = hasSizedImage
+      ? width * MIN_IMAGE_HEIGHT_TO_WIDTH
+      : contentHeight(card.querySelector('.content-highlight, .rich-list'));
+    const imageFraction = card.classList.contains(
+      'complex-card--image-two-thirds',
+    )
+      ? 2 / 3
+      : 1 / 3;
+
+    const top = Math.round(column.getBoundingClientRect().top * 64) / 64;
+    const row = rows.get(top) ?? [];
+    row.push({
+      card,
+      width,
+      textHeight,
+      secondaryHeight,
+      hasSizedImage,
+      imageFraction,
+    });
+    rows.set(top, row);
+  }
+  return rows.values();
+}
+
+/**
+ * Keep brief rows proportional; prioritize content beyond the reference frame.
+ * The reference is twice the widest card's width, not a maximum row height.
+ */
+function calculateRowHeight(row: CardMeasurement[]) {
+  let tallestText = 0;
+  let tallestSecondary = 0;
+  let tallestOtherSecondary = 0;
+  let referenceHeight = 0;
+  let proportionalHeight = 0;
+
+  for (const item of row) {
+    tallestText = Math.max(tallestText, item.textHeight);
+    tallestSecondary = Math.max(tallestSecondary, item.secondaryHeight);
+    referenceHeight = Math.max(
+      referenceHeight,
+      item.width * CARD_HEIGHT_TO_WIDTH,
+    );
+
+    if (item.hasSizedImage) {
+      const heightForImageShare = item.textHeight / (1 - item.imageFraction);
+      proportionalHeight = Math.max(proportionalHeight, heightForImageShare);
+    } else {
+      tallestOtherSecondary = Math.max(
+        tallestOtherSecondary,
+        item.secondaryHeight,
+      );
+    }
+  }
+
+  const requiredContentHeight = tallestText + tallestSecondary;
+  let height: number;
+  if (
+    proportionalHeight > referenceHeight ||
+    requiredContentHeight > referenceHeight
+  ) {
+    // Dense rows grow for their content, with bounded image space.
+    height = Math.max(referenceHeight, requiredContentHeight);
+  } else {
+    // Brief rows stay compact while respecting each selected image share.
+    height = Math.max(proportionalHeight, tallestText + tallestOtherSecondary);
+  }
+  return Math.ceil(height * 64) / 64;
+}
+
+/**
+ * Align vertical Grid image cards within each visual row as content resizes.
+ * Image fractions are targets, limited by text space and a width-based cap;
+ * source image dimensions do not determine row height.
+ */
 export function useRowImageProportions(
   rowRef: RefObject<HTMLDivElement | null>,
   enabled: boolean,
   cards: readonly CardData[],
 ) {
   useLayoutEffect(() => {
-    const row = rowRef.current;
-    if (!enabled || !row) return;
+    const container = rowRef.current;
+    if (!enabled || !container) return;
     const styledCards = new Set<HTMLElement>();
 
     const update = () => {
-      const groups = new Map<
-        number,
-        Array<{
-          card: HTMLElement;
-          text: number;
-          secondary: number;
-          width: number;
-          sized: boolean;
-          fraction: number;
-        }>
-      >();
-      for (const column of row.querySelectorAll<HTMLElement>(
-        '.card-grid-card-column',
-      )) {
-        const card = column.querySelector<HTMLElement>('.complex-card');
-        if (!card) continue;
-        const { width } = card.getBoundingClientRect();
-        if (width <= 0) continue;
-        const body = card.querySelector('.complex-card-body');
-        const content = body?.querySelector('.complex-card-body-content');
-        const text =
-          content && body
-            ? content.getBoundingClientRect().height + paddingHeight(body)
-            : naturalHeight(body);
-        const sized = card.classList.contains('complex-card--sized-image');
-        // A portrait source must not dictate the card's overall height.
-        const secondary = sized
-          ? width * MIN_IMAGE_HEIGHT_TO_WIDTH
-          : naturalHeight(card.querySelector('.content-highlight, .rich-list'));
-        // Group by the current visual row, including after responsive reflow.
-        const top = Math.round(column.getBoundingClientRect().top * 64) / 64;
-        const group = groups.get(top) ?? [];
-        const fraction = card.classList.contains(
-          'complex-card--image-two-thirds',
-        )
-          ? 2 / 3
-          : 1 / 3;
-        group.push({ card, text, secondary, width, sized, fraction });
-        groups.set(top, group);
-      }
+      for (const row of measureRows(container)) {
+        if (!row.some((item) => item.hasSizedImage)) continue;
 
-      for (const group of groups.values()) {
-        if (!group.some((item) => item.sized)) continue;
-        const textHeight = Math.max(...group.map((item) => item.text));
-        const secondaryHeight = Math.max(
-          ...group.map((item) => item.secondary),
-        );
-        const referenceHeight =
-          Math.max(...group.map((item) => item.width)) * CARD_HEIGHT_TO_WIDTH;
-        const proportionalHeight = Math.max(
-          ...group
-            .filter((item) => item.sized)
-            .map((item) => item.text / (1 - item.fraction)),
-        );
-        const contentHeight = textHeight + secondaryHeight;
-        const otherContentHeight =
-          textHeight +
-          Math.max(
-            0,
-            ...group
-              .filter((item) => !item.sized)
-              .map((item) => item.secondary),
-          );
-        // Short rows shrink to fit their selected proportions. Once that would
-        // exceed the reference frame, retain the bounded text-first layout.
-        const needsExtraRoom =
-          proportionalHeight > referenceHeight ||
-          contentHeight > referenceHeight;
-        const requiredHeight = needsExtraRoom
-          ? Math.max(referenceHeight, contentHeight)
-          : Math.max(proportionalHeight, otherContentHeight);
-        const rowHeight = Math.ceil(requiredHeight * 64) / 64;
-        for (const { card, text, width, sized, fraction } of group) {
-          if (!sized) continue;
+        const rowHeight = calculateRowHeight(row);
+        for (const {
+          card,
+          textHeight,
+          width,
+          hasSizedImage,
+          imageFraction,
+        } of row) {
+          if (!hasSizedImage) continue;
+
+          const selectedImageHeight = rowHeight * imageFraction;
+          const availableImageHeight = rowHeight - textHeight;
+          const maximumImageHeight =
+            width * CARD_HEIGHT_TO_WIDTH * imageFraction;
           const panelHeight = Math.max(
             0,
             Math.min(
-              rowHeight * fraction,
-              rowHeight - text,
-              width * CARD_HEIGHT_TO_WIDTH * fraction,
+              selectedImageHeight,
+              availableImageHeight,
+              maximumImageHeight,
             ),
           );
           if (
@@ -133,9 +188,9 @@ export function useRowImageProportions(
     };
 
     const observer = new ResizeObserver(update);
-    observer.observe(row);
+    observer.observe(container);
     // Observe natural content, not stretched bodies or image panels.
-    for (const element of row.querySelectorAll(
+    for (const element of container.querySelectorAll(
       '.complex-card-body-content, .complex-card-body > :not(.complex-card-body-content), .content-highlight > *, .rich-list > *',
     ))
       observer.observe(element);
