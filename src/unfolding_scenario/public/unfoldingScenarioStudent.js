@@ -310,18 +310,22 @@ var V = ee(), H = ({ name: e, introduction: t, onLaunch: r }) => {
 			},
 			children: /* @__PURE__ */ (0, V.jsxs)("div", {
 				className: "fixed-bottom align-content-end text-right p-3 m-3",
-				children: [/* @__PURE__ */ (0, V.jsxs)(f, {
+				children: [/* @__PURE__ */ (0, V.jsx)(f, {
 					variant: "outline-primary",
-					className: `${l ? "w-100 mb-3" : ""}`,
+					size: "lg",
+					iconAfter: I,
+					className: `rounded-pill ${l ? "w-100 mb-3" : ""}`,
 					onClick: i,
 					block: l,
-					children: ["Restart ", /* @__PURE__ */ (0, V.jsx)(x, { src: I })]
-				}), /* @__PURE__ */ (0, V.jsxs)(f, {
+					children: "Restart"
+				}), /* @__PURE__ */ (0, V.jsx)(f, {
 					variant: "primary",
-					className: `${l ? "w-100" : "ml-3"}`,
+					size: "lg",
+					iconAfter: v,
+					className: `rounded-pill ${l ? "w-100" : "ml-3"}`,
 					onClick: a,
 					block: l,
-					children: ["Exit ", /* @__PURE__ */ (0, V.jsx)(x, { src: v })]
+					children: "Exit"
 				})]
 			})
 		})]

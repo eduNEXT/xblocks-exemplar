@@ -1,5 +1,5 @@
 import { breakpoints, useMediaQuery } from '@openedx/paragon';
-import { Button, Icon } from '@openedx/paragon';
+import { Button } from '@openedx/paragon';
 import {
   type InteractionType,
   type Outcome,
@@ -63,19 +63,23 @@ export const OutcomeComponent = ({
         <div className="fixed-bottom align-content-end text-right p-3 m-3">
           <Button
             variant="outline-primary"
-            className={`${isMobile ? 'w-100 mb-3' : ''}`}
+            size="lg"
+            iconAfter={Replay}
+            className={`rounded-pill ${isMobile ? 'w-100 mb-3' : ''}`}
             onClick={onRestart}
             block={isMobile}
           >
-            Restart <Icon src={Replay} />
+            Restart
           </Button>
           <Button
             variant="primary"
-            className={`${isMobile ? 'w-100' : 'ml-3'}`}
+            size="lg"
+            iconAfter={Close}
+            className={`rounded-pill ${isMobile ? 'w-100' : 'ml-3'}`}
             onClick={onExit}
             block={isMobile}
           >
-            Exit <Icon src={Close} />
+            Exit
           </Button>
         </div>
       </div>
