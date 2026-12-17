@@ -50,20 +50,24 @@ const mockCards: Array<CarouselCardData> = [
 
 describe('Card Carousel StudentUI', () => {
   it.each([
-    { name: 'legacy Left', placement: {}, expectedDesktop: ['image', 'body'] },
     {
-      name: 'explicit Left',
-      placement: { imagePosition: 'left' },
-      expectedDesktop: ['image', 'body'],
+      name: 'legacy Start',
+      placement: {},
+      expectedImageOrder: ['image', 'body'],
     },
     {
-      name: 'Right',
-      placement: { imagePosition: 'right' },
-      expectedDesktop: ['body', 'image'],
+      name: 'explicit Start',
+      placement: { imagePosition: 'start' },
+      expectedImageOrder: ['image', 'body'],
+    },
+    {
+      name: 'End',
+      placement: { imagePosition: 'end' },
+      expectedImageOrder: ['body', 'image'],
     },
   ])(
-    'applies $name uniformly and restores it after mobile stacking',
-    ({ placement, expectedDesktop }) => {
+    'keeps $name uniform in both orientations and through mobile stacking',
+    ({ placement, expectedImageOrder }) => {
       const imageCard: CarouselCardData = {
         id: 1,
         name: 'Photo',
@@ -137,41 +141,41 @@ describe('Card Carousel StudentUI', () => {
           ),
         );
       expect(contentOrder()).toEqual([
-        expectedDesktop,
-        expectedDesktop,
-        ['image', 'body'],
+        expectedImageOrder,
+        expectedImageOrder,
+        expectedImageOrder,
         ['body'],
         ['body'],
       ]);
       rerender(atWidth(390));
       expect(contentOrder()).toEqual([
-        ['image', 'body'],
-        ['image', 'body'],
-        ['image', 'body'],
+        expectedImageOrder,
+        expectedImageOrder,
+        expectedImageOrder,
         ['body'],
         ['body'],
       ]);
       rerender(atWidth(767));
       expect(contentOrder()).toEqual([
-        ['image', 'body'],
-        ['image', 'body'],
-        ['image', 'body'],
+        expectedImageOrder,
+        expectedImageOrder,
+        expectedImageOrder,
         ['body'],
         ['body'],
       ]);
       rerender(atWidth(768));
       expect(contentOrder()).toEqual([
-        expectedDesktop,
-        expectedDesktop,
-        ['image', 'body'],
+        expectedImageOrder,
+        expectedImageOrder,
+        expectedImageOrder,
         ['body'],
         ['body'],
       ]);
       rerender(atWidth(1440));
       expect(contentOrder()).toEqual([
-        expectedDesktop,
-        expectedDesktop,
-        ['image', 'body'],
+        expectedImageOrder,
+        expectedImageOrder,
+        expectedImageOrder,
         ['body'],
         ['body'],
       ]);

@@ -12088,20 +12088,20 @@ function ry() {
 					/* @__PURE__ */ (0, L.jsxs)(U.Control, {
 						as: "select",
 						name: "imagePosition",
-						value: e.imagePosition ?? "left",
+						value: e.imagePosition ?? "start",
 						onChange: n,
 						"aria-describedby": "carousel-image-position-help",
 						children: [/* @__PURE__ */ (0, L.jsx)("option", {
-							value: "left",
-							children: "Left"
+							value: "start",
+							children: "Start"
 						}), /* @__PURE__ */ (0, L.jsx)("option", {
-							value: "right",
-							children: "Right"
+							value: "end",
+							children: "End"
 						})]
 					}),
 					/* @__PURE__ */ (0, L.jsx)(U.Text, {
 						id: "carousel-image-position-help",
-						children: "Applies to all horizontal cards with regular images. Images stay above the text on small screens. Vertical cards and background images are unchanged."
+						children: "Applies to all cards with regular images. Start places the image above the text in vertical cards and to its left in horizontal cards. End places it below or to the right. When cards stack on small screens, Start is above and End is below. Background images are unchanged."
 					})
 				]
 			}),

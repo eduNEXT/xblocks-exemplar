@@ -1,4 +1,4 @@
-import { breakpoints, CardCarousel, useMediaQuery } from '@openedx/paragon';
+import { CardCarousel } from '@openedx/paragon';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import { type InitData } from '@/card/card-carousel/types';
 import ComplexCard from '@/card/common/student-ui/ComplexCard';
@@ -11,9 +11,8 @@ interface StudentUIProps {
 }
 
 function StudentUI({
-  initData: { cards, displayName, backgroundColor, imagePosition = 'left' },
+  initData: { cards, displayName, backgroundColor, imagePosition = 'start' },
 }: StudentUIProps) {
-  const isTabletUp = useMediaQuery({ minWidth: breakpoints.medium.minWidth });
   const verticalCardSizes = { sm: 12, md: 8, lg: 6, xl: 6 };
   const horizontalCardSizes = { sm: 12, md: 10, lg: 10, xl: 11 };
   let columnSizes: Record<string, number> = { sm: 12 };
@@ -39,24 +38,14 @@ function StudentUI({
             columnSizes={columnSizes}
             CardCarouselControls={CarouselNavigation}
           >
-            {cards.map((card, index) => {
-              let cardImagePosition: 'start' | 'end' = 'start';
-              if (
-                isTabletUp &&
-                card.orientation === 'HORIZONTAL' &&
-                imagePosition === 'right'
-              ) {
-                cardImagePosition = 'end';
-              }
-              return (
-                <ComplexCard
-                  orientation={card.orientation}
-                  data={card}
-                  imagePosition={cardImagePosition}
-                  key={index}
-                />
-              );
-            })}
+            {cards.map((card, index) => (
+              <ComplexCard
+                orientation={card.orientation}
+                data={card}
+                imagePosition={imagePosition}
+                key={index}
+              />
+            ))}
           </CardCarousel>
         </CarouselCardCountContext.Provider>
       </div>

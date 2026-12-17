@@ -7,10 +7,24 @@ These need to be in sync with the frontend types. Update the corresponding
 types in the `frontend/src/card/card-crousel/types.ts` file, when making changes here.
 """
 
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, Field, ValidationInfo, model_validator
+from pydantic import BaseModel, BeforeValidator, Field, ValidationInfo, model_validator
 from exemplar_common.card_types import CardData, Orientation
+
+
+def normalize_image_position(value: Any) -> Any:
+    """Accept early Left/Right payloads without rewriting stored content on reads."""
+    if value == "left":
+        return "start"
+    if value == "right":
+        return "end"
+    return value
+
+
+ImagePosition = Annotated[
+    Literal["start", "end"], BeforeValidator(normalize_image_position)
+]
 
 
 def normalize_card_orientation(data: Any, fallback: Any = None) -> Any:
@@ -71,4 +85,4 @@ class InitData(BaseModel):
     # Background color for the block
     backgroundColor: str = "#FFFFFF"
 
-    imagePosition: Literal["left", "right"] = "left"
+    imagePosition: ImagePosition = "start"

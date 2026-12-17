@@ -16,5 +16,5 @@ export interface InitData {
   cards: CarouselCardData[];
   displayName: string;
   backgroundColor?: string;
-  imagePosition?: 'left' | 'right';
+  imagePosition?: 'start' | 'end';
 }

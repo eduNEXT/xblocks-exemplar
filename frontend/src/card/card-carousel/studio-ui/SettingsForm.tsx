@@ -27,17 +27,18 @@ export default function CreateCarouselForm() {
         <Form.Control
           as="select"
           name="imagePosition"
-          value={values.imagePosition ?? 'left'}
+          value={values.imagePosition ?? 'start'}
           onChange={handleChange}
           aria-describedby="carousel-image-position-help"
         >
-          <option value="left">Left</option>
-          <option value="right">Right</option>
+          <option value="start">Start</option>
+          <option value="end">End</option>
         </Form.Control>
         <Form.Text id="carousel-image-position-help">
-          Applies to all horizontal cards with regular images. Images stay above
-          the text on small screens. Vertical cards and background images are
-          unchanged.
+          Applies to all cards with regular images. Start places the image above
+          the text in vertical cards and to its left in horizontal cards. End
+          places it below or to the right. When cards stack on small screens,
+          Start is above and End is below. Background images are unchanged.
         </Form.Text>
       </Form.Group>
 

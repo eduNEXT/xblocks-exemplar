@@ -58,14 +58,14 @@ describe('Studio UI', () => {
     {
       name: 'legacy default',
       placement: {},
-      expectedInitialPosition: 'left',
-      selectedPosition: 'right',
+      expectedInitialPosition: 'start',
+      selectedPosition: 'end',
     },
     {
-      name: 'saved right',
-      placement: { imagePosition: 'right' },
-      expectedInitialPosition: 'right',
-      selectedPosition: 'left',
+      name: 'saved End',
+      placement: { imagePosition: 'end' },
+      expectedInitialPosition: 'end',
+      selectedPosition: 'start',
     },
   ] as const)(
     'loads $name and saves a carousel-wide choice',
@@ -80,7 +80,7 @@ describe('Studio UI', () => {
         within(selector)
           .getAllByRole('option')
           .map((option) => option.textContent),
-      ).toEqual(['Left', 'Right']);
+      ).toEqual(['Start', 'End']);
       await user.selectOptions(selector, selectedPosition);
       await user.click(screen.getByRole('tab', { name: 'Content' }));
       await user.click(screen.getByRole('button', { name: /Add Card/i }));
@@ -106,7 +106,7 @@ describe('Studio UI', () => {
       <StudioUI
         initData={{
           ...defaultInitData,
-          imagePosition: 'right',
+          imagePosition: 'end',
           cards: [
             {
               id: 1,
@@ -130,7 +130,7 @@ describe('Studio UI', () => {
     await user.click(screen.getByRole('tab', { name: 'Settings' }));
     expect(
       screen.getByRole('combobox', { name: 'Image position' }),
-    ).toHaveValue('right');
+    ).toHaveValue('end');
     await user.click(screen.getByRole('tab', { name: 'Content' }));
     await user.click(
       screen.getByRole('checkbox', { name: 'Use image as card background' }),
@@ -140,7 +140,7 @@ describe('Studio UI', () => {
     expect(saveStudioBlock).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
-          imagePosition: 'right',
+          imagePosition: 'end',
           cards: [
             expect.objectContaining({
               orientation: 'HORIZONTAL',

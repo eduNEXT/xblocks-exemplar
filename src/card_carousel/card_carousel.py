@@ -24,7 +24,7 @@ from exemplar_common.card_types import (
     Orientation,
 )
 from exemplar_common.utils import loc_to_dot_sep, strip_html_for_search
-from .types import CarouselCardData, InitData
+from .types import CarouselCardData, InitData, normalize_image_position
 
 
 logger = logging.getLogger(__name__)
@@ -95,8 +95,8 @@ class CardCarouselXBlock(XBlock, XBlockWithSettingsMixin):
     )
     image_position = String(
         display_name="Image position",
-        default="left",
-        values=["left", "right"],
+        default="start",
+        values=["start", "end"],
         scope=Scope.content,
     )
 
@@ -118,7 +118,7 @@ class CardCarouselXBlock(XBlock, XBlockWithSettingsMixin):
             "cards": [self._normalized_card(card).model_dump() for card in self.cards],
             "displayName": self.display_name,
             "backgroundColor": self.background_color,
-            "imagePosition": self.image_position,
+            "imagePosition": normalize_image_position(self.image_position),
         }
 
     def _render_student_view(self, is_author_view: bool = False):
