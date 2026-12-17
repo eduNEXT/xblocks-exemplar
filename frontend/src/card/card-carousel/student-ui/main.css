@@ -1,2 +1,38 @@
 @import '@/card/common/student-ui/main.css';
 @import './CarouselNavigation.css';
+
+.card-carousel-container .pgn__card-carousel-header h3 {
+  margin-bottom: var(
+    --ccblk-spacing-deck-gap,
+    var(--card-section-gap, var(--pgn-spacing-spacer-4-5, 32px))
+  );
+}
+
+.card-carousel-xblock {
+  --ccblk-default-card-padding: var(--card-padding);
+  --ccblk-default-container-padding: var(--card-container-padding);
+}
+
+.card-carousel-container {
+  --card-padding: var(
+    --ccblk-spacing-card-padding,
+    var(--ccblk-default-card-padding)
+  );
+  --card-container-padding: var(
+    --ccblk-spacing-container-padding,
+    var(--ccblk-default-container-padding)
+  );
+}
+
+/* Let the image take its configured width and size the text panel to the rest. */
+.card-carousel-xblock .complex-card .complex-card-body--horizontal-image {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0;
+}
+
+/* Percentage insets on the children resolve against the panel, not the card. */
+.card-carousel-xblock .complex-card-body--horizontal-image > * {
+  margin: var(--ccblk-card-padding);
+  margin-block: 0;
+}
