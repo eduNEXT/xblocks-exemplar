@@ -13,6 +13,7 @@ function StudentUI({
     cards,
     description,
     orientation,
+    highlightPosition,
     backgroundColor,
     footerDescription,
   },
@@ -36,11 +37,14 @@ function StudentUI({
     offset = { lg: { span: sizes.lg, offset: sizes.lg / 2 } };
   }
 
+  const highlightFirst =
+    orientation === 'VERTICAL' && highlightPosition === 'top';
   let className = 'card-grid-xblock';
   if (orientation === 'HORIZONTAL') {
     className += ' card-grid-xblock--horizontal';
   } else if (orientation === 'VERTICAL') {
     className += ' card-grid-xblock--vertical';
+    if (highlightFirst) className += ' card-grid-xblock--highlight-top';
   }
 
   return (
@@ -70,6 +74,7 @@ function StudentUI({
                     : undefined
                 }
                 orientation={orientation}
+                highlightFirst={highlightFirst}
                 data={c}
               />
             </Col>

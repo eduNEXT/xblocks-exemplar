@@ -14175,69 +14175,110 @@ function hS({ id: e, contentTab: t, settingsTab: n }) {
 }
 // src/card/card-grid/studio-ui/components/SettingsForm.tsx
 function gS() {
-	let { values: e, setFieldValue: t } = Ax();
+	let { values: e, setFieldValue: t } = Ax(), n = e.highlightPosition ?? "bottom";
 	return /* @__PURE__ */ (0, I.jsxs)("div", {
 		className: "card-studio-form",
-		children: [/* @__PURE__ */ (0, I.jsxs)(Y.Group, {
-			className: "card-studio-field",
-			children: [
-				/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Card Layout" }),
-				/* @__PURE__ */ (0, I.jsx)(Y.Text, { children: "Choose whether cards in this grid use a vertical or horizontal layout." }),
-				/* @__PURE__ */ (0, I.jsxs)(k, {
-					direction: "horizontal",
-					className: "card-grid-layout-options",
-					children: [/* @__PURE__ */ (0, I.jsxs)(T, {
-						className: "card-grid-layout-option",
-						variant: e.orientation === "VERTICAL" ? "outline-success" : "outline-secondary",
-						onClick: () => t("orientation", "VERTICAL"),
-						children: [
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-icon",
-								children: /* @__PURE__ */ (0, I.jsx)("span", {
-									className: "material-icons-outlined",
-									children: "splitscreen"
+		children: [
+			/* @__PURE__ */ (0, I.jsxs)(Y.Group, {
+				className: "card-studio-field",
+				children: [
+					/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Card Layout" }),
+					/* @__PURE__ */ (0, I.jsx)(Y.Text, { children: "Choose whether cards in this grid use a vertical or horizontal layout." }),
+					/* @__PURE__ */ (0, I.jsxs)(k, {
+						direction: "horizontal",
+						className: "card-grid-layout-options",
+						children: [/* @__PURE__ */ (0, I.jsxs)(T, {
+							className: "card-grid-layout-option",
+							variant: e.orientation === "VERTICAL" ? "outline-success" : "outline-secondary",
+							onClick: () => t("orientation", "VERTICAL"),
+							children: [
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-icon",
+									children: /* @__PURE__ */ (0, I.jsx)("span", {
+										className: "material-icons-outlined",
+										children: "splitscreen"
+									})
+								}),
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-title",
+									children: /* @__PURE__ */ (0, I.jsx)("strong", { children: "Vertical Cards" })
+								}),
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-description",
+									children: "Content sits above and below"
 								})
-							}),
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-title",
-								children: /* @__PURE__ */ (0, I.jsx)("strong", { children: "Vertical Cards" })
-							}),
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-description",
-								children: "Content sits above and below"
-							})
-						]
-					}), /* @__PURE__ */ (0, I.jsxs)(T, {
-						className: "card-grid-layout-option",
-						variant: e.orientation === "HORIZONTAL" ? "outline-success" : "outline-secondary",
-						onClick: () => t("orientation", "HORIZONTAL"),
-						children: [
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-icon",
-								children: /* @__PURE__ */ (0, I.jsx)("span", {
-									className: "material-icons-outlined",
-									children: "vertical_split"
+							]
+						}), /* @__PURE__ */ (0, I.jsxs)(T, {
+							className: "card-grid-layout-option",
+							variant: e.orientation === "HORIZONTAL" ? "outline-success" : "outline-secondary",
+							onClick: () => t("orientation", "HORIZONTAL"),
+							children: [
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-icon",
+									children: /* @__PURE__ */ (0, I.jsx)("span", {
+										className: "material-icons-outlined",
+										children: "vertical_split"
+									})
+								}),
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-title",
+									children: /* @__PURE__ */ (0, I.jsx)("strong", { children: "Horizontal Cards" })
+								}),
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-description",
+									children: "Content sits side-by-side"
 								})
-							}),
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-title",
-								children: /* @__PURE__ */ (0, I.jsx)("strong", { children: "Horizontal Cards" })
-							}),
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-description",
-								children: "Content sits side-by-side"
-							})
-						]
-					})]
-				})
-			]
-		}), /* @__PURE__ */ (0, I.jsxs)(Y.Group, {
-			className: "card-studio-field card-studio-field--last",
-			children: [/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Background Color" }), /* @__PURE__ */ (0, I.jsx)(Jh, {
-				color: e.backgroundColor,
-				setColor: (e) => t("backgroundColor", e)
-			})]
-		})]
+							]
+						})]
+					})
+				]
+			}),
+			e.orientation === "VERTICAL" && /* @__PURE__ */ (0, I.jsxs)(Y.Group, {
+				className: "card-studio-field",
+				role: "group",
+				"aria-label": "Highlight position",
+				children: [
+					/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Highlight position" }),
+					/* @__PURE__ */ (0, I.jsx)(Y.Text, { children: "Choose where highlighted text appears across all cards." }),
+					/* @__PURE__ */ (0, I.jsx)(k, {
+						direction: "horizontal",
+						className: "card-grid-layout-options",
+						children: ["top", "bottom"].map((e) => /* @__PURE__ */ (0, I.jsxs)(T, {
+							type: "button",
+							className: "card-grid-layout-option",
+							variant: n === e ? "outline-success" : "outline-secondary",
+							"aria-pressed": n === e,
+							onClick: () => t("highlightPosition", e),
+							children: [
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-icon",
+									"aria-hidden": "true",
+									children: /* @__PURE__ */ (0, I.jsx)("span", {
+										className: "material-icons-outlined",
+										children: e === "top" ? "vertical_align_top" : "vertical_align_bottom"
+									})
+								}),
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-title",
+									children: /* @__PURE__ */ (0, I.jsx)("strong", { children: e === "top" ? "Top" : "Bottom" })
+								}),
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-description",
+									children: e === "top" ? "Above main content" : "Below main content"
+								})
+							]
+						}, e))
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, I.jsxs)(Y.Group, {
+				className: "card-studio-field card-studio-field--last",
+				children: [/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Background Color" }), /* @__PURE__ */ (0, I.jsx)(Jh, {
+					color: e.backgroundColor,
+					setColor: (e) => t("backgroundColor", e)
+				})]
+			})
+		]
 	});
 }
 // node_modules/.pnpm/@tinymce+tinymce-react@6.3.1_react-dom@18.3.1_react@18.3.1__react@18.3.1_tinymce@8.10.2/node_modules/@tinymce/tinymce-react/lib/es2015/main/ts/components/EditorPropTypes.js

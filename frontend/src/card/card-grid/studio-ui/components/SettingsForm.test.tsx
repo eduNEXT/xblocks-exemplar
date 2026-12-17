@@ -80,6 +80,26 @@ describe('Card Grid > SettingsForm', () => {
     });
   });
 
+  it('shows position tiles only for vertical grids and retains the selection', async () => {
+    const user = userEvent.setup();
+    await renderForm(makeInitData({ orientation: 'VERTICAL' }));
+    const tile = (name: RegExp) => screen.getByRole('button', { name });
+    expect(tile(/^Bottom Below main content$/)).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await user.click(tile(/^Top Above main content$/));
+    await user.click(tile(/Horizontal Cards/));
+    expect(screen.queryByText('Highlight position')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /^Top/ }),
+    ).not.toBeInTheDocument();
+    await user.click(tile(/Vertical Cards/));
+    expect(tile(/^Top/)).toHaveAttribute('aria-pressed', 'true');
+    await user.click(tile(/^Bottom/));
+    expect(tile(/^Top/)).toHaveAttribute('aria-pressed', 'false');
+  });
+
   describe('Background color', () => {
     it('shows the color from the init data', async () => {
       const { container } = await renderForm(
