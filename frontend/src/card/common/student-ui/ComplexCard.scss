@@ -44,21 +44,20 @@
       var(--pgn-color-light-100)
     );
 
-    // The styles below make an overlay on the image to put the image in the background.
-    // This is done via pseudo style so that the text is given more attention. Hence all other elements
-    // here are given a higher z-index.
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 0;
-      pointer-events: none;
-    }
+    .card-grid-xblock & {
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 0;
+        pointer-events: none;
+      }
 
-    > * {
-      position: relative;
-      z-index: 1;
+      > * {
+        position: relative;
+        z-index: 1;
+      }
     }
 
     .pgn__card-section,
@@ -157,6 +156,37 @@
 
   .complex-card-cta-button {
     padding-inline: var(--ccblk-card-button-padding-inline, 32px);
+  }
+
+  // Text-only cards center their text horizontally and vertically in the
+  // whole card.
+  &.complex-card--text-only {
+    .complex-card-body {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .pgn__card-header {
+      justify-content: center;
+
+      .pgn__card-header-content,
+      .pgn__card-header-title-md,
+      .pgn__card-header-subtitle-md {
+        text-align: center;
+      }
+    }
+
+    .complex-card-body .pgn__card-section {
+      flex-grow: 0;
+      text-align: center;
+    }
+
+    .complex-card-cta-section {
+      justify-content: center;
+    }
   }
 }
 

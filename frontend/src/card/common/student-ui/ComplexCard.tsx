@@ -73,6 +73,7 @@ export const ContentLayout = ({
       break;
     // The HOVER_LIST's contents are rendered as a part of the primary content itself.
     case 'HOVER_LIST':
+    case 'TEXT_ONLY':
     default:
       return children;
   }
@@ -107,6 +108,7 @@ export default function ComplexCard({
   const imageContent =
     data.secondaryContent?.kind === 'IMAGE' ? data.secondaryContent : null;
   const useImageBackground = imageContent?.useAsBackground ?? false;
+  const isTextOnly = data.secondaryContent?.kind === 'TEXT_ONLY';
   let cardClassName = 'complex-card';
   if (useImageBackground) {
     cardClassName += ' complex-card--image-background';
@@ -116,6 +118,9 @@ export default function ComplexCard({
   }
   if (imageContent && !useImageBackground && imagePosition === 'end') {
     cardClassName += ' complex-card--image-end';
+  }
+  if (isTextOnly) {
+    cardClassName += ' complex-card--text-only';
   }
   const cardStyle = useImageBackground
     ? ({

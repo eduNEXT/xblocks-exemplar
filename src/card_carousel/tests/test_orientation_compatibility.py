@@ -212,3 +212,35 @@ def test_legacy_image_defaults_to_non_background():
     assert (
         CarouselCardData.model_validate(data).secondaryContent.useAsBackground is False
     )
+
+
+def test_text_only_card_round_trips_without_extra_fields():
+    """A TEXT_ONLY card keeps its kind and indexes only its visible text."""
+    data = InitData.model_validate(
+        {
+            "displayName": "Carousel",
+            "cards": [
+                {
+                    **card(
+                        description="Centered body",
+                        ctaLabel="Go",
+                        ctaLink="https://example.com",
+                        orientation="HORIZONTAL",
+                    ),
+                    "secondaryContent": {"kind": "TEXT_ONLY"},
+                }
+            ],
+        }
+    )
+
+    dumped = data.model_dump()["cards"][0]
+    assert dumped["secondaryContent"] == {"kind": "TEXT_ONLY"}
+    assert data.cards[0].searchable_text() == "Searchable title  Centered body Go "
+
+
+def test_secondary_content_without_kind_is_not_text_only():
+    """An empty supporting content is rejected instead of becoming TEXT_ONLY."""
+    with pytest.raises(ValidationError):
+        CarouselCardData.model_validate(
+            {**card(orientation="HORIZONTAL"), "secondaryContent": {}}
+        )

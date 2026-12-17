@@ -12,6 +12,7 @@ import type {
   ImageData,
   Orientation,
   RichListData,
+  TextOnlyData,
 } from '@/card/common/types';
 import HoverListItemForm from './secondary-content/HoverListItemForm';
 import ImageForm from './secondary-content/ImageForm';
@@ -45,14 +46,17 @@ function blankContent(ct: CardType): CardData['secondaryContent'] {
         kind: ct,
         items: [{ icon: '', description: '', hoverContent: '' }],
       } as HoverListData;
+    case 'TEXT_ONLY':
+      return { kind: ct } as TextOnlyData;
     default:
       return null;
   }
 }
 
-const SecondaryForm: Record<
-  CardType,
-  FC<{ cardIndex: number; enableImagePosition?: boolean }>
+// TEXT_ONLY has no supporting content, hence no form.
+const SecondaryForm: Omit<
+  Record<CardType, FC<{ cardIndex: number; enableImagePosition?: boolean }>>,
+  'TEXT_ONLY'
 > = {
   IMAGE: ImageForm,
   RICH_LIST: IconListItemForm,
@@ -73,9 +77,8 @@ function SecondaryContentForm({
   const prefix = `cards[${cardIndex}]`;
   const showCTAButton = Boolean(card?.ctaLink && card?.ctaLabel);
   const [showButton, setShowButton] = useState(showCTAButton);
-  const ActiveForm = card.secondaryContent?.kind
-    ? SecondaryForm[card.secondaryContent.kind]
-    : null;
+  const kind = card.secondaryContent?.kind;
+  const ActiveForm = kind && kind !== 'TEXT_ONLY' ? SecondaryForm[kind] : null;
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setShowButton(showCTAButton);
@@ -83,7 +86,7 @@ function SecondaryContentForm({
 
   return (
     <div className="row mt-5">
-      <div className="col border-right">
+      <div className={ActiveForm ? 'col border-right' : 'col'}>
         <Form.Group>
           <Form.Label>Title</Form.Label>
           <Form.Control
@@ -153,14 +156,14 @@ function SecondaryContentForm({
           </>
         )}
       </div>
-      <div className="col">
-        {ActiveForm && (
+      {ActiveForm && (
+        <div className="col">
           <ActiveForm
             cardIndex={cardIndex}
             enableImagePosition={enableImagePosition}
           />
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -257,6 +260,7 @@ export default function CardEditor({
           <option value="CONTENT_HIGHLIGHT">Highlighted Text</option>
           <option value="RICH_LIST">Icon List</option>
           <option value="HOVER_LIST">Interactive List</option>
+          <option value="TEXT_ONLY">Text Only</option>
         </Form.Control>
       </Form.Group>
       {card.secondaryContent?.kind && (
