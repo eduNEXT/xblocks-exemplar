@@ -13955,18 +13955,22 @@ var nS = function(e, t, n) {
 cS.defaultProps = { validateOnChange: !0 };
 var lS = /*#__PURE__*/ tS(cS);
 // src/card/common/studio-ui/ModalFooter.tsx
-function uS({ showingEditor: e, onContinue: t }) {
-	let { runtime: n } = (0, N.useContext)(y);
-	return /* @__PURE__ */ (0, I.jsx)(Mf.Footer, {
-		className: "border-top",
+function uS({ showingEditor: e, saveError: t, onContinue: n }) {
+	let { runtime: r } = (0, N.useContext)(y);
+	return /* @__PURE__ */ (0, I.jsxs)(Mf.Footer, {
+		className: "border-top flex-wrap",
 		style: { zIndex: "3" },
-		children: /* @__PURE__ */ (0, I.jsxs)(k, {
+		children: [t && /* @__PURE__ */ (0, I.jsx)("div", {
+			className: "w-100 mb-2 text-danger",
+			role: "alert",
+			children: t
+		}), /* @__PURE__ */ (0, I.jsxs)(k, {
 			direction: "horizontal",
 			gap: 4,
 			children: [/* @__PURE__ */ (0, I.jsx)(T, {
 				variant: "light",
 				className: "action-button",
-				onClick: () => n.notify("cancel", {}),
+				onClick: () => r.notify("cancel", {}),
 				type: "button",
 				children: "Cancel"
 			}), e ? /* @__PURE__ */ (0, I.jsx)(T, {
@@ -13978,10 +13982,10 @@ function uS({ showingEditor: e, onContinue: t }) {
 				type: "button",
 				variant: "primary",
 				className: "save-button",
-				onClick: t,
+				onClick: n,
 				children: "Continue"
 			})]
-		})
+		})]
 	});
 }
 // src/shared/components/JsonImporter.tsx
@@ -14165,14 +14169,10 @@ function hS({ id: e, contentTab: t, settingsTab: n, saveError: r }) {
 						})
 					]
 				}) }),
-				r && /* @__PURE__ */ (0, I.jsx)("div", {
-					className: "px-4 py-2 text-danger",
-					role: "alert",
-					children: r
-				}),
 				/* @__PURE__ */ (0, I.jsx)(uS, {
 					showingEditor: !0,
-					onContinue: () => {}
+					onContinue: () => {},
+					saveError: r
 				})
 			]
 		})

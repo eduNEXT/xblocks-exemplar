@@ -362,9 +362,12 @@ describe('Studio UI', () => {
         />,
       );
 
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      const saveButton = screen.getByRole('button', { name: 'Save' });
+      await user.click(saveButton);
 
       expect(screen.getByText(error)).toBeVisible();
+      const footer = saveButton.closest('.pgn__modal-footer');
+      expect(footer).toContainElement(screen.getByRole('alert'));
       expect(screen.getByRole('alert')).toHaveTextContent('Hiring panel');
       expect(saveStudioBlock).not.toHaveBeenCalled();
     },

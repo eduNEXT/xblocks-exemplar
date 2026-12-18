@@ -68,12 +68,11 @@ export default function StudioForm({
               )}
             </TabContent>
           </ModalDialog.Body>
-          {saveError && (
-            <div className="px-4 py-2 text-danger" role="alert">
-              {saveError}
-            </div>
-          )}
-          <ModalFooter showingEditor onContinue={() => {}} />
+          <ModalFooter
+            showingEditor
+            onContinue={() => {}}
+            saveError={saveError}
+          />
         </div>
       </TabContainer>
     </Form>

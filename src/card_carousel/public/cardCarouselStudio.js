@@ -18257,18 +18257,22 @@ function ZM({ enableCardOrientation: e = !1, enableImagePosition: t = !1, render
 	});
 }
 // src/card/common/studio-ui/ModalFooter.tsx
-function QM({ showingEditor: e, onContinue: t }) {
-	let { runtime: n } = (0, I.useContext)(T);
-	return /* @__PURE__ */ (0, L.jsx)(Sl.Footer, {
-		className: "border-top",
+function QM({ showingEditor: e, saveError: t, onContinue: n }) {
+	let { runtime: r } = (0, I.useContext)(T);
+	return /* @__PURE__ */ (0, L.jsxs)(Sl.Footer, {
+		className: "border-top flex-wrap",
 		style: { zIndex: "3" },
-		children: /* @__PURE__ */ (0, L.jsxs)(xe, {
+		children: [t && /* @__PURE__ */ (0, L.jsx)("div", {
+			className: "w-100 mb-2 text-danger",
+			role: "alert",
+			children: t
+		}), /* @__PURE__ */ (0, L.jsxs)(xe, {
 			direction: "horizontal",
 			gap: 4,
 			children: [/* @__PURE__ */ (0, L.jsx)(A, {
 				variant: "light",
 				className: "action-button",
-				onClick: () => n.notify("cancel", {}),
+				onClick: () => r.notify("cancel", {}),
 				type: "button",
 				children: "Cancel"
 			}), e ? /* @__PURE__ */ (0, L.jsx)(A, {
@@ -18280,10 +18284,10 @@ function QM({ showingEditor: e, onContinue: t }) {
 				type: "button",
 				variant: "primary",
 				className: "save-button",
-				onClick: t,
+				onClick: n,
 				children: "Continue"
 			})]
-		})
+		})]
 	});
 }
 // src/shared/components/JsonImporter.tsx
@@ -18467,14 +18471,10 @@ function rN({ id: e, contentTab: t, settingsTab: n, saveError: r }) {
 						})
 					]
 				}) }),
-				r && /* @__PURE__ */ (0, L.jsx)("div", {
-					className: "px-4 py-2 text-danger",
-					role: "alert",
-					children: r
-				}),
 				/* @__PURE__ */ (0, L.jsx)(QM, {
 					showingEditor: !0,
-					onContinue: () => {}
+					onContinue: () => {},
+					saveError: r
 				})
 			]
 		})
