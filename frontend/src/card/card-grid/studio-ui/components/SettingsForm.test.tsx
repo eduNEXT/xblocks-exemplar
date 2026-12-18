@@ -80,24 +80,36 @@ describe('Card Grid > SettingsForm', () => {
     });
   });
 
-  it('shows position tiles only for vertical grids and retains the selection', async () => {
+  it('keeps the highlight selection and updates the icons when the layout changes', async () => {
     const user = userEvent.setup();
     await renderForm(makeInitData({ orientation: 'VERTICAL' }));
     const tile = (name: RegExp) => screen.getByRole('button', { name });
-    expect(tile(/^Bottom Below main content$/)).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    await user.click(tile(/^Top Above main content$/));
+    const start = tile(/^Start At the start of the card content$/);
+    const end = tile(/^End At the end of the card content$/);
+    expect(end).toHaveAttribute('aria-pressed', 'true');
+    expect(start).toHaveTextContent('arrow_upward');
+    await user.click(start);
     await user.click(tile(/Horizontal Cards/));
-    expect(screen.queryByText('Highlight position')).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole('button', { name: /^Top/ }),
-    ).not.toBeInTheDocument();
+    expect(start).toHaveAttribute('aria-pressed', 'true');
+    expect(start).toHaveTextContent('arrow_back');
+    expect(end).toHaveTextContent('arrow_forward');
+    await user.click(end);
     await user.click(tile(/Vertical Cards/));
-    expect(tile(/^Top/)).toHaveAttribute('aria-pressed', 'true');
-    await user.click(tile(/^Bottom/));
-    expect(tile(/^Top/)).toHaveAttribute('aria-pressed', 'false');
+    expect(end).toHaveAttribute('aria-pressed', 'true');
+    expect(end).toHaveTextContent('arrow_downward');
+  });
+
+  it('names both groups and exposes pressed state without icon names', async () => {
+    await renderForm(makeInitData({ orientation: 'VERTICAL' }));
+    for (const name of ['Card Layout', 'Highlight position']) {
+      expect(screen.getByRole('group', { name })).toBeInTheDocument();
+    }
+    for (const [name, pressed] of [
+      [/^Vertical Cards/, true],
+      [/^Horizontal Cards/, false],
+    ] as const) {
+      expect(screen.getByRole('button', { name, pressed })).toBeInTheDocument();
+    }
   });
 
   describe('Background color', () => {

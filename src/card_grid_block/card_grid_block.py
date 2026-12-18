@@ -62,8 +62,8 @@ class CardGridXBlock(XBlock):
     )
     highlight_position = String(
         display_name="Highlight position",
-        default="bottom",
-        values=["top", "bottom"],
+        default="end",
+        values=["start", "end"],
         scope=Scope.content,
     )
     cards = List(
