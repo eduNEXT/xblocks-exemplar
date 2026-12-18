@@ -26,9 +26,8 @@ def save(block, **settings):
 @pytest.mark.parametrize(
     "settings, expected",
     [
-        ({}, "bottom"),
-        ({"highlightPosition": "top"}, "top"),
-        ({"highlightPosition": "top", "orientation": "HORIZONTAL"}, "top"),
+        ({}, "end"),
+        ({"highlightPosition": "start"}, "start"),
     ],
 )
 def test_highlight_position_round_trip(settings, expected):
@@ -40,15 +39,14 @@ def test_highlight_position_round_trip(settings, expected):
 
 
 def test_invalid_highlight_position_does_not_save():
-    block = make_block(highlight_position="top")
-    assert save(block, highlightPosition="left").status_int == 400
-    assert block.highlight_position == "top"
+    block = make_block(highlight_position="start")
+    assert save(block, highlightPosition="top").status_int == 400
+    assert block.highlight_position == "start"
     assert block.display_name == "Card Grid"
 
 
-def test_unsaved_block_defaults_to_bottom():
+def test_unsaved_block_defaults_to_end():
     block = make_block()
     with patch("card_grid_block.card_grid_block.get_xblock_config", return_value={}):
-        assert (
-            block.studio_view().json_init_args["data"]["highlightPosition"] == "bottom"
-        )
+        for view in (block.studio_view, block.author_view, block.student_view):
+            assert view().json_init_args["data"]["highlightPosition"] == "end"

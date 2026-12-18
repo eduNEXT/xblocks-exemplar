@@ -31,7 +31,7 @@ class InitData(BaseModel):
 
     # Alignment of the content in the cards.
     orientation: Orientation
-    highlightPosition: Literal["top", "bottom"] = "bottom"
+    highlightPosition: Literal["start", "end"] = "end"
 
     # Background color of the block
     backgroundColor: str = "#FFFFFF"

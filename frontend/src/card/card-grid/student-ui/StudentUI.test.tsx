@@ -181,8 +181,8 @@ describe('Card Grid StudentUI', () => {
 
   it.each([
     ['VERTICAL', undefined, false],
-    ['VERTICAL', 'top', true],
-    ['HORIZONTAL', 'top', false],
+    ['VERTICAL', 'start', true],
+    ['HORIZONTAL', 'start', true],
   ] as const)(
     'orders every highlight for %s / %s',
     (orientation, highlightPosition, first) => {
@@ -208,7 +208,7 @@ describe('Card Grid StudentUI', () => {
         <StudentUI runtime={mockRuntime} initData={initData} />,
       );
       expect(
-        container.querySelector('.card-grid-xblock--highlight-top') !== null,
+        container.querySelector('.card-grid-xblock--highlight-start') !== null,
       ).toBe(first);
       for (const { id } of highlights) {
         const body = screen.getByText('Body ' + id);

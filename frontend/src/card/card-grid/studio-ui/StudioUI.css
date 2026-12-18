@@ -1,18 +1,26 @@
 @import '@/card/common/studio-ui/main.css';
 
-.card-grid-layout-options {
+.card-studio-form .card-grid-layout-options {
+  flex-wrap: wrap;
+  align-items: stretch;
   gap: var(--card-studio-gap, var(--pgn-spacing-spacer-3, 16px));
   margin-top: var(--card-studio-gap, var(--pgn-spacing-spacer-3, 16px));
 }
 
 .card-grid-layout-option {
   display: flex;
-  flex: 1 1 0;
+  flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
   flex-direction: column;
   padding: var(
     --card-studio-section-padding,
     var(--pgn-spacing-spacer-4, 24px)
   );
+}
+
+.card-grid-layout-option[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px currentColor;
 }
 
 .card-grid-layout-option-icon,
