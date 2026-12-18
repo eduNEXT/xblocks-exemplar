@@ -130,14 +130,15 @@ export default function ComplexCard({
       } as CSSProperties)
     : undefined;
 
-  const title = beforeTitle ? (
-    <>
-      {beforeTitle}
-      {data.title && <span>{data.title}</span>}
-    </>
-  ) : (
-    data.title
-  );
+  let title: ReactNode = data.title;
+  if (beforeTitle) {
+    title = (
+      <>
+        {beforeTitle}
+        {data.title && <span>{data.title}</span>}
+      </>
+    );
+  }
 
   return (
     <Card

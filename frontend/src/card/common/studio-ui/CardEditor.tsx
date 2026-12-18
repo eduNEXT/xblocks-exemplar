@@ -193,6 +193,17 @@ export default function CardEditor({
     );
   };
 
+  let supportingContent: ReactNode = beforeTitle;
+  if (card.secondaryContent?.kind) {
+    supportingContent = (
+      <SecondaryContentForm
+        cardIndex={cardIndex}
+        enableImagePosition={enableImagePosition}
+        beforeTitle={beforeTitle}
+      />
+    );
+  }
+
   return (
     <div>
       <Form.Group>
@@ -268,15 +279,7 @@ export default function CardEditor({
           <option value="TEXT_ONLY">Text Only</option>
         </Form.Control>
       </Form.Group>
-      {card.secondaryContent?.kind ? (
-        <SecondaryContentForm
-          cardIndex={cardIndex}
-          enableImagePosition={enableImagePosition}
-          beforeTitle={beforeTitle}
-        />
-      ) : (
-        beforeTitle
-      )}
+      {supportingContent}
     </div>
   );
 }

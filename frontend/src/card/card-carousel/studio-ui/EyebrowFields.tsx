@@ -12,6 +12,10 @@ export default function EyebrowFields({ cardIndex }: { cardIndex: number }) {
   const text = eyebrow?.text ?? '';
   const icon = eyebrow?.icon ?? '';
   const iconDescriptionId = `${inputId}-icon-description`;
+  let describedBy: string | undefined;
+  if (icon) {
+    describedBy = iconDescriptionId;
+  }
 
   return (
     <div className="mb-3">
@@ -33,7 +37,7 @@ export default function EyebrowFields({ cardIndex }: { cardIndex: number }) {
               setFieldValue(prefix, { text, icon: selectedIcon })
             }
             aria-label="Eyebrow icon"
-            aria-describedby={icon ? iconDescriptionId : undefined}
+            aria-describedby={describedBy}
           />
           {icon && (
             <span id={iconDescriptionId} className="sr-only">

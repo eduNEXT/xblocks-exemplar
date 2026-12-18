@@ -117,6 +117,10 @@ export default function IconSelector({
   // Changes on every open, so the picker remounts with an empty search.
   const [openCount, setOpenCount] = useState(0);
   const toggleId = useId();
+  let iconAriaHidden: true | undefined;
+  if (ariaProps['aria-label']) {
+    iconAriaHidden = true;
+  }
 
   return (
     <Dropdown
@@ -133,7 +137,7 @@ export default function IconSelector({
       >
         <span
           className="material-icons-outlined mb-0"
-          aria-hidden={ariaProps['aria-label'] ? true : undefined}
+          aria-hidden={iconAriaHidden}
         >
           {currentIcon || 'add'}
         </span>

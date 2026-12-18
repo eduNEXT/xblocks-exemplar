@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react';
 import { CardCarousel } from '@openedx/paragon';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import { type InitData } from '@/card/card-carousel/types';
 import ComplexCard from '@/card/common/student-ui/ComplexCard';
+import CardEyebrow from './CardEyebrow';
 import CarouselNavigation from './CarouselNavigation';
 import CarouselCardCountContext from './CarouselCardCountContext';
 
@@ -39,34 +41,18 @@ function StudentUI({
             CardCarouselControls={CarouselNavigation}
           >
             {cards.map((card, index) => {
-              const eyebrow = card.eyebrow;
+              const { eyebrow } = card;
+              let beforeTitle: ReactNode = undefined;
+              if (eyebrow && (eyebrow.text || eyebrow.icon)) {
+                beforeTitle = <CardEyebrow eyebrow={eyebrow} />;
+              }
               return (
                 <ComplexCard
                   key={index}
                   orientation={card.orientation}
                   data={card}
                   imagePosition={imagePosition}
-                  beforeTitle={
-                    eyebrow && (eyebrow.text || eyebrow.icon) ? (
-                      <span className="card-carousel-eyebrow">
-                        {eyebrow.icon && (
-                          <span
-                            className="material-icons-outlined"
-                            aria-hidden={eyebrow.text ? true : undefined}
-                            role={eyebrow.text ? undefined : 'img'}
-                            aria-label={
-                              eyebrow.text
-                                ? undefined
-                                : eyebrow.icon.replaceAll('_', ' ')
-                            }
-                          >
-                            {eyebrow.icon}
-                          </span>
-                        )}
-                        {eyebrow.text && <span>{eyebrow.text}</span>}
-                      </span>
-                    ) : undefined
-                  }
+                  beforeTitle={beforeTitle}
                 />
               );
             })}

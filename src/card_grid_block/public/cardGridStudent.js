@@ -549,8 +549,8 @@ var te = ({ orientation: e, secondaryContent: t, imageFit: n = "cover", imagePos
 function ne({ orientation: e, data: t, beforeTitle: n, imageFit: r = "cover", imagePosition: i = "start" }) {
 	let a = c({ minWidth: u.medium.minWidth }) ? e : "VERTICAL", o = r === "contain", l = t.secondaryContent?.kind === "IMAGE" ? t.secondaryContent : null, d = l?.useAsBackground ?? !1, f = t.secondaryContent?.kind === "TEXT_ONLY", p = "complex-card";
 	d && (p += " complex-card--image-background"), o && l && !d && (p += " complex-card--contained-image"), l && !d && i === "end" && (p += " complex-card--image-end"), f && (p += " complex-card--text-only");
-	let m = d ? { "--ccblk-card-background-image": `url("${l?.location}")` } : void 0, h = n ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [n, t.title && /* @__PURE__ */ (0, J.jsx)("span", { children: t.title })] }) : t.title;
-	return /* @__PURE__ */ (0, J.jsx)(q, {
+	let m = d ? { "--ccblk-card-background-image": `url("${l?.location}")` } : void 0, h = t.title;
+	return n && (h = /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [n, t.title && /* @__PURE__ */ (0, J.jsx)("span", { children: t.title })] })), /* @__PURE__ */ (0, J.jsx)(q, {
 		orientation: a.toLowerCase(),
 		className: p,
 		style: m,

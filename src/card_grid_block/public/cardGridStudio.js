@@ -57914,8 +57914,8 @@ var xw = (0, N.forwardRef)(({ show: e, close: t, alignRight: n, ...r }, i) => /*
 xw.displayName = "IconSelectorMenu";
 var Sw = /* @__PURE__ */ "search.home.info.check_circle.delete.visibility.book.favorite.description.lock.schedule.language.help_outline.verified.face.thumb_up.filter_alt.dashboard.event.fingerprint.list.help.paid.assignment.question_answer.article.lightbulb.credit_card.account_balance.trending_up".split(".");
 function Cw({ currentIcon: e, onIconSelected: t, ...n }) {
-	let [r, i] = (0, N.useState)(0), a = (0, N.useId)();
-	return /* @__PURE__ */ (0, I.jsxs)(Pf, {
+	let [r, i] = (0, N.useState)(0), a = (0, N.useId)(), o;
+	return n["aria-label"] && (o = !0), /* @__PURE__ */ (0, I.jsxs)(Pf, {
 		onToggle: (e) => {
 			e && i((e) => e + 1);
 		},
@@ -57927,7 +57927,7 @@ function Cw({ currentIcon: e, onIconSelected: t, ...n }) {
 			...n,
 			children: /* @__PURE__ */ (0, I.jsx)("span", {
 				className: "material-icons-outlined mb-0",
-				"aria-hidden": n["aria-label"] ? !0 : void 0,
+				"aria-hidden": o,
 				children: e || "add"
 			})
 		}), /* @__PURE__ */ (0, I.jsx)(Pf.Menu, {
@@ -58358,8 +58358,14 @@ function Pw({ cardIndex: e, enableImagePosition: t, beforeTitle: n }) {
 	});
 }
 function Fw({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = !1, beforeTitle: r }) {
-	let { values: i, setFieldValue: a, handleChange: o, handleBlur: s } = Ax(), c = i.cards[e], l = `cards[${e}]`, u = c.orientation;
-	return /* @__PURE__ */ (0, I.jsxs)("div", { children: [
+	let { values: i, setFieldValue: a, handleChange: o, handleBlur: s } = Ax(), c = i.cards[e], l = `cards[${e}]`, u = c.orientation, d = (e) => {
+		a(`${l}.cardType`, e.currentTarget.value), a(`${l}.secondaryContent`, Mw(e.currentTarget.value));
+	}, f = r;
+	return c.secondaryContent?.kind && (f = /* @__PURE__ */ (0, I.jsx)(Pw, {
+		cardIndex: e,
+		enableImagePosition: n,
+		beforeTitle: r
+	})), /* @__PURE__ */ (0, I.jsxs)("div", { children: [
 		/* @__PURE__ */ (0, I.jsxs)(Y.Group, { children: [
 			/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Card Name" }),
 			/* @__PURE__ */ (0, I.jsx)(Y.Text, {
@@ -58422,9 +58428,7 @@ function Fw({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = 
 			as: "select",
 			name: `${l}.cardType`,
 			value: c.secondaryContent?.kind ?? "UNKNOWN",
-			onChange: (e) => {
-				a(`${l}.cardType`, e.currentTarget.value), a(`${l}.secondaryContent`, Mw(e.currentTarget.value));
-			},
+			onChange: d,
 			onBlur: s,
 			children: [
 				/* @__PURE__ */ (0, I.jsx)("option", {
@@ -58453,11 +58457,7 @@ function Fw({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = 
 				})
 			]
 		})] }),
-		c.secondaryContent?.kind ? /* @__PURE__ */ (0, I.jsx)(Pw, {
-			cardIndex: e,
-			enableImagePosition: n,
-			beforeTitle: r
-		}) : r
+		f
 	] });
 }
 // node_modules/.pnpm/@preact+signals-core@1.14.5/node_modules/@preact/signals-core/dist/signals-core.module.js

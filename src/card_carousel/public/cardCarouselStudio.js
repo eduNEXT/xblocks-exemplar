@@ -13399,8 +13399,8 @@ var Nb = (0, I.forwardRef)(({ show: e, close: t, alignRight: n, ...r }, i) => /*
 Nb.displayName = "IconSelectorMenu";
 var Pb = /* @__PURE__ */ "search.home.info.check_circle.delete.visibility.book.favorite.description.lock.schedule.language.help_outline.verified.face.thumb_up.filter_alt.dashboard.event.fingerprint.list.help.paid.assignment.question_answer.article.lightbulb.credit_card.account_balance.trending_up".split(".");
 function Fb({ currentIcon: e, onIconSelected: t, ...n }) {
-	let [r, i] = (0, I.useState)(0), a = (0, I.useId)();
-	return /* @__PURE__ */ (0, L.jsxs)(wl, {
+	let [r, i] = (0, I.useState)(0), a = (0, I.useId)(), o;
+	return n["aria-label"] && (o = !0), /* @__PURE__ */ (0, L.jsxs)(wl, {
 		onToggle: (e) => {
 			e && i((e) => e + 1);
 		},
@@ -13412,7 +13412,7 @@ function Fb({ currentIcon: e, onIconSelected: t, ...n }) {
 			...n,
 			children: /* @__PURE__ */ (0, L.jsx)("span", {
 				className: "material-icons-outlined mb-0",
-				"aria-hidden": n["aria-label"] ? !0 : void 0,
+				"aria-hidden": o,
 				children: e || "add"
 			})
 		}), /* @__PURE__ */ (0, L.jsx)(wl.Menu, {
@@ -13843,8 +13843,14 @@ function Kb({ cardIndex: e, enableImagePosition: t, beforeTitle: n }) {
 	});
 }
 function qb({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = !1, beforeTitle: r }) {
-	let { values: i, setFieldValue: a, handleChange: o, handleBlur: s } = Sv(), c = i.cards[e], l = `cards[${e}]`, u = c.orientation;
-	return /* @__PURE__ */ (0, L.jsxs)("div", { children: [
+	let { values: i, setFieldValue: a, handleChange: o, handleBlur: s } = Sv(), c = i.cards[e], l = `cards[${e}]`, u = c.orientation, d = (e) => {
+		a(`${l}.cardType`, e.currentTarget.value), a(`${l}.secondaryContent`, Wb(e.currentTarget.value));
+	}, f = r;
+	return c.secondaryContent?.kind && (f = /* @__PURE__ */ (0, L.jsx)(Kb, {
+		cardIndex: e,
+		enableImagePosition: n,
+		beforeTitle: r
+	})), /* @__PURE__ */ (0, L.jsxs)("div", { children: [
 		/* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [
 			/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Card Name" }),
 			/* @__PURE__ */ (0, L.jsx)(U.Text, {
@@ -13907,9 +13913,7 @@ function qb({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = 
 			as: "select",
 			name: `${l}.cardType`,
 			value: c.secondaryContent?.kind ?? "UNKNOWN",
-			onChange: (e) => {
-				a(`${l}.cardType`, e.currentTarget.value), a(`${l}.secondaryContent`, Wb(e.currentTarget.value));
-			},
+			onChange: d,
 			onBlur: s,
 			children: [
 				/* @__PURE__ */ (0, L.jsx)("option", {
@@ -13938,11 +13942,7 @@ function qb({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = 
 				})
 			]
 		})] }),
-		c.secondaryContent?.kind ? /* @__PURE__ */ (0, L.jsx)(Kb, {
-			cardIndex: e,
-			enableImagePosition: n,
-			beforeTitle: r
-		}) : r
+		f
 	] });
 }
 // node_modules/.pnpm/@preact+signals-core@1.14.5/node_modules/@preact/signals-core/dist/signals-core.module.js
@@ -18477,8 +18477,8 @@ function rN({ id: e, contentTab: t, settingsTab: n }) {
 }
 // src/card/card-carousel/studio-ui/EyebrowFields.tsx
 function iN({ cardIndex: e }) {
-	let { values: t, setFieldValue: n } = Sv(), r = `cards[${e}].eyebrow`, i = t.cards[e].eyebrow, a = (0, I.useId)(), o = i?.text ?? "", s = i?.icon ?? "", c = `${a}-icon-description`;
-	return /* @__PURE__ */ (0, L.jsxs)("div", {
+	let { values: t, setFieldValue: n } = Sv(), r = `cards[${e}].eyebrow`, i = t.cards[e].eyebrow, a = (0, I.useId)(), o = i?.text ?? "", s = i?.icon ?? "", c = `${a}-icon-description`, l;
+	return s && (l = c), /* @__PURE__ */ (0, L.jsxs)("div", {
 		className: "mb-3",
 		children: [
 			/* @__PURE__ */ (0, L.jsxs)("div", {
@@ -18505,7 +18505,7 @@ function iN({ cardIndex: e }) {
 							icon: e
 						}),
 						"aria-label": "Eyebrow icon",
-						"aria-describedby": s ? c : void 0
+						"aria-describedby": l
 					}),
 					s && /* @__PURE__ */ (0, L.jsxs)("span", {
 						id: c,
