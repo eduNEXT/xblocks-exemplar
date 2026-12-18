@@ -1,9 +1,9 @@
 import { useMemo, useState, type ElementType } from 'react';
 import { Form, Sticky } from '@openedx/paragon';
 import Fuse from 'fuse.js';
-import icons from '../../../../../src/exemplar_common/material_icons.json';
+import { ICONS } from './icons';
 
-const fuse = new Fuse(icons, { threshold: 0.3, minMatchCharLength: 2 });
+const fuse = new Fuse(ICONS, { threshold: 0.3, minMatchCharLength: 2 });
 
 export interface IconPickerProps {
   defaultIcons: string[];
