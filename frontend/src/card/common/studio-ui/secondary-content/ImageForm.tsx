@@ -62,9 +62,9 @@ export default function ImageForm({
           </Form.Control>
           <Form.Control.Feedback type="default">
             Selecting 2/3 may make the row taller. Long text takes priority, so
-            the image may occupy less than the selected share. Images stay fully
-            visible. Recommended dimensions are a guide; actual sizes vary with
-            content and screen width.
+            the image may occupy less than the selected share. Images fill the
+            available area and may be cropped. Recommended dimensions are a
+            guide; actual sizes vary with content and screen width.
           </Form.Control.Feedback>
         </Form.Group>
       )}

@@ -13601,7 +13601,7 @@ function Bb({ cardIndex: e, enableImagePosition: t = !1, enableImageSize: n = !1
 				}),
 				/* @__PURE__ */ (0, L.jsx)(U.Control.Feedback, {
 					type: "default",
-					children: "Selecting 2/3 may make the row taller. Long text takes priority, so the image may occupy less than the selected share. Images stay fully visible. Recommended dimensions are a guide; actual sizes vary with content and screen width."
+					children: "Selecting 2/3 may make the row taller. Long text takes priority, so the image may occupy less than the selected share. Images fill the available area and may be cropped. Recommended dimensions are a guide; actual sizes vary with content and screen width."
 				})
 			]
 		}),
