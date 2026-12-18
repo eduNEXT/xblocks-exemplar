@@ -12063,28 +12063,56 @@ function ry() {
 	let { values: e, setFieldValue: t, handleChange: n } = Sv();
 	return /* @__PURE__ */ (0, L.jsxs)("div", {
 		className: "card-studio-form",
-		children: [/* @__PURE__ */ (0, L.jsxs)(U.Group, {
-			className: "card-studio-field",
-			children: [
-				/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Display Name" }),
-				/* @__PURE__ */ (0, L.jsx)(U.Text, {
-					muted: !0,
-					children: "Name of the XBlock component in Studio."
-				}),
-				/* @__PURE__ */ (0, L.jsx)(U.Control, {
-					type: "text",
-					name: "displayName",
-					value: e.displayName,
-					onChange: n
-				})
-			]
-		}), /* @__PURE__ */ (0, L.jsxs)(U.Group, {
-			className: "card-studio-field card-studio-field--last",
-			children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Background Color" }), /* @__PURE__ */ (0, L.jsx)(Bf, {
-				color: e.backgroundColor,
-				setColor: (e) => t("backgroundColor", e)
-			})]
-		})]
+		children: [
+			/* @__PURE__ */ (0, L.jsxs)(U.Group, {
+				className: "card-studio-field",
+				children: [
+					/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Display Name" }),
+					/* @__PURE__ */ (0, L.jsx)(U.Text, {
+						muted: !0,
+						children: "Name of the XBlock component in Studio."
+					}),
+					/* @__PURE__ */ (0, L.jsx)(U.Control, {
+						type: "text",
+						name: "displayName",
+						value: e.displayName,
+						onChange: n
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, L.jsxs)(U.Group, {
+				className: "card-studio-field",
+				controlId: "carousel-image-position",
+				children: [
+					/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Image position" }),
+					/* @__PURE__ */ (0, L.jsxs)(U.Control, {
+						as: "select",
+						name: "imagePosition",
+						value: e.imagePosition ?? "start",
+						onChange: n,
+						"aria-describedby": "carousel-image-position-help",
+						children: [/* @__PURE__ */ (0, L.jsx)("option", {
+							value: "start",
+							children: "Start"
+						}), /* @__PURE__ */ (0, L.jsx)("option", {
+							value: "end",
+							children: "End"
+						})]
+					}),
+					/* @__PURE__ */ (0, L.jsx)(U.Text, {
+						id: "carousel-image-position-help",
+						children: "Applies to all cards with regular images. Start places the image above the text in vertical cards and to its left in horizontal cards. End places it below or to the right. When cards stack on small screens, Start is above and End is below. Background images are unchanged."
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, L.jsxs)(U.Group, {
+				className: "card-studio-field card-studio-field--last",
+				children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Background Color" }), /* @__PURE__ */ (0, L.jsx)(Bf, {
+					color: e.backgroundColor,
+					setColor: (e) => t("backgroundColor", e)
+				})]
+			})
+		]
 	});
 }
 // src/card/common/studio-ui/secondary-content/ListItemContainer.tsx

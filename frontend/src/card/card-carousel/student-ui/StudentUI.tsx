@@ -11,7 +11,7 @@ interface StudentUIProps {
 }
 
 function StudentUI({
-  initData: { cards, displayName, backgroundColor },
+  initData: { cards, displayName, backgroundColor, imagePosition = 'start' },
 }: StudentUIProps) {
   const verticalCardSizes = { sm: 12, md: 8, lg: 6, xl: 6 };
   const horizontalCardSizes = { sm: 12, md: 10, lg: 10, xl: 11 };
@@ -38,8 +38,13 @@ function StudentUI({
             columnSizes={columnSizes}
             CardCarouselControls={CarouselNavigation}
           >
-            {cards.map((c, i) => (
-              <ComplexCard orientation={c.orientation} data={c} key={i} />
+            {cards.map((card, index) => (
+              <ComplexCard
+                orientation={card.orientation}
+                data={card}
+                imagePosition={imagePosition}
+                key={index}
+              />
             ))}
           </CardCarousel>
         </CarouselCardCountContext.Provider>
