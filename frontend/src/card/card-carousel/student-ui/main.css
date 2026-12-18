@@ -59,3 +59,31 @@
   margin: var(--ccblk-card-padding);
   margin-block: 0;
 }
+
+.card-carousel-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--pgn-spacing-spacer-2, 8px);
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: var(--pgn-spacing-spacer-3, 16px);
+  padding: var(--pgn-spacing-spacer-2, 8px) var(--pgn-spacing-spacer-3, 16px);
+  border-radius: 2rem 2rem 2rem var(--pgn-size-border-radius-sm, 4px);
+  background-color: var(
+    --card-eyebrow-background-color,
+    var(--pgn-color-info-300, #d9ebed)
+  );
+  color: var(--card-eyebrow-color, var(--pgn-color-primary-700, #203a56));
+  font-size: var(--pgn-typography-font-size-base, 1rem);
+  font-weight: var(--pgn-typography-font-weight-bold, 700);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.card-carousel-eyebrow .material-icons-outlined {
+  flex-shrink: 0;
+}
+
+.complex-card--text-only .card-carousel-eyebrow {
+  margin-inline: auto;
+}

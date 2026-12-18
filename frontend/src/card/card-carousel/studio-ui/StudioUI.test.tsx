@@ -337,6 +337,107 @@ describe('Studio UI', () => {
     expect(card.orientation).toBe('VERTICAL');
   });
 
+  it.each([
+    { text: 'Scenario', icon: '' },
+    { text: '', icon: 'book' },
+  ])(
+    'saves an eyebrow with text $text and icon $icon',
+    async ({ text, icon }) => {
+      const user = userEvent.setup();
+      renderWithConfig(
+        <StudioUI
+          initData={{
+            ...defaultInitData,
+            cards: [
+              {
+                id: 1,
+                name: 'Hiring panel',
+                title: 'The panel',
+                orientation: 'HORIZONTAL',
+                secondaryContent: { kind: 'TEXT_ONLY' },
+                eyebrow: { text, icon },
+              },
+            ],
+          }}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Save' }));
+
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+      expect(saveStudioBlock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            cards: [expect.objectContaining({ eyebrow: { text, icon } })],
+          }),
+        }),
+      );
+    },
+  );
+
+  it('selects an eyebrow icon and saves both fields, then removes the eyebrow', async () => {
+    const user = userEvent.setup();
+    renderWithConfig(
+      <StudioUI
+        initData={{
+          ...defaultInitData,
+          cards: [
+            {
+              id: 1,
+              name: 'Card #1',
+              title: 'The panel',
+              orientation: 'HORIZONTAL',
+              secondaryContent: { kind: 'TEXT_ONLY' },
+            },
+          ],
+        }}
+      />,
+    );
+
+    const textInput = screen.getByRole('textbox', { name: 'Eyebrow text' });
+    await user.type(textInput, 'Scenario');
+    await user.click(screen.getByRole('button', { name: 'Eyebrow icon' }));
+    const book = screen.getByRole('button', { name: 'book' });
+    expect(book).toHaveAttribute('aria-pressed', 'false');
+    await user.click(book);
+    expect(
+      screen.getByRole('button', { name: 'Eyebrow icon' }),
+    ).toHaveAccessibleDescription('Selected icon: book');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(saveStudioBlock).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          cards: [
+            expect.objectContaining({
+              eyebrow: { text: 'Scenario', icon: 'book' },
+            }),
+          ],
+        }),
+      }),
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Remove icon' }));
+    expect(textInput).toHaveValue('Scenario');
+    expect(
+      screen.getByRole('button', { name: 'Eyebrow icon' }),
+    ).not.toHaveAccessibleDescription();
+    await user.click(screen.getByRole('button', { name: 'Remove eyebrow' }));
+    expect(textInput).toHaveValue('');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(vi.mocked(saveStudioBlock).mock.lastCall?.[0].data).toEqual({
+      ...defaultInitData,
+      cards: [
+        {
+          id: 1,
+          name: 'Card #1',
+          title: 'The panel',
+          orientation: 'HORIZONTAL',
+          secondaryContent: { kind: 'TEXT_ONLY' },
+        },
+      ],
+    });
+  });
+
   it('gives the first placeholder card the fixed horizontal orientation', () => {
     renderWithConfig(<StudioUI initData={defaultInitData} />);
     expect(screen.getByRole('button', { name: /Horizontal Card/ })).toHaveClass(

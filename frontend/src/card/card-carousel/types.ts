@@ -5,8 +5,14 @@
  **/
 import type { CardData, Orientation } from '../common/types';
 
+export interface Eyebrow {
+  text: string;
+  icon: string;
+}
+
 export interface CarouselCardData extends CardData {
   orientation: Orientation;
+  eyebrow?: Eyebrow;
 }
 
 /**

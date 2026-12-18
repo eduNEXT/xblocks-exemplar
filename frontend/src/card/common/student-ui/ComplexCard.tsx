@@ -1,4 +1,4 @@
-import type { CSSProperties, PropsWithChildren } from 'react';
+import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 import { breakpoints, useMediaQuery } from '@openedx/paragon';
 import Button from '@openedx/paragon/dist/Button';
 // @ts-expect-error The Card component is defined in a JSX file & lacks types.
@@ -19,6 +19,7 @@ type ImageFit = 'cover' | 'contain';
 interface ComplexCardProps {
   orientation: Orientation;
   data: CardData;
+  beforeTitle?: ReactNode;
   imageFit?: ImageFit;
   imagePosition?: ImageData['position'];
   imageSize?: ImageData['size'];
@@ -109,6 +110,7 @@ export const ContentLayout = ({
 export default function ComplexCard({
   orientation,
   data,
+  beforeTitle,
   imageFit = 'cover',
   imagePosition = 'start',
   imageSize,
@@ -146,9 +148,19 @@ export default function ComplexCard({
       } as CSSProperties)
     : undefined;
 
+  let title: ReactNode = data.title;
+  if (beforeTitle) {
+    title = (
+      <>
+        {beforeTitle}
+        {data.title && <span>{data.title}</span>}
+      </>
+    );
+  }
+
   const bodyContent = (
     <>
-      <Card.Header title={data.title} subtitle={data.subtitle} />
+      <Card.Header title={title} subtitle={data.subtitle} />
       {data.description && <Card.Section>{data.description}</Card.Section>}
       {data.ctaLabel && data.ctaLink && (
         <Card.Section className="complex-card-cta-section">

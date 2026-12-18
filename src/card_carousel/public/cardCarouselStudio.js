@@ -13398,19 +13398,21 @@ var Nb = (0, I.forwardRef)(({ show: e, close: t, alignRight: n, ...r }, i) => /*
 }));
 Nb.displayName = "IconSelectorMenu";
 var Pb = /* @__PURE__ */ "search.home.info.check_circle.delete.visibility.book.favorite.description.lock.schedule.language.help_outline.verified.face.thumb_up.filter_alt.dashboard.event.fingerprint.list.help.paid.assignment.question_answer.article.lightbulb.credit_card.account_balance.trending_up".split(".");
-function Fb({ currentIcon: e, onIconSelected: t }) {
-	let [n, r] = (0, I.useState)(0), i = (0, I.useId)();
-	return /* @__PURE__ */ (0, L.jsxs)(wl, {
+function Fb({ currentIcon: e, onIconSelected: t, ...n }) {
+	let [r, i] = (0, I.useState)(0), a = (0, I.useId)(), o;
+	return n["aria-label"] && (o = !0), /* @__PURE__ */ (0, L.jsxs)(wl, {
 		onToggle: (e) => {
-			e && r((e) => e + 1);
+			e && i((e) => e + 1);
 		},
 		children: [/* @__PURE__ */ (0, L.jsx)(wl.Toggle, {
 			as: Mb,
 			variant: e ? "outline-dark" : "success",
 			className: "d-block icon-selector pb-1",
-			id: i,
+			id: a,
+			...n,
 			children: /* @__PURE__ */ (0, L.jsx)("span", {
 				className: "material-icons-outlined mb-0",
+				"aria-hidden": o,
 				children: e || "add"
 			})
 		}), /* @__PURE__ */ (0, L.jsx)(wl.Menu, {
@@ -13425,7 +13427,7 @@ function Fb({ currentIcon: e, onIconSelected: t }) {
 					selectedIcon: e,
 					onSelect: t,
 					itemAs: wl.Item
-				}, n)
+				}, r)
 			})
 		})]
 	});
@@ -13805,57 +13807,58 @@ var Gb = {
 	CONTENT_HIGHLIGHT: Ub,
 	HOVER_LIST: Lb
 };
-function Kb({ cardIndex: e, enableImagePosition: t, enableImageSize: n }) {
-	let { values: r, handleChange: i, handleBlur: a, setFieldValue: o } = Sv(), s = r.cards[e], c = `cards[${e}]`, l = !!(s?.ctaLink && s?.ctaLabel), [u, d] = (0, I.useState)(l), f = s.secondaryContent?.kind, p = f && f !== "TEXT_ONLY" ? Gb[f] : null;
+function Kb({ cardIndex: e, enableImagePosition: t, enableImageSize: n, beforeTitle: r }) {
+	let { values: i, handleChange: a, handleBlur: o, setFieldValue: s } = Sv(), c = i.cards[e], l = `cards[${e}]`, u = !!(c?.ctaLink && c?.ctaLabel), [d, f] = (0, I.useState)(u), p = c.secondaryContent?.kind, m = p && p !== "TEXT_ONLY" ? Gb[p] : null;
 	return (0, I.useEffect)(() => {
-		d(l);
-	}, [l]), /* @__PURE__ */ (0, L.jsxs)("div", {
+		f(u);
+	}, [u]), /* @__PURE__ */ (0, L.jsxs)("div", {
 		className: "row mt-5",
 		children: [/* @__PURE__ */ (0, L.jsxs)("div", {
-			className: p ? "col border-right" : "col",
+			className: m ? "col border-right" : "col",
 			children: [
+				r,
 				/* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Title" }), /* @__PURE__ */ (0, L.jsx)(U.Control, {
-					name: `${c}.title`,
-					value: s.title,
-					onChange: i,
-					onBlur: a
+					name: `${l}.title`,
+					value: c.title,
+					onChange: a,
+					onBlur: o
 				})] }),
 				/* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Subtitle" }), /* @__PURE__ */ (0, L.jsx)(U.Control, {
-					name: `${c}.subtitle`,
-					value: s.subtitle,
-					onChange: i,
-					onBlur: a
+					name: `${l}.subtitle`,
+					value: c.subtitle,
+					onChange: a,
+					onBlur: o
 				})] }),
-				s.secondaryContent?.kind !== "HOVER_LIST" && /* @__PURE__ */ (0, L.jsxs)(L.Fragment, { children: [
+				c.secondaryContent?.kind !== "HOVER_LIST" && /* @__PURE__ */ (0, L.jsxs)(L.Fragment, { children: [
 					/* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Body Content" }), /* @__PURE__ */ (0, L.jsx)(U.Control, {
 						as: "textarea",
 						autoResize: !0,
-						name: `${c}.description`,
-						value: s?.description ?? "",
-						onChange: i,
-						onBlur: a
+						name: `${l}.description`,
+						value: c?.description ?? "",
+						onChange: a,
+						onBlur: o
 					})] }),
 					/* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [/* @__PURE__ */ (0, L.jsx)(U.Checkbox, {
-						checked: u,
+						checked: d,
 						onChange: (e) => {
-							d(e.currentTarget.checked), e.currentTarget.checked || (o(`${c}.ctaLabel`, ""), o(`${c}.ctaLink`, ""));
+							f(e.currentTarget.checked), e.currentTarget.checked || (s(`${l}.ctaLabel`, ""), s(`${l}.ctaLink`, ""));
 						},
 						children: "Add a button"
 					}), /* @__PURE__ */ (0, L.jsx)(U.Text, { children: "Link to another page or resource" })] }),
-					u && /* @__PURE__ */ (0, L.jsxs)(L.Fragment, { children: [/* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Button Label" }), /* @__PURE__ */ (0, L.jsx)(U.Control, {
-						name: `${c}.ctaLabel`,
-						value: s?.ctaLabel ?? "",
-						onChange: i
+					d && /* @__PURE__ */ (0, L.jsxs)(L.Fragment, { children: [/* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Button Label" }), /* @__PURE__ */ (0, L.jsx)(U.Control, {
+						name: `${l}.ctaLabel`,
+						value: c?.ctaLabel ?? "",
+						onChange: a
 					})] }), /* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Button Link" }), /* @__PURE__ */ (0, L.jsx)(U.Control, {
-						name: `${c}.ctaLink`,
-						value: s?.ctaLink ?? "",
-						onChange: i
+						name: `${l}.ctaLink`,
+						value: c?.ctaLink ?? "",
+						onChange: a
 					})] })] })
 				] })
 			]
-		}), p && /* @__PURE__ */ (0, L.jsx)("div", {
+		}), m && /* @__PURE__ */ (0, L.jsx)("div", {
 			className: "col",
-			children: /* @__PURE__ */ (0, L.jsx)(p, {
+			children: /* @__PURE__ */ (0, L.jsx)(m, {
 				cardIndex: e,
 				enableImagePosition: t,
 				enableImageSize: n
@@ -13863,9 +13866,16 @@ function Kb({ cardIndex: e, enableImagePosition: t, enableImageSize: n }) {
 		})]
 	});
 }
-function qb({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = !1, enableImageSize: r = !1 }) {
-	let { values: i, setFieldValue: a, handleChange: o, handleBlur: s } = Sv(), c = i.cards[e], l = `cards[${e}]`, u = c.orientation;
-	return /* @__PURE__ */ (0, L.jsxs)("div", { children: [
+function qb({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = !1, enableImageSize: r = !1, beforeTitle: i }) {
+	let { values: a, setFieldValue: o, handleChange: s, handleBlur: c } = Sv(), l = a.cards[e], u = `cards[${e}]`, d = l.orientation, f = (e) => {
+		o(`${u}.cardType`, e.currentTarget.value), o(`${u}.secondaryContent`, Wb(e.currentTarget.value));
+	}, p = i;
+	return l.secondaryContent?.kind && (p = /* @__PURE__ */ (0, L.jsx)(Kb, {
+		cardIndex: e,
+		enableImagePosition: n,
+		enableImageSize: r,
+		beforeTitle: i
+	})), /* @__PURE__ */ (0, L.jsxs)("div", { children: [
 		/* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [
 			/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Card Name" }),
 			/* @__PURE__ */ (0, L.jsx)(U.Text, {
@@ -13873,10 +13883,10 @@ function qb({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = 
 				children: "Name of the card in Studio"
 			}),
 			/* @__PURE__ */ (0, L.jsx)(U.Control, {
-				name: `${l}.name`,
-				value: c.name,
-				onChange: o,
-				onBlur: s
+				name: `${u}.name`,
+				value: l.name,
+				onChange: s,
+				onBlur: c
 			})
 		] }),
 		t && /* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [
@@ -13887,8 +13897,8 @@ function qb({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = 
 				gap: 4,
 				children: [/* @__PURE__ */ (0, L.jsxs)(A, {
 					className: "flex flex-column mt-4 p-4",
-					variant: u === "VERTICAL" ? "outline-success" : "outline-secondary",
-					onClick: () => a(`${l}.orientation`, "VERTICAL"),
+					variant: d === "VERTICAL" ? "outline-success" : "outline-secondary",
+					onClick: () => o(`${u}.orientation`, "VERTICAL"),
 					children: [
 						/* @__PURE__ */ (0, L.jsx)("p", { children: /* @__PURE__ */ (0, L.jsx)("span", {
 							className: "material-icons-outlined",
@@ -13905,8 +13915,8 @@ function qb({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = 
 					]
 				}), /* @__PURE__ */ (0, L.jsxs)(A, {
 					className: "flex flex-column mt-4 p-4",
-					variant: u === "HORIZONTAL" ? "outline-success" : "outline-secondary",
-					onClick: () => a(`${l}.orientation`, "HORIZONTAL"),
+					variant: d === "HORIZONTAL" ? "outline-success" : "outline-secondary",
+					onClick: () => o(`${u}.orientation`, "HORIZONTAL"),
 					children: [
 						/* @__PURE__ */ (0, L.jsx)("p", { children: /* @__PURE__ */ (0, L.jsx)("span", {
 							className: "material-icons-outlined",
@@ -13926,12 +13936,10 @@ function qb({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = 
 		] }),
 		/* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Supporting Content" }), /* @__PURE__ */ (0, L.jsxs)(U.Control, {
 			as: "select",
-			name: `${l}.cardType`,
-			value: c.secondaryContent?.kind ?? "UNKNOWN",
-			onChange: (e) => {
-				a(`${l}.cardType`, e.currentTarget.value), a(`${l}.secondaryContent`, Wb(e.currentTarget.value));
-			},
-			onBlur: s,
+			name: `${u}.cardType`,
+			value: l.secondaryContent?.kind ?? "UNKNOWN",
+			onChange: f,
+			onBlur: c,
 			children: [
 				/* @__PURE__ */ (0, L.jsx)("option", {
 					value: "UNKNOWN",
@@ -13959,11 +13967,7 @@ function qb({ cardIndex: e, enableOrientation: t = !1, enableImagePosition: n = 
 				})
 			]
 		})] }),
-		c.secondaryContent?.kind && /* @__PURE__ */ (0, L.jsx)(Kb, {
-			cardIndex: e,
-			enableImagePosition: n,
-			enableImageSize: r
-		})
+		p
 	] });
 }
 // node_modules/.pnpm/@preact+signals-core@1.14.5/node_modules/@preact/signals-core/dist/signals-core.module.js
@@ -18233,13 +18237,13 @@ function XM({ id: e, cardName: t, index: n, active: r, canDelete: i, onSelect: a
 		})]
 	});
 }
-function ZM({ enableCardOrientation: e = !1, enableImagePosition: t = !1, enableImageSize: n = !1 }) {
-	let { values: r, setFieldValue: i } = Sv(), [a, o] = (0, I.useState)(0);
+function ZM({ enableCardOrientation: e = !1, enableImagePosition: t = !1, enableImageSize: n = !1, renderBeforeTitle: r }) {
+	let { values: i, setFieldValue: a } = Sv(), [o, s] = (0, I.useState)(0);
 	return /* @__PURE__ */ (0, L.jsx)(Zj, {
-		onDragOver: (e) => i("cards", YM(r.cards, e)),
+		onDragOver: (e) => a("cards", YM(i.cards, e)),
 		children: /* @__PURE__ */ (0, L.jsx)(ty, {
 			name: "cards",
-			children: ({ push: i, remove: s }) => /* @__PURE__ */ (0, L.jsxs)("div", {
+			children: ({ push: a, remove: c }) => /* @__PURE__ */ (0, L.jsxs)("div", {
 				className: "row m-0 carousel-editor",
 				children: [/* @__PURE__ */ (0, L.jsxs)("div", {
 					className: "col-3 p-2 border-right",
@@ -18247,30 +18251,31 @@ function ZM({ enableCardOrientation: e = !1, enableImagePosition: t = !1, enable
 						variant: "primary",
 						iconBefore: fr,
 						onClick: () => {
-							i(ny(r.cards, e ? { orientation: "HORIZONTAL" } : {})), o(r.cards.length);
+							a(ny(i.cards, e ? { orientation: "HORIZONTAL" } : {})), s(i.cards.length);
 						},
 						children: "Add Card"
 					}), /* @__PURE__ */ (0, L.jsx)("div", {
 						className: "mt-4",
-						children: r.cards.map((e, t) => /* @__PURE__ */ (0, L.jsx)(XM, {
+						children: i.cards.map((e, t) => /* @__PURE__ */ (0, L.jsx)(XM, {
 							id: e.id,
 							cardName: e.name || `Card #${e.id}`,
 							index: t,
-							active: a === t,
-							canDelete: r.cards.length > 1,
-							onSelect: () => o(t),
+							active: o === t,
+							canDelete: i.cards.length > 1,
+							onSelect: () => s(t),
 							onDelete: () => {
-								s(t), o((e) => Math.min(e, r.cards.length - 2));
+								c(t), s((e) => Math.min(e, i.cards.length - 2));
 							}
 						}, e.id))
 					})]
 				}), /* @__PURE__ */ (0, L.jsx)("div", {
 					className: "col-9 p-4",
-					children: r.cards.length > 0 && /* @__PURE__ */ (0, L.jsx)(qb, {
-						cardIndex: a,
+					children: i.cards.length > 0 && /* @__PURE__ */ (0, L.jsx)(qb, {
+						cardIndex: o,
 						enableOrientation: e,
 						enableImagePosition: t,
-						enableImageSize: n
+						enableImageSize: n,
+						beforeTitle: r?.(o)
 					})
 				})]
 			})
@@ -18496,8 +18501,69 @@ function rN({ id: e, contentTab: t, settingsTab: n }) {
 		})
 	}) });
 }
+// src/card/card-carousel/studio-ui/EyebrowFields.tsx
+function iN({ cardIndex: e }) {
+	let { values: t, setFieldValue: n } = Sv(), r = `cards[${e}].eyebrow`, i = t.cards[e].eyebrow, a = (0, I.useId)(), o = i?.text ?? "", s = i?.icon ?? "", c = `${a}-icon-description`, l;
+	return s && (l = c), /* @__PURE__ */ (0, L.jsxs)("div", {
+		className: "mb-3",
+		children: [
+			/* @__PURE__ */ (0, L.jsxs)("div", {
+				className: "d-flex align-items-start",
+				children: [/* @__PURE__ */ (0, L.jsxs)(U.Group, {
+					className: "flex-grow-1 mr-2",
+					controlId: a,
+					children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Eyebrow text" }), /* @__PURE__ */ (0, L.jsx)(U.Control, {
+						value: o,
+						onChange: (e) => n(r, {
+							text: e.currentTarget.value,
+							icon: s
+						})
+					})]
+				}), /* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [
+					/* @__PURE__ */ (0, L.jsx)("span", {
+						className: "pgn__form-label d-block",
+						children: "Eyebrow icon"
+					}),
+					/* @__PURE__ */ (0, L.jsx)(Fb, {
+						currentIcon: s,
+						onIconSelected: (e) => n(r, {
+							text: o,
+							icon: e
+						}),
+						"aria-label": "Eyebrow icon",
+						"aria-describedby": l
+					}),
+					s && /* @__PURE__ */ (0, L.jsxs)("span", {
+						id: c,
+						className: "sr-only",
+						children: ["Selected icon: ", s.replaceAll("_", " ")]
+					})
+				] })]
+			}),
+			o && s && /* @__PURE__ */ (0, L.jsx)(A, {
+				variant: "link",
+				size: "sm",
+				className: "p-0 mr-3",
+				type: "button",
+				onClick: () => n(r, {
+					text: o,
+					icon: ""
+				}),
+				children: "Remove icon"
+			}),
+			(o || s) && /* @__PURE__ */ (0, L.jsx)(A, {
+				variant: "link",
+				size: "sm",
+				className: "p-0",
+				type: "button",
+				onClick: () => n(r, void 0),
+				children: "Remove eyebrow"
+			})
+		]
+	});
+}
 // src/card/card-carousel/studio-ui/StudioUI.tsx
-function iN({ initData: e }) {
+function aN({ initData: e }) {
 	let { runtime: t } = (0, I.useContext)(T), n = D("studio_save"), r = (0, I.useMemo)(() => e.cards.length ? e : {
 		...e,
 		cards: [ny([], { orientation: "HORIZONTAL" })]
@@ -18514,22 +18580,25 @@ function iN({ initData: e }) {
 		},
 		children: /* @__PURE__ */ (0, L.jsx)(rN, {
 			id: "card-carousel-studio-tabs",
-			contentTab: /* @__PURE__ */ (0, L.jsx)(ZM, { enableCardOrientation: !0 }),
+			contentTab: /* @__PURE__ */ (0, L.jsx)(ZM, {
+				enableCardOrientation: !0,
+				renderBeforeTitle: (e) => /* @__PURE__ */ (0, L.jsx)(iN, { cardIndex: e })
+			}),
 			settingsTab: /* @__PURE__ */ (0, L.jsx)(ry, {})
 		})
 	});
 }
 // src/card/card-carousel/studio-ui/StudioUI.css?inline
-var aN = ".icon-selector.dropdown-toggle:after{display:none}.icon-list-popup{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:292px;min-height:242px;max-height:300px;overflow:scroll}button:not(:disabled).icon-symbol{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:auto;color:var(--card-studio-icon-color,var(--pgn-color-gray-600));border:0}button:not(:disabled).icon-symbol:hover{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary))}button:not(:disabled).icon-symbol:focus{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary));border:0}.xblock-root .input-group .pgn__form-control-decorator-group{margin-right:0}.xblock-root .input-group .pgn__form-control-decorator-group .form-control{border-top-right-radius:0;border-bottom-right-radius:0}.pgn__modal-header.studio-header{padding:calc(var(--pgn-spacing-modal-inner-padding-base) / 2) var(--pgn-spacing-modal-header-padding-base-x);z-index:1}.studio-header-title{align-items:center;gap:var(--pgn-spacing-spacer-2,8px);display:flex}.studio-header-tabs-nav{flex-wrap:nowrap;padding-right:64px}.studio-header-tabs-nav .nav-link{appearance:none;font-family:inherit;font-size:inherit;line-height:inherit;cursor:pointer;background-color:#0000}.wrapper.xblock-iframe-content .xblock-v1-studio_view{display:flex}.xblock-root,.xblock-root .react-studio-block,.xblock-root .react-studio-block .container-fluid{height:100%}.react-studio-block{flex-grow:1}.react-studio-block *,.react-studio-block :before,.react-studio-block :after{box-sizing:border-box}.react-studio-block{margin-bottom:0!important}.xblock-actions{border-top:1px solid var(--pgn-color-gray-200);background:var(--pgn-color-white);z-index:1;justify-content:flex-end;gap:.5em;padding:.75em 1em;display:flex;position:sticky;bottom:0;box-shadow:0 -2px 6px #0000000d}.react-colorful{-webkit-user-select:none;user-select:none;cursor:default;flex-direction:column;width:200px;height:200px;display:flex;position:relative}.react-colorful__saturation{background-image:linear-gradient(#0000,#000),linear-gradient(90deg,#fff,#fff0);border-color:#0000 #0000 #000;border-bottom-style:solid;border-bottom-width:12px;border-radius:8px 8px 0 0;flex-grow:1;position:relative}.react-colorful__pointer-fill,.react-colorful__alpha-gradient{content:\"\";pointer-events:none;border-radius:inherit;position:absolute;inset:0}.react-colorful__alpha-gradient,.react-colorful__saturation{box-shadow:inset 0 0 0 1px #0000000d}.react-colorful__hue,.react-colorful__alpha{height:24px;position:relative}.react-colorful__hue{background:linear-gradient(90deg,red 0%,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,red 100%)}.react-colorful__last-control{border-radius:0 0 8px 8px}.react-colorful__interactive{border-radius:inherit;touch-action:none;outline:none;position:absolute;inset:0}.react-colorful__pointer{z-index:1;box-sizing:border-box;background-color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;position:absolute;transform:translate(-50%,-50%);box-shadow:0 2px 4px #0003}.react-colorful__interactive:focus .react-colorful__pointer{transform:translate(-50%,-50%)scale(1.1)}.react-colorful__alpha,.react-colorful__alpha-pointer{background-color:#fff;background-image:url(\"data:image/svg+xml,<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"16\\\" height=\\\"16\\\" fill-opacity=\\\".05\\\"><rect x=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/><rect y=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/></svg>\")}.react-colorful__saturation-pointer{z-index:3}.react-colorful__hue-pointer{z-index:2}.material-icons-outlined{text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;-moz-osx-font-smoothing:grayscale;font-feature-settings:\"liga\";direction:ltr;font-family:Material Icons Outlined;font-size:24px;font-style:normal;font-weight:400;line-height:1;display:inline-block}.card-studio{flex-direction:column;justify-content:space-between;min-height:635px;display:flex}.card-studio-tab-content{flex:auto;min-height:0}.card-studio-form{padding:var(--card-studio-padding,var(--pgn-spacing-spacer-3,16px))}.card-studio-field{margin-bottom:var(--card-studio-section-gap,var(--pgn-spacing-spacer-4,24px))}.card-studio-field--last{margin-bottom:0}", oN = (e, t, n) => {
+var oN = ".icon-selector.dropdown-toggle:after{display:none}.icon-list-popup{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:292px;min-height:242px;max-height:300px;overflow:scroll}button:not(:disabled).icon-symbol{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:auto;color:var(--card-studio-icon-color,var(--pgn-color-gray-600));border:0}button:not(:disabled).icon-symbol:hover{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary))}button:not(:disabled).icon-symbol:focus{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary));border:0}.xblock-root .input-group .pgn__form-control-decorator-group{margin-right:0}.xblock-root .input-group .pgn__form-control-decorator-group .form-control{border-top-right-radius:0;border-bottom-right-radius:0}.pgn__modal-header.studio-header{padding:calc(var(--pgn-spacing-modal-inner-padding-base) / 2) var(--pgn-spacing-modal-header-padding-base-x);z-index:1}.studio-header-title{align-items:center;gap:var(--pgn-spacing-spacer-2,8px);display:flex}.studio-header-tabs-nav{flex-wrap:nowrap;padding-right:64px}.studio-header-tabs-nav .nav-link{appearance:none;font-family:inherit;font-size:inherit;line-height:inherit;cursor:pointer;background-color:#0000}.wrapper.xblock-iframe-content .xblock-v1-studio_view{display:flex}.xblock-root,.xblock-root .react-studio-block,.xblock-root .react-studio-block .container-fluid{height:100%}.react-studio-block{flex-grow:1}.react-studio-block *,.react-studio-block :before,.react-studio-block :after{box-sizing:border-box}.react-studio-block{margin-bottom:0!important}.xblock-actions{border-top:1px solid var(--pgn-color-gray-200);background:var(--pgn-color-white);z-index:1;justify-content:flex-end;gap:.5em;padding:.75em 1em;display:flex;position:sticky;bottom:0;box-shadow:0 -2px 6px #0000000d}.react-colorful{-webkit-user-select:none;user-select:none;cursor:default;flex-direction:column;width:200px;height:200px;display:flex;position:relative}.react-colorful__saturation{background-image:linear-gradient(#0000,#000),linear-gradient(90deg,#fff,#fff0);border-color:#0000 #0000 #000;border-bottom-style:solid;border-bottom-width:12px;border-radius:8px 8px 0 0;flex-grow:1;position:relative}.react-colorful__pointer-fill,.react-colorful__alpha-gradient{content:\"\";pointer-events:none;border-radius:inherit;position:absolute;inset:0}.react-colorful__alpha-gradient,.react-colorful__saturation{box-shadow:inset 0 0 0 1px #0000000d}.react-colorful__hue,.react-colorful__alpha{height:24px;position:relative}.react-colorful__hue{background:linear-gradient(90deg,red 0%,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,red 100%)}.react-colorful__last-control{border-radius:0 0 8px 8px}.react-colorful__interactive{border-radius:inherit;touch-action:none;outline:none;position:absolute;inset:0}.react-colorful__pointer{z-index:1;box-sizing:border-box;background-color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;position:absolute;transform:translate(-50%,-50%);box-shadow:0 2px 4px #0003}.react-colorful__interactive:focus .react-colorful__pointer{transform:translate(-50%,-50%)scale(1.1)}.react-colorful__alpha,.react-colorful__alpha-pointer{background-color:#fff;background-image:url(\"data:image/svg+xml,<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"16\\\" height=\\\"16\\\" fill-opacity=\\\".05\\\"><rect x=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/><rect y=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/></svg>\")}.react-colorful__saturation-pointer{z-index:3}.react-colorful__hue-pointer{z-index:2}.material-icons-outlined{text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;-moz-osx-font-smoothing:grayscale;font-feature-settings:\"liga\";direction:ltr;font-family:Material Icons Outlined;font-size:24px;font-style:normal;font-weight:400;line-height:1;display:inline-block}.card-studio{flex-direction:column;justify-content:space-between;min-height:635px;display:flex}.card-studio-tab-content{flex:auto;min-height:0}.card-studio-form{padding:var(--card-studio-padding,var(--pgn-spacing-spacer-3,16px))}.card-studio-field{margin-bottom:var(--card-studio-section-gap,var(--pgn-spacing-spacer-4,24px))}.card-studio-field--last{margin-bottom:0}", sN = (e, t, n) => {
 	let r = ge(e).parentElement?.parentElement;
 	r && (r.style.minHeight = "635px", r.style.maxHeight = "calc(100vh - 51px)", r.style.overflowY = "scroll"), p({
 		runtime: t,
 		element: e,
 		config: n.config,
-		styles: aN
+		styles: oN
 	})(/* @__PURE__ */ (0, L.jsx)(Vf.Provider, {
 		value: n.config,
-		children: /* @__PURE__ */ (0, L.jsx)(iN, { initData: n.data })
+		children: /* @__PURE__ */ (0, L.jsx)(aN, { initData: n.data })
 	}));
 };
-export { oN as renderBlock };
+export { sN as renderBlock };

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC } from 'react';
+import { useEffect, useState, type FC, type ReactNode } from 'react';
 import Button from '@openedx/paragon/dist/Button';
 import Form from '@openedx/paragon/dist/Form';
 import Stack from '@openedx/paragon/dist/Stack';
@@ -24,6 +24,7 @@ interface CardEditorProps {
   enableOrientation?: boolean;
   enableImagePosition?: boolean;
   enableImageSize?: boolean;
+  beforeTitle?: ReactNode;
 }
 
 function blankContent(ct: CardType): CardData['secondaryContent'] {
@@ -76,10 +77,12 @@ function SecondaryContentForm({
   cardIndex,
   enableImagePosition,
   enableImageSize,
+  beforeTitle,
 }: {
   cardIndex: number;
   enableImagePosition: boolean;
   enableImageSize: boolean;
+  beforeTitle?: ReactNode;
 }) {
   const { values, handleChange, handleBlur, setFieldValue } =
     useFormikContext<FormDataPartial>();
@@ -97,6 +100,7 @@ function SecondaryContentForm({
   return (
     <div className="row mt-5">
       <div className={ActiveForm ? 'col border-right' : 'col'}>
+        {beforeTitle}
         <Form.Group>
           <Form.Label>Title</Form.Label>
           <Form.Control
@@ -184,6 +188,7 @@ export default function CardEditor({
   enableOrientation = false,
   enableImagePosition = false,
   enableImageSize = false,
+  beforeTitle,
 }: CardEditorProps) {
   const { values, setFieldValue, handleChange, handleBlur } =
     useFormikContext<FormDataPartial>();
@@ -199,6 +204,18 @@ export default function CardEditor({
       blankContent(e.currentTarget.value as CardType),
     );
   };
+
+  let supportingContent: ReactNode = beforeTitle;
+  if (card.secondaryContent?.kind) {
+    supportingContent = (
+      <SecondaryContentForm
+        cardIndex={cardIndex}
+        enableImagePosition={enableImagePosition}
+        enableImageSize={enableImageSize}
+        beforeTitle={beforeTitle}
+      />
+    );
+  }
 
   return (
     <div>
@@ -275,13 +292,7 @@ export default function CardEditor({
           <option value="TEXT_ONLY">Text Only</option>
         </Form.Control>
       </Form.Group>
-      {card.secondaryContent?.kind && (
-        <SecondaryContentForm
-          cardIndex={cardIndex}
-          enableImagePosition={enableImagePosition}
-          enableImageSize={enableImageSize}
-        />
-      )}
+      {supportingContent}
     </div>
   );
 }
