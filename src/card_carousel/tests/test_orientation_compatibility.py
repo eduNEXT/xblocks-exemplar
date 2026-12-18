@@ -154,7 +154,7 @@ def test_old_save_removes_legacy_default_and_persists_card_overrides():
         {"cards": [None]},
         {"cards": [card(eyebrow={"text": "Scenario", "icon": ""})]},
         {"cards": [card(eyebrow={"text": "  ", "icon": "help"})]},
-        {"cards": [card(eyebrow={"text": "Scenario", "icon": "not_a_material_icon"})]},
+        {"cards": [card(eyebrow={"text": "Scenario", "icon": "not an icon name"})]},
     ],
 )
 def test_invalid_save_does_not_write_fields(payload):

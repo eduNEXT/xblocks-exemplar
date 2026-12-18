@@ -7,8 +7,6 @@ These need to be in sync with the frontend types. Update the corresponding
 types in the `frontend/src/card/card-crousel/types.ts` file, when making changes here.
 """
 
-import json
-from importlib.resources import files
 from typing import Annotated, Any, Literal
 
 from pydantic import (
@@ -21,15 +19,6 @@ from pydantic import (
     model_validator,
 )
 from exemplar_common.card_types import CardData, Orientation
-
-
-MATERIAL_ICONS = frozenset(
-    json.loads(
-        files("exemplar_common")
-        .joinpath("material_icons.json")
-        .read_text(encoding="utf-8")
-    )
-)
 
 
 def normalize_image_position(value: Any) -> Any:
@@ -60,14 +49,7 @@ class Eyebrow(BaseModel):
     """The optional label shown above a Carousel card's title."""
 
     text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
-    icon: str
-
-    @field_validator("icon")
-    @classmethod
-    def validate_icon(cls, icon: str) -> str:
-        if icon not in MATERIAL_ICONS:
-            raise ValueError("Choose an eyebrow icon from the icon catalog.")
-        return icon
+    icon: Annotated[str, StringConstraints(pattern=r"^[a-z0-9_]+$")]
 
 
 class CarouselCardData(CardData):
