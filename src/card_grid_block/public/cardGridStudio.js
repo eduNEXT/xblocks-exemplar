@@ -13955,22 +13955,18 @@ var nS = function(e, t, n) {
 cS.defaultProps = { validateOnChange: !0 };
 var lS = /*#__PURE__*/ tS(cS);
 // src/card/common/studio-ui/ModalFooter.tsx
-function uS({ showingEditor: e, saveError: t, onContinue: n }) {
-	let { runtime: r } = (0, N.useContext)(y);
-	return /* @__PURE__ */ (0, I.jsxs)(Mf.Footer, {
-		className: "border-top flex-wrap",
+function uS({ showingEditor: e, onContinue: t }) {
+	let { runtime: n } = (0, N.useContext)(y);
+	return /* @__PURE__ */ (0, I.jsx)(Mf.Footer, {
+		className: "border-top",
 		style: { zIndex: "3" },
-		children: [t && /* @__PURE__ */ (0, I.jsx)("div", {
-			className: "w-100 mb-2 text-danger",
-			role: "alert",
-			children: t
-		}), /* @__PURE__ */ (0, I.jsxs)(k, {
+		children: /* @__PURE__ */ (0, I.jsxs)(k, {
 			direction: "horizontal",
 			gap: 4,
 			children: [/* @__PURE__ */ (0, I.jsx)(T, {
 				variant: "light",
 				className: "action-button",
-				onClick: () => r.notify("cancel", {}),
+				onClick: () => n.notify("cancel", {}),
 				type: "button",
 				children: "Cancel"
 			}), e ? /* @__PURE__ */ (0, I.jsx)(T, {
@@ -13982,10 +13978,10 @@ function uS({ showingEditor: e, saveError: t, onContinue: n }) {
 				type: "button",
 				variant: "primary",
 				className: "save-button",
-				onClick: n,
+				onClick: t,
 				children: "Continue"
 			})]
-		})]
+		})
 	});
 }
 // src/shared/components/JsonImporter.tsx
@@ -14136,21 +14132,21 @@ var mS = [
 	}
 ];
 // src/card/common/studio-ui/StudioForm.tsx
-function hS({ id: e, contentTab: t, settingsTab: n, saveError: r }) {
-	let i = mS[0].key, [a, o] = (0, N.useState)(i), { values: s, setFieldValue: c } = Ax(), l = !!Xh()?.enable_json_editing, u = l ? mS : mS.filter((e) => e.key !== "json");
+function hS({ id: e, contentTab: t, settingsTab: n }) {
+	let r = mS[0].key, [i, a] = (0, N.useState)(r), { values: o, setFieldValue: s } = Ax(), c = !!Xh()?.enable_json_editing, l = c ? mS : mS.filter((e) => e.key !== "json");
 	return /* @__PURE__ */ (0, I.jsx)(eS, { children: /* @__PURE__ */ (0, I.jsx)(ro, {
 		id: e,
-		activeKey: a,
-		onSelect: (e) => o(e || i),
+		activeKey: i,
+		onSelect: (e) => a(e || r),
 		transition: !1,
 		children: /* @__PURE__ */ (0, I.jsxs)("div", {
 			className: "studio-ui card-studio",
 			children: [
 				/* @__PURE__ */ (0, I.jsx)(pS, {
-					activeTab: a,
-					title: s.displayName,
-					onTitleChange: (e) => c("displayName", e),
-					tabs: u
+					activeTab: i,
+					title: o.displayName,
+					onTitleChange: (e) => s("displayName", e),
+					tabs: l
 				}),
 				/* @__PURE__ */ (0, I.jsx)(Mf.Body, { children: /* @__PURE__ */ (0, I.jsxs)(ao, {
 					className: "card-studio-tab-content",
@@ -14163,16 +14159,15 @@ function hS({ id: e, contentTab: t, settingsTab: n, saveError: r }) {
 							eventKey: "settings",
 							children: n
 						}),
-						l && /* @__PURE__ */ (0, I.jsx)(lo, {
+						c && /* @__PURE__ */ (0, I.jsx)(lo, {
 							eventKey: "json",
-							children: /* @__PURE__ */ (0, I.jsx)(fS, { liveData: s })
+							children: /* @__PURE__ */ (0, I.jsx)(fS, { liveData: o })
 						})
 					]
 				}) }),
 				/* @__PURE__ */ (0, I.jsx)(uS, {
 					showingEditor: !0,
-					onContinue: () => {},
-					saveError: r
+					onContinue: () => {}
 				})
 			]
 		})

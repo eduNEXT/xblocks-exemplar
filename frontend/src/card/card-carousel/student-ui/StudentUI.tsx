@@ -38,27 +38,38 @@ function StudentUI({
             columnSizes={columnSizes}
             CardCarouselControls={CarouselNavigation}
           >
-            {cards.map((card, index) => (
-              <ComplexCard
-                key={index}
-                orientation={card.orientation}
-                data={card}
-                imagePosition={imagePosition}
-                beforeTitle={
-                  card.eyebrow && (
-                    <span className="card-carousel-eyebrow">
-                      <span
-                        className="material-icons-outlined"
-                        aria-hidden="true"
-                      >
-                        {card.eyebrow.icon}
+            {cards.map((card, index) => {
+              const eyebrow = card.eyebrow;
+              return (
+                <ComplexCard
+                  key={index}
+                  orientation={card.orientation}
+                  data={card}
+                  imagePosition={imagePosition}
+                  beforeTitle={
+                    eyebrow && (eyebrow.text || eyebrow.icon) ? (
+                      <span className="card-carousel-eyebrow">
+                        {eyebrow.icon && (
+                          <span
+                            className="material-icons-outlined"
+                            aria-hidden={eyebrow.text ? true : undefined}
+                            role={eyebrow.text ? undefined : 'img'}
+                            aria-label={
+                              eyebrow.text
+                                ? undefined
+                                : eyebrow.icon.replaceAll('_', ' ')
+                            }
+                          >
+                            {eyebrow.icon}
+                          </span>
+                        )}
+                        {eyebrow.text && <span>{eyebrow.text}</span>}
                       </span>
-                      <span>{card.eyebrow.text}</span>
-                    </span>
-                  )
-                }
-              />
-            ))}
+                    ) : undefined
+                  }
+                />
+              );
+            })}
           </CardCarousel>
         </CarouselCardCountContext.Provider>
       </div>

@@ -338,11 +338,11 @@ describe('Studio UI', () => {
   });
 
   it.each([
-    { text: 'Scenario', icon: '', error: 'Choose an eyebrow icon.' },
-    { text: '', icon: 'book', error: 'Enter eyebrow text.' },
+    { text: 'Scenario', icon: '' },
+    { text: '', icon: 'book' },
   ])(
-    'blocks saving when the eyebrow is incomplete ($error)',
-    async ({ text, icon, error }) => {
+    'saves an eyebrow with text $text and icon $icon',
+    async ({ text, icon }) => {
       const user = userEvent.setup();
       renderWithConfig(
         <StudioUI
@@ -362,14 +362,16 @@ describe('Studio UI', () => {
         />,
       );
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      await user.click(screen.getByRole('button', { name: 'Save' }));
 
-      expect(screen.getByText(error)).toBeVisible();
-      const footer = saveButton.closest('.pgn__modal-footer');
-      expect(footer).toContainElement(screen.getByRole('alert'));
-      expect(screen.getByRole('alert')).toHaveTextContent('Hiring panel');
-      expect(saveStudioBlock).not.toHaveBeenCalled();
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+      expect(saveStudioBlock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            cards: [expect.objectContaining({ eyebrow: { text, icon } })],
+          }),
+        }),
+      );
     },
   );
 
@@ -414,6 +416,11 @@ describe('Studio UI', () => {
       }),
     );
 
+    await user.click(screen.getByRole('button', { name: 'Remove icon' }));
+    expect(textInput).toHaveValue('Scenario');
+    expect(
+      screen.getByRole('button', { name: 'Eyebrow icon' }),
+    ).not.toHaveAccessibleDescription();
     await user.click(screen.getByRole('button', { name: 'Remove eyebrow' }));
     expect(textInput).toHaveValue('');
     await user.click(screen.getByRole('button', { name: 'Save' }));

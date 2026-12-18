@@ -11,7 +11,7 @@ import IconPicker from '@/shared/components/IconPicker';
 
 interface IconSelectorProps extends Pick<
   React.AriaAttributes,
-  'aria-label' | 'aria-describedby' | 'aria-invalid'
+  'aria-label' | 'aria-describedby'
 > {
   currentIcon: string;
   onIconSelected: (icon: string) => void;

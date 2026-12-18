@@ -48,8 +48,10 @@ def normalize_card_orientation(data: Any, fallback: Any = None) -> Any:
 class Eyebrow(BaseModel):
     """The optional label shown above a Carousel card's title."""
 
-    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
-    icon: Annotated[str, StringConstraints(pattern=r"^[a-z0-9_]+$")]
+    text: Annotated[str, StringConstraints(strip_whitespace=True)] = ""
+    icon: Annotated[
+        str, StringConstraints(strip_whitespace=True, pattern=r"^[a-z0-9_]*$")
+    ] = ""
 
 
 class CarouselCardData(CardData):

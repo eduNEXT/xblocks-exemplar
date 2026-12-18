@@ -152,8 +152,6 @@ def test_old_save_removes_legacy_default_and_persists_card_overrides():
         {"cards": [card(orientation="")]},
         {"cards": [card(orientation="DIAGONAL")]},
         {"cards": [None]},
-        {"cards": [card(eyebrow={"text": "Scenario", "icon": ""})]},
-        {"cards": [card(eyebrow={"text": "  ", "icon": "help"})]},
         {"cards": [card(eyebrow={"text": "Scenario", "icon": "not an icon name"})]},
     ],
 )
@@ -266,6 +264,22 @@ def test_eyebrow_round_trips_through_save_and_view(view):
     cards = fragment.json_init_args["data"]["cards"]
     assert cards[0]["eyebrow"] == {"text": "Scenario", "icon": "theater_comedy"}
     assert "eyebrow" not in cards[1]
+
+
+@pytest.mark.parametrize(
+    ("eyebrow", "expected"),
+    [
+        ({"text": "Scenario"}, {"text": "Scenario", "icon": ""}),
+        ({"text": "  ", "icon": "help"}, {"text": "", "icon": "help"}),
+    ],
+)
+def test_eyebrow_accepts_either_field(eyebrow, expected):
+    instance = block()
+    response = save(
+        instance, {"displayName": "Carousel", "cards": [card(eyebrow=eyebrow)]}
+    )
+    assert response.status_int == 200
+    assert instance.cards[0]["eyebrow"] == expected
 
 
 def test_blank_eyebrow_is_omitted_on_save():

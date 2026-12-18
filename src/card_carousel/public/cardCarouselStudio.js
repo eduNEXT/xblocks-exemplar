@@ -18257,22 +18257,18 @@ function ZM({ enableCardOrientation: e = !1, enableImagePosition: t = !1, render
 	});
 }
 // src/card/common/studio-ui/ModalFooter.tsx
-function QM({ showingEditor: e, saveError: t, onContinue: n }) {
-	let { runtime: r } = (0, I.useContext)(T);
-	return /* @__PURE__ */ (0, L.jsxs)(Sl.Footer, {
-		className: "border-top flex-wrap",
+function QM({ showingEditor: e, onContinue: t }) {
+	let { runtime: n } = (0, I.useContext)(T);
+	return /* @__PURE__ */ (0, L.jsx)(Sl.Footer, {
+		className: "border-top",
 		style: { zIndex: "3" },
-		children: [t && /* @__PURE__ */ (0, L.jsx)("div", {
-			className: "w-100 mb-2 text-danger",
-			role: "alert",
-			children: t
-		}), /* @__PURE__ */ (0, L.jsxs)(xe, {
+		children: /* @__PURE__ */ (0, L.jsxs)(xe, {
 			direction: "horizontal",
 			gap: 4,
 			children: [/* @__PURE__ */ (0, L.jsx)(A, {
 				variant: "light",
 				className: "action-button",
-				onClick: () => r.notify("cancel", {}),
+				onClick: () => n.notify("cancel", {}),
 				type: "button",
 				children: "Cancel"
 			}), e ? /* @__PURE__ */ (0, L.jsx)(A, {
@@ -18284,10 +18280,10 @@ function QM({ showingEditor: e, saveError: t, onContinue: n }) {
 				type: "button",
 				variant: "primary",
 				className: "save-button",
-				onClick: n,
+				onClick: t,
 				children: "Continue"
 			})]
-		})]
+		})
 	});
 }
 // src/shared/components/JsonImporter.tsx
@@ -18438,21 +18434,21 @@ var nN = [
 	}
 ];
 // src/card/common/studio-ui/StudioForm.tsx
-function rN({ id: e, contentTab: t, settingsTab: n, saveError: r }) {
-	let i = nN[0].key, [a, o] = (0, I.useState)(i), { values: s, setFieldValue: c } = Sv(), l = !!Hf()?.enable_json_editing, u = l ? nN : nN.filter((e) => e.key !== "json");
+function rN({ id: e, contentTab: t, settingsTab: n }) {
+	let r = nN[0].key, [i, a] = (0, I.useState)(r), { values: o, setFieldValue: s } = Sv(), c = !!Hf()?.enable_json_editing, l = c ? nN : nN.filter((e) => e.key !== "json");
 	return /* @__PURE__ */ (0, L.jsx)(Kv, { children: /* @__PURE__ */ (0, L.jsx)(er, {
 		id: e,
-		activeKey: a,
-		onSelect: (e) => o(e || i),
+		activeKey: i,
+		onSelect: (e) => a(e || r),
 		transition: !1,
 		children: /* @__PURE__ */ (0, L.jsxs)("div", {
 			className: "studio-ui card-studio",
 			children: [
 				/* @__PURE__ */ (0, L.jsx)(tN, {
-					activeTab: a,
-					title: s.displayName,
-					onTitleChange: (e) => c("displayName", e),
-					tabs: u
+					activeTab: i,
+					title: o.displayName,
+					onTitleChange: (e) => s("displayName", e),
+					tabs: l
 				}),
 				/* @__PURE__ */ (0, L.jsx)(Sl.Body, { children: /* @__PURE__ */ (0, L.jsxs)(nr, {
 					className: "card-studio-tab-content",
@@ -18465,16 +18461,15 @@ function rN({ id: e, contentTab: t, settingsTab: n, saveError: r }) {
 							eventKey: "settings",
 							children: n
 						}),
-						l && /* @__PURE__ */ (0, L.jsx)(or, {
+						c && /* @__PURE__ */ (0, L.jsx)(or, {
 							eventKey: "json",
-							children: /* @__PURE__ */ (0, L.jsx)(eN, { liveData: s })
+							children: /* @__PURE__ */ (0, L.jsx)(eN, { liveData: o })
 						})
 					]
 				}) }),
 				/* @__PURE__ */ (0, L.jsx)(QM, {
 					showingEditor: !0,
-					onContinue: () => {},
-					saveError: r
+					onContinue: () => {}
 				})
 			]
 		})
@@ -18482,81 +18477,73 @@ function rN({ id: e, contentTab: t, settingsTab: n, saveError: r }) {
 }
 // src/card/card-carousel/studio-ui/EyebrowFields.tsx
 function iN({ cardIndex: e }) {
-	let { values: t, errors: n, submitCount: r, setFieldValue: i } = Sv(), a = `cards[${e}].eyebrow`, o = t.cards[e].eyebrow, s = (0, I.useId)(), c = o?.text ?? "", l = o?.icon ?? "", u = r ? n.cards?.[e] : void 0, d = typeof u == "object" ? u.eyebrow : void 0, f = l ? d : void 0, p = l ? void 0 : d, m = `${s}-icon-description`;
+	let { values: t, setFieldValue: n } = Sv(), r = `cards[${e}].eyebrow`, i = t.cards[e].eyebrow, a = (0, I.useId)(), o = i?.text ?? "", s = i?.icon ?? "", c = `${a}-icon-description`;
 	return /* @__PURE__ */ (0, L.jsxs)("div", {
 		className: "mb-3",
-		children: [/* @__PURE__ */ (0, L.jsxs)("div", {
-			className: "d-flex align-items-start",
-			children: [/* @__PURE__ */ (0, L.jsxs)(U.Group, {
-				className: "flex-grow-1 mr-2",
-				controlId: s,
-				children: [
-					/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Eyebrow text" }),
-					/* @__PURE__ */ (0, L.jsx)(U.Control, {
-						value: c,
-						isInvalid: !!f,
-						onChange: (e) => i(a, {
+		children: [
+			/* @__PURE__ */ (0, L.jsxs)("div", {
+				className: "d-flex align-items-start",
+				children: [/* @__PURE__ */ (0, L.jsxs)(U.Group, {
+					className: "flex-grow-1 mr-2",
+					controlId: a,
+					children: [/* @__PURE__ */ (0, L.jsx)(U.Label, { children: "Eyebrow text" }), /* @__PURE__ */ (0, L.jsx)(U.Control, {
+						value: o,
+						onChange: (e) => n(r, {
 							text: e.currentTarget.value,
-							icon: l
+							icon: s
 						})
+					})]
+				}), /* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [
+					/* @__PURE__ */ (0, L.jsx)("span", {
+						className: "pgn__form-label d-block",
+						children: "Eyebrow icon"
 					}),
-					f && /* @__PURE__ */ (0, L.jsx)(U.Control.Feedback, {
-						type: "invalid",
-						children: f
+					/* @__PURE__ */ (0, L.jsx)(Fb, {
+						currentIcon: s,
+						onIconSelected: (e) => n(r, {
+							text: o,
+							icon: e
+						}),
+						"aria-label": "Eyebrow icon",
+						"aria-describedby": s ? c : void 0
+					}),
+					s && /* @__PURE__ */ (0, L.jsxs)("span", {
+						id: c,
+						className: "sr-only",
+						children: ["Selected icon: ", s.replaceAll("_", " ")]
 					})
-				]
-			}), /* @__PURE__ */ (0, L.jsxs)(U.Group, { children: [
-				/* @__PURE__ */ (0, L.jsx)("span", {
-					className: "pgn__form-label d-block",
-					children: "Eyebrow icon"
+				] })]
+			}),
+			o && s && /* @__PURE__ */ (0, L.jsx)(A, {
+				variant: "link",
+				size: "sm",
+				className: "p-0 mr-3",
+				type: "button",
+				onClick: () => n(r, {
+					text: o,
+					icon: ""
 				}),
-				/* @__PURE__ */ (0, L.jsx)(Fb, {
-					currentIcon: l,
-					onIconSelected: (e) => i(a, {
-						text: c,
-						icon: e
-					}),
-					"aria-label": "Eyebrow icon",
-					"aria-invalid": p ? !0 : void 0,
-					"aria-describedby": p || l ? m : void 0
-				}),
-				p && /* @__PURE__ */ (0, L.jsx)(U.Text, {
-					id: m,
-					className: "text-danger",
-					children: p
-				}),
-				l && /* @__PURE__ */ (0, L.jsxs)("span", {
-					id: m,
-					className: "sr-only",
-					children: ["Selected icon: ", l.replaceAll("_", " ")]
-				})
-			] })]
-		}), (c || l) && /* @__PURE__ */ (0, L.jsx)(A, {
-			variant: "link",
-			size: "sm",
-			className: "p-0",
-			type: "button",
-			onClick: () => i(a, void 0),
-			children: "Remove eyebrow"
-		})]
+				children: "Remove icon"
+			}),
+			(o || s) && /* @__PURE__ */ (0, L.jsx)(A, {
+				variant: "link",
+				size: "sm",
+				className: "p-0",
+				type: "button",
+				onClick: () => n(r, void 0),
+				children: "Remove eyebrow"
+			})
+		]
 	});
 }
 // src/card/card-carousel/studio-ui/StudioUI.tsx
-function aN({ cards: e }) {
-	let t = [];
-	return e.forEach(({ eyebrow: e }, n) => {
-		let r = !!e?.text.trim(), i = !!e?.icon;
-		r && !i && (t[n] = { eyebrow: "Choose an eyebrow icon." }), i && !r && (t[n] = { eyebrow: "Enter eyebrow text." });
-	}), t.length ? { cards: t } : {};
-}
-function oN({ initData: e }) {
+function aN({ initData: e }) {
 	let { runtime: t } = (0, I.useContext)(T), n = D("studio_save"), r = (0, I.useMemo)(() => e.cards.length ? e : {
 		...e,
 		cards: [ny([], { orientation: "HORIZONTAL" })]
 	}, [e]);
 	return /* @__PURE__ */ (0, L.jsx)(Lv, {
 		initialValues: r,
-		validate: aN,
 		onSubmit: (e) => {
 			f({
 				saveUrl: n,
@@ -18565,31 +18552,27 @@ function oN({ initData: e }) {
 				errorMessage: "Failed to save the card carousel."
 			});
 		},
-		children: ({ values: e, errors: t, submitCount: n }) => {
-			let r = e.cards.flatMap(({ name: e, id: n }, r) => t.cards?.[r] ? [e || `Card #${n}`] : []), i = n > 0 && r.length > 0 ? `Complete the eyebrow text and icon under Content for: ${r.join(", ")}.` : void 0;
-			return /* @__PURE__ */ (0, L.jsx)(rN, {
-				id: "card-carousel-studio-tabs",
-				contentTab: /* @__PURE__ */ (0, L.jsx)(ZM, {
-					enableCardOrientation: !0,
-					renderBeforeTitle: (e) => /* @__PURE__ */ (0, L.jsx)(iN, { cardIndex: e })
-				}),
-				settingsTab: /* @__PURE__ */ (0, L.jsx)(ry, {}),
-				saveError: i
-			});
-		}
+		children: /* @__PURE__ */ (0, L.jsx)(rN, {
+			id: "card-carousel-studio-tabs",
+			contentTab: /* @__PURE__ */ (0, L.jsx)(ZM, {
+				enableCardOrientation: !0,
+				renderBeforeTitle: (e) => /* @__PURE__ */ (0, L.jsx)(iN, { cardIndex: e })
+			}),
+			settingsTab: /* @__PURE__ */ (0, L.jsx)(ry, {})
+		})
 	});
 }
 // src/card/card-carousel/studio-ui/StudioUI.css?inline
-var sN = ".icon-selector.dropdown-toggle:after{display:none}.icon-list-popup{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:292px;min-height:242px;max-height:300px;overflow:scroll}button:not(:disabled).icon-symbol{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:auto;color:var(--card-studio-icon-color,var(--pgn-color-gray-600));border:0}button:not(:disabled).icon-symbol:hover{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary))}button:not(:disabled).icon-symbol:focus{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary));border:0}.xblock-root .input-group .pgn__form-control-decorator-group{margin-right:0}.xblock-root .input-group .pgn__form-control-decorator-group .form-control{border-top-right-radius:0;border-bottom-right-radius:0}.pgn__modal-header.studio-header{padding:calc(var(--pgn-spacing-modal-inner-padding-base) / 2) var(--pgn-spacing-modal-header-padding-base-x);z-index:1}.studio-header-title{align-items:center;gap:var(--pgn-spacing-spacer-2,8px);display:flex}.studio-header-tabs-nav{flex-wrap:nowrap;padding-right:64px}.studio-header-tabs-nav .nav-link{appearance:none;font-family:inherit;font-size:inherit;line-height:inherit;cursor:pointer;background-color:#0000}.wrapper.xblock-iframe-content .xblock-v1-studio_view{display:flex}.xblock-root,.xblock-root .react-studio-block,.xblock-root .react-studio-block .container-fluid{height:100%}.react-studio-block{flex-grow:1}.react-studio-block *,.react-studio-block :before,.react-studio-block :after{box-sizing:border-box}.react-studio-block{margin-bottom:0!important}.xblock-actions{border-top:1px solid var(--pgn-color-gray-200);background:var(--pgn-color-white);z-index:1;justify-content:flex-end;gap:.5em;padding:.75em 1em;display:flex;position:sticky;bottom:0;box-shadow:0 -2px 6px #0000000d}.react-colorful{-webkit-user-select:none;user-select:none;cursor:default;flex-direction:column;width:200px;height:200px;display:flex;position:relative}.react-colorful__saturation{background-image:linear-gradient(#0000,#000),linear-gradient(90deg,#fff,#fff0);border-color:#0000 #0000 #000;border-bottom-style:solid;border-bottom-width:12px;border-radius:8px 8px 0 0;flex-grow:1;position:relative}.react-colorful__pointer-fill,.react-colorful__alpha-gradient{content:\"\";pointer-events:none;border-radius:inherit;position:absolute;inset:0}.react-colorful__alpha-gradient,.react-colorful__saturation{box-shadow:inset 0 0 0 1px #0000000d}.react-colorful__hue,.react-colorful__alpha{height:24px;position:relative}.react-colorful__hue{background:linear-gradient(90deg,red 0%,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,red 100%)}.react-colorful__last-control{border-radius:0 0 8px 8px}.react-colorful__interactive{border-radius:inherit;touch-action:none;outline:none;position:absolute;inset:0}.react-colorful__pointer{z-index:1;box-sizing:border-box;background-color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;position:absolute;transform:translate(-50%,-50%);box-shadow:0 2px 4px #0003}.react-colorful__interactive:focus .react-colorful__pointer{transform:translate(-50%,-50%)scale(1.1)}.react-colorful__alpha,.react-colorful__alpha-pointer{background-color:#fff;background-image:url(\"data:image/svg+xml,<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"16\\\" height=\\\"16\\\" fill-opacity=\\\".05\\\"><rect x=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/><rect y=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/></svg>\")}.react-colorful__saturation-pointer{z-index:3}.react-colorful__hue-pointer{z-index:2}.material-icons-outlined{text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;-moz-osx-font-smoothing:grayscale;font-feature-settings:\"liga\";direction:ltr;font-family:Material Icons Outlined;font-size:24px;font-style:normal;font-weight:400;line-height:1;display:inline-block}.card-studio{flex-direction:column;justify-content:space-between;min-height:635px;display:flex}.card-studio-tab-content{flex:auto;min-height:0}.card-studio-form{padding:var(--card-studio-padding,var(--pgn-spacing-spacer-3,16px))}.card-studio-field{margin-bottom:var(--card-studio-section-gap,var(--pgn-spacing-spacer-4,24px))}.card-studio-field--last{margin-bottom:0}", cN = (e, t, n) => {
+var oN = ".icon-selector.dropdown-toggle:after{display:none}.icon-list-popup{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:292px;min-height:242px;max-height:300px;overflow:scroll}button:not(:disabled).icon-symbol{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:auto;color:var(--card-studio-icon-color,var(--pgn-color-gray-600));border:0}button:not(:disabled).icon-symbol:hover{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary))}button:not(:disabled).icon-symbol:focus{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary));border:0}.xblock-root .input-group .pgn__form-control-decorator-group{margin-right:0}.xblock-root .input-group .pgn__form-control-decorator-group .form-control{border-top-right-radius:0;border-bottom-right-radius:0}.pgn__modal-header.studio-header{padding:calc(var(--pgn-spacing-modal-inner-padding-base) / 2) var(--pgn-spacing-modal-header-padding-base-x);z-index:1}.studio-header-title{align-items:center;gap:var(--pgn-spacing-spacer-2,8px);display:flex}.studio-header-tabs-nav{flex-wrap:nowrap;padding-right:64px}.studio-header-tabs-nav .nav-link{appearance:none;font-family:inherit;font-size:inherit;line-height:inherit;cursor:pointer;background-color:#0000}.wrapper.xblock-iframe-content .xblock-v1-studio_view{display:flex}.xblock-root,.xblock-root .react-studio-block,.xblock-root .react-studio-block .container-fluid{height:100%}.react-studio-block{flex-grow:1}.react-studio-block *,.react-studio-block :before,.react-studio-block :after{box-sizing:border-box}.react-studio-block{margin-bottom:0!important}.xblock-actions{border-top:1px solid var(--pgn-color-gray-200);background:var(--pgn-color-white);z-index:1;justify-content:flex-end;gap:.5em;padding:.75em 1em;display:flex;position:sticky;bottom:0;box-shadow:0 -2px 6px #0000000d}.react-colorful{-webkit-user-select:none;user-select:none;cursor:default;flex-direction:column;width:200px;height:200px;display:flex;position:relative}.react-colorful__saturation{background-image:linear-gradient(#0000,#000),linear-gradient(90deg,#fff,#fff0);border-color:#0000 #0000 #000;border-bottom-style:solid;border-bottom-width:12px;border-radius:8px 8px 0 0;flex-grow:1;position:relative}.react-colorful__pointer-fill,.react-colorful__alpha-gradient{content:\"\";pointer-events:none;border-radius:inherit;position:absolute;inset:0}.react-colorful__alpha-gradient,.react-colorful__saturation{box-shadow:inset 0 0 0 1px #0000000d}.react-colorful__hue,.react-colorful__alpha{height:24px;position:relative}.react-colorful__hue{background:linear-gradient(90deg,red 0%,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,red 100%)}.react-colorful__last-control{border-radius:0 0 8px 8px}.react-colorful__interactive{border-radius:inherit;touch-action:none;outline:none;position:absolute;inset:0}.react-colorful__pointer{z-index:1;box-sizing:border-box;background-color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;position:absolute;transform:translate(-50%,-50%);box-shadow:0 2px 4px #0003}.react-colorful__interactive:focus .react-colorful__pointer{transform:translate(-50%,-50%)scale(1.1)}.react-colorful__alpha,.react-colorful__alpha-pointer{background-color:#fff;background-image:url(\"data:image/svg+xml,<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"16\\\" height=\\\"16\\\" fill-opacity=\\\".05\\\"><rect x=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/><rect y=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/></svg>\")}.react-colorful__saturation-pointer{z-index:3}.react-colorful__hue-pointer{z-index:2}.material-icons-outlined{text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;-moz-osx-font-smoothing:grayscale;font-feature-settings:\"liga\";direction:ltr;font-family:Material Icons Outlined;font-size:24px;font-style:normal;font-weight:400;line-height:1;display:inline-block}.card-studio{flex-direction:column;justify-content:space-between;min-height:635px;display:flex}.card-studio-tab-content{flex:auto;min-height:0}.card-studio-form{padding:var(--card-studio-padding,var(--pgn-spacing-spacer-3,16px))}.card-studio-field{margin-bottom:var(--card-studio-section-gap,var(--pgn-spacing-spacer-4,24px))}.card-studio-field--last{margin-bottom:0}", sN = (e, t, n) => {
 	let r = ge(e).parentElement?.parentElement;
 	r && (r.style.minHeight = "635px", r.style.maxHeight = "calc(100vh - 51px)", r.style.overflowY = "scroll"), p({
 		runtime: t,
 		element: e,
 		config: n.config,
-		styles: sN
+		styles: oN
 	})(/* @__PURE__ */ (0, L.jsx)(Vf.Provider, {
 		value: n.config,
-		children: /* @__PURE__ */ (0, L.jsx)(oN, { initData: n.data })
+		children: /* @__PURE__ */ (0, L.jsx)(aN, { initData: n.data })
 	}));
 };
-export { cN as renderBlock };
+export { sN as renderBlock };

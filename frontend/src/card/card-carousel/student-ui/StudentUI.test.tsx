@@ -248,6 +248,41 @@ describe('Card Carousel StudentUI', () => {
     expect(screen.getAllByText('Scenario', { exact: true })).toHaveLength(1);
   });
 
+  it.each([
+    {
+      eyebrow: { text: 'Scenarios', icon: '' },
+      label: 'text only',
+      getLabel: () => screen.getByText('Scenarios'),
+    },
+    {
+      eyebrow: { text: '', icon: 'theater_comedy' },
+      label: 'icon only',
+      getLabel: () => screen.getByRole('img', { name: 'theater comedy' }),
+    },
+  ])('renders an eyebrow with $label', ({ eyebrow, getLabel }) => {
+    render(
+      <StudentUI
+        runtime={mockRuntime}
+        initData={{
+          displayName: 'Carousel',
+          cards: [
+            {
+              ...mockCards[0],
+              title: 'The panel',
+              eyebrow,
+              secondaryContent: { kind: 'TEXT_ONLY' },
+            },
+          ],
+        }}
+      />,
+    );
+    const labelElement = getLabel();
+    expect(
+      labelElement.compareDocumentPosition(screen.getByText('The panel')) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
   it('renders the carousel navigation', () => {
     // jsdom computes no layout, so Paragon would treat every card as visible
     // and hide the controls. Fake a track whose cards overflow it.

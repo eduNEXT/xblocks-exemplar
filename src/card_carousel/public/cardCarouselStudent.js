@@ -1260,19 +1260,24 @@ function Ge({ initData: { cards: e, displayName: t, backgroundColor: n, imagePos
 					disableOpacityMasks: !0,
 					columnSizes: o,
 					CardCarouselControls: We,
-					children: e.map((e, t) => /* @__PURE__ */ (0, Q.jsx)(Ie, {
-						orientation: e.orientation,
-						data: e,
-						imagePosition: r,
-						beforeTitle: e.eyebrow && /* @__PURE__ */ (0, Q.jsxs)("span", {
-							className: "card-carousel-eyebrow",
-							children: [/* @__PURE__ */ (0, Q.jsx)("span", {
-								className: "material-icons-outlined",
-								"aria-hidden": "true",
-								children: e.eyebrow.icon
-							}), /* @__PURE__ */ (0, Q.jsx)("span", { children: e.eyebrow.text })]
-						})
-					}, t))
+					children: e.map((e, t) => {
+						let n = e.eyebrow;
+						return /* @__PURE__ */ (0, Q.jsx)(Ie, {
+							orientation: e.orientation,
+							data: e,
+							imagePosition: r,
+							beforeTitle: n && (n.text || n.icon) ? /* @__PURE__ */ (0, Q.jsxs)("span", {
+								className: "card-carousel-eyebrow",
+								children: [n.icon && /* @__PURE__ */ (0, Q.jsx)("span", {
+									className: "material-icons-outlined",
+									"aria-hidden": n.text ? !0 : void 0,
+									role: n.text ? void 0 : "img",
+									"aria-label": n.text ? void 0 : n.icon.replaceAll("_", " "),
+									children: n.icon
+								}), n.text && /* @__PURE__ */ (0, Q.jsx)("span", { children: n.text })]
+							}) : void 0
+						}, t);
+					})
 				})
 			})
 		})
