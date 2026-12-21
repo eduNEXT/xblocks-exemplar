@@ -1,0 +1,120 @@
+[cover.section.height]
+"$type" = "dimension"
+"$value" = "460px"
+"$description" = "Image height for the 'section' cover layout (image beside text) on small screens. Overridden by cover.height.md / cover.height.lg at larger breakpoints."
+[cover.hero.height]
+"$type" = "dimension"
+"$value" = "550px"
+"$description" = "Height of the full-bleed 'separator' and 'course' cover layouts on small screens. Overridden by cover.height.md / cover.height.lg at larger breakpoints."
+[cover.height.md]
+"$type" = "dimension"
+"$value" = "680px"
+"$description" = "Cover height for all layouts (section image, separator and course hero) from the md breakpoint (768px) up."
+[cover.height.lg]
+"$type" = "dimension"
+"$value" = "800px"
+"$description" = "Cover height for all layouts (section image, separator and course hero) from the lg breakpoint (992px) up."
+[cover.accent.color]
+"$type" = "color"
+"$value" = "{color.secondary.base}"
+"$description" = "Accent text color applied to the top header (eyebrow text) of the section cover layout."
+[cover.image.border-radius]
+"$type" = "dimension"
+"$value" = "{size.card.image.border-radius}"
+"$description" = "Corner radius of the image in the section cover layout."
+[cover.heading.font-weight]
+"$type" = "fontWeight"
+"$value" = "{typography.font.weight.bold}"
+"$description" = "Font weight of the section/course top header, subheader and main header, and of the separator main header and description."
+[cover.heading.line-height]
+"$type" = "number"
+"$value" = "{typography.line-height.base}"
+"$description" = "Line height of the section/course top header and subheader, and of the separator top header."
+[cover.top.header.font-size]
+"$type" = "dimension"
+"$value" = "{typography.font.size.h4.base}"
+"$description" = "Font size of the top header (eyebrow text above the main header) in the section cover layout."
+[cover.course.top.header.font-size]
+"$type" = "dimension"
+"$value" = "{typography.font.size.h3.base}"
+"$description" = "Font size of the top header in the course cover layout."
+[cover.subheader.font-size]
+"$type" = "dimension"
+"$value" = "{typography.font.size.h5.base}"
+"$description" = "Font size of the subheader in the course cover layout."
+[cover.description.font-size]
+"$type" = "dimension"
+"$value" = "{typography.font.size.base}"
+"$description" = "Font size of the description text in the section and course cover layouts."
+[cover.description.line-height]
+"$type" = "number"
+"$value" = "{typography.line-height.sm}"
+"$description" = "Line height of the description text in the section and course cover layouts."
+[cover.separator.top.header.font-size]
+"$type" = "dimension"
+"$value" = "{typography.font.size.h6.base}"
+"$description" = "Font size of the top header in the separator cover layout on small screens."
+[cover.separator.top.header.font-weight]
+"$type" = "fontWeight"
+"$value" = "{typography.font.weight.semi.bold}"
+"$description" = "Font weight of the top header in the separator cover layout."
+[cover.separator.main.header.font-size]
+"$type" = "dimension"
+"$value" = "{typography.font.size.display.mobile.1}"
+"$description" = "Font size of the main (display) header in the separator cover layout on small screens."
+[cover.separator.subheader.font-size]
+"$type" = "dimension"
+"$value" = "{typography.font.size.h5.base}"
+"$description" = "Font size of the subheader in the separator cover layout on small screens."
+[cover.separator.description.font-size]
+"$type" = "dimension"
+"$value" = "{typography.font.size.base}"
+"$description" = "Font size of the description text in the separator cover layout on small screens."
+[cover.separator.description.line-height]
+"$type" = "number"
+"$value" = "{typography.line-height.lg}"
+"$description" = "Line height of the description text in the separator cover layout."
+[cover.separator.top.header.font-size.md]
+"$type" = "dimension"
+"$value" = "{typography.font.size.h5.base}"
+"$description" = "Font size of the top header in the separator cover layout from the md breakpoint (768px) up."
+[cover.separator.main.header.font-size.md]
+"$type" = "dimension"
+"$value" = "{typography.font.size.display.1}"
+"$description" = "Font size of the main (display) header in the separator cover layout from the md breakpoint (768px) up."
+[cover.separator.subheader.font-size.md]
+"$type" = "dimension"
+"$value" = "{typography.font.size.h4.base}"
+"$description" = "Font size of the subheader in the separator cover layout from the md breakpoint (768px) up."
+[cover.separator.description.font-size.md]
+"$type" = "dimension"
+"$value" = "{typography.font.size.lg}"
+"$description" = "Font size of the description text in the separator cover layout from the md breakpoint (768px) up."
+[cover.container.max-width]
+"$type" = "dimension"
+"$value" = "1280px"
+"$description" = "Maximum width of the section cover layout container."
+[cover.container.padding]
+"$type" = "dimension"
+"$value" = "32px"
+"$description" = "Padding around the section cover container, and horizontal padding of the content column in the course and separator layouts."
+[cover.section.gap]
+"$type" = "dimension"
+"$value" = "32px"
+"$description" = "Vertical padding of the image and text columns in the section layout. Also used as horizontal spacing around the text in the course layout from the lg breakpoint (992px) up."
+[cover.content.max-width]
+"$type" = "dimension"
+"$value" = "640px"
+"$description" = "Maximum width of the text content block (headers and description) in all cover layouts."
+[cover.grid.gap]
+"$type" = "dimension"
+"$value" = "32px"
+"$description" = "Gap between the image and text columns in the section layout, and left margin of the course content column, from the lg breakpoint (992px) up."
+[cover.heading.gap]
+"$type" = "dimension"
+"$value" = "16px"
+"$description" = "Space below the top header and main header (and the course subheader) before the next text element."
+[cover.subheader.gap]
+"$type" = "dimension"
+"$value" = "24px"
+"$description" = "Space below the section/separator subheader, and above the separator subheader."

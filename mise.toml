@@ -107,6 +107,18 @@ depends = ["quality:frontend", "test:frontend:unit"]
 description = "Run all tests"
 depends = "test:*"
 
+[tasks."docs:build"]
+description = "Compile Documentation"
+sources = ["mkdocs.yml", "docs/**"]
+run = "uv run mkdocs build"
+depends = ["build:tokens"]
+
+[tasks."docs:preview"]
+description = "Preview Documentations"
+run = "uv run mkdocs serve --livereload"
+depends = ["build:tokens"]
+
+
 [tasks.compile]
 description = "Compile frontend TypeScript"
 run = "pnpm run build:typescript"
@@ -131,9 +143,22 @@ run = "XBLOCK=${usage_xblock} pnpm run build:watch"
 dir = "./frontend"
 depends = ["compile"]
 
+[tasks."build:tokens"]
+description = "Build Block Tokens"
+sources = [
+  "src/**/tokens/**/*.toml",
+  "src/build-tokens.js",
+]
+run = "pnpm run build:tokens"
+dir = "./frontend"
+
+[tasks."build:tokens:watch"]
+description = "Build Block Tokens in watch mode"
+run = "mise watch build:tokens"
+
 [tasks."build:all"]
 description = "Build all blocks"
-depends = ["build card_carousel", "build card_grid", "build keypoint_block", "build cover_block", "build two_column_block", "build ideas_overview_block", "build unfolding_scenario", "build external_resources"]
+depends = ["build card_carousel", "build card_grid", "build keypoint_block", "build cover_block", "build two_column_block", "build ideas_overview_block", "build unfolding_scenario", "build external_resources", "build:tokens"]
 
 [tasks.preview]
 description = "Preview Block"

@@ -1,0 +1,38 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ * See <PARAGON_ROOT>/tokens/README.md for more details.
+ */
+
+.unfolding-scenario-block {
+  --pgn-size-border-radius-base: 0.375rem; /** Default border radius. */
+  --unfolding-scenario-color-bg-main: #1B324AFF; /** Main background of the block: the scenario stepper bar and .bg-main surfaces. Overridden by the selected palette class (palettes.scss). */
+  --unfolding-scenario-color-bg-emphasis: #223E5DFF; /** Emphasised background: inactive step indicators in the scenario stepper and .bg-emphasis surfaces. Overridden by the selected palette class (palettes.scss). */
+  --unfolding-scenario-color-interact-default: #ECF5F7FF; /** Default background of the full-screen activity and interactive surfaces (.bg-interact-default: intro, headers, outcome, mobile scenario view). Also the left border colour of the tablet options pane and the mobile/tablet option feedback overlay. */
+  --unfolding-scenario-color-interact-emphasis: #D9EBEFFF; /** Background of the scenario type name box on the intro screen and of the arrow bubble icon. Also used as an SVG stroke in the mobile activity header. */
+  --unfolding-scenario-color-interact-raised: #FFFFFFFF; /** Background of raised surfaces (.bg-interact-raised): option buttons, option feedback panel, selected options on the outcome page and the tablet scenario view. */
+  --unfolding-scenario-color-interact-raised-emphasis: #327D8AFF; /** Emphasised raised colour: background of the active option button (.bg-interact-raised-emphasis), the hover/focus arrow strip on option buttons, the icon in the intro scenario name box, and an SVG stroke in the mobile activity header. */
+  --unfolding-scenario-color-border-default: #4E657DFF; /** Colour of the short line linking step indicators in the scenario stepper. */
+  --unfolding-scenario-color-border-interact-default: #B2D8DEFF; /** Border of the intro scenario name box and the arrow bubble icon, and the separator line between selected options on the outcome page. */
+  --unfolding-scenario-color-border-interact-emphasis: #327D8AFF; /** Outline of a pre-selected option button. */
+  --unfolding-scenario-color-border-sec-action-focus: #0E1D2FFF; /** Keyboard focus outline (:focus-visible) of option buttons. */
+  --unfolding-scenario-color-text-interactive: #2F808EFF; /** Text colour of the scenario type name box (and its heading) on the intro screen. */
+  --unfolding-scenario-color-txt-content: #FFFFFFFF; /** Text on the main/emphasis backgrounds: step indicator numbers, the 'Completed!' stepper label and .text-content. Overridden by the selected palette class (palettes.scss). */
+  --unfolding-scenario-color-txt-sec-content: #223E5DFF; /** Secondary content text (.text-sec-content), used on the intro screen and in the leave/restart confirmation modals. */
+  --unfolding-scenario-color-txt-interact-content: #223E5DFF; /** Body text on interactive surfaces (.text-interact-content): unselected option buttons, option feedback, scenario views, outcome page and mobile header. Also the number colour of the active step indicator. */
+  --unfolding-scenario-color-txt-interact-content-inverse: #FFFFFFFF; /** Text of the active (chosen) option button (.text-interact-content-inverse), shown on the raised-emphasis background. */
+  --unfolding-scenario-color-txt-interact-headings: #327D8AFF; /** Heading text on interactive surfaces (.text-interact-headings): activity headers, scenario views, option feedback, outcome selected options and the leave/restart confirmation modals. */
+  --unfolding-scenario-color-txt-interact-accent: #2A578DFF; /** Accent text on interactive surfaces (.text-interact-accent): the intro, outcome and scenario headings, and the subtitle in the mobile activity header. */
+  --unfolding-scenario-color-txt-feedback-negative: #DB493DFF; /** Title text of negative option feedback (.text-feedback-negative in OptionFeedback). */
+  --unfolding-scenario-color-txt-feedback-positive: #149418FF; /** Title text of positive option feedback (.text-feedback-positive in OptionFeedback). */
+  --unfolding-scenario-color-txt-feedback-warning: #FFD900FF; /** Title text of warning option feedback (.text-feedback-warning in OptionFeedback). */
+  --unfolding-scenario-color-icon-default: #8CC4CEFF; /** Background of the active step indicator in the scenario stepper and .bg-icon-default surfaces. */
+  --unfolding-scenario-color-icon-inverse: #FFFFFFFF; /** Arrow icon shown on the hover/focus strip of option buttons. */
+  --unfolding-scenario-color-icon-action-default: #FFFFFFFF; /** Default action icon colour (.text-icon-action-default): foreground colour of the scenario stepper bar. */
+  --unfolding-scenario-color-icon-action-sec-neutral: #1C3A5EFF; /** Neutral secondary action icons (.text-icon-action-sec-neutral): the activity close button and back/return icons in the scenario views and option feedback. */
+  --unfolding-scenario-color-icon-interact-default: #327D8AFF; /** Icon colour inside the arrow bubble. */
+  --unfolding-scenario-color-icon-interact-negative: #DB493DFF; /** Icon of negative option feedback (.text-icon-interact-negative in OptionFeedback). */
+  --unfolding-scenario-color-icon-interact-positive: #149418FF; /** Icon of positive option feedback (.text-icon-interact-positive in OptionFeedback). */
+  --unfolding-scenario-color-icon-interact-warning: #FFD900FF; /** Icon of warning option feedback (.text-icon-interact-warning in OptionFeedback). */
+  --pgn-size-btn-border-radius-base: var(--pgn-size-border-radius-base);
+  --unfolding-scenario-button-border-radius: var(--pgn-size-btn-border-radius-base); /** Corner radius of all buttons (.btn) inside the block. */
+}

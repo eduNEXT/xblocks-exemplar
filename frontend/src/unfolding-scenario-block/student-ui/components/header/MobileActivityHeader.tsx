@@ -62,7 +62,7 @@ const ProgressCircle = ({ current, total }: ProgressCircleProps) => {
         cx={cy}
         cy={cy}
         fill="none"
-        stroke="var(--unfolding-scenario-color-interact-emphasis-inner)"
+        stroke="var(--unfolding-scenario-color-interact-emphasis)"
         strokeWidth={strokeWidth}
         strokeDashoffset={circumference - progress}
         strokeDasharray={circumference}
@@ -73,7 +73,7 @@ const ProgressCircle = ({ current, total }: ProgressCircleProps) => {
         cx={cy}
         cy={cy}
         fill="none"
-        stroke="var(--unfolding-scenario-color-interact-raised-emphasis-inner)"
+        stroke="var(--unfolding-scenario-color-interact-raised-emphasis)"
         strokeWidth={strokeWidth}
         strokeDashoffset={progress}
         strokeDasharray={circumference}

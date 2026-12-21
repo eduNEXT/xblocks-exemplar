@@ -37,6 +37,9 @@ dev = [
     "pydantic-to-typescript>=2.0.0,<3",
     "types-WebOb>=1.8.0.20260408",
 ]
+docs = [
+    "mkdocs>=1.6.1",
+]
 
 [tool.mypy]
 plugins = ["pydantic.mypy"]

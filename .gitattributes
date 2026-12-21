@@ -1,0 +1,8 @@
+# Mark generated files here so they don't pollute git reviews
+
+
+src/**/public/*.js                     linguist-generated=true
+frontend/pnpm-lock.yaml                linguist-generated=true
+frontend/src/**/styles/variants/*.css  linguist-generated=true
+frontend/src/**/styles/variables.css   linguist-generated=true
+docs/tokens/**/*                       linguist-generated=true

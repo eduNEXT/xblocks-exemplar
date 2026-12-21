@@ -1,0 +1,53 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ * See <PARAGON_ROOT>/tokens/README.md for more details.
+ */
+
+.cover-block {
+  --pgn-size-border-radius-base: 0.375rem; /** Default border radius. */
+  --pgn-typography-font-size-base: 1.125rem; /** Base font size. */
+  --pgn-typography-font-size-h3-base: 1.375rem; /** Font size of heading level 3. */
+  --pgn-typography-font-size-h4-base: 1.125rem; /** Font size of heading level 4. */
+  --pgn-typography-font-size-h5-base: 0.875rem; /** Font size of heading level 5. */
+  --pgn-typography-font-size-h6-base: 0.75rem; /** Font size of heading level 6. */
+  --pgn-typography-font-size-display-1: 3.75rem; /** Font size for heading of level 1. */
+  --pgn-typography-font-size-display-mobile-1: 3.25rem; /** Mobile font size for heading of level 1. */
+  --pgn-typography-font-weight-semi-bold: 500; /** Semi-bold font weight. */
+  --pgn-typography-font-weight-bold: 700; /** Bold font weight. */
+  --pgn-typography-line-height-base: 1.5556; /** Basic line height. */
+  --pgn-typography-line-height-lg: 1.5; /** Large line height. */
+  --pgn-typography-line-height-sm: 1.5; /** Small line height. */
+  --pgn-color-gray-700: #454545FF; /** Gray color of level 700. */
+  --cover-section-height: 460px; /** Image height for the 'section' cover layout (image beside text) on small screens. Overridden by cover.height.md / cover.height.lg at larger breakpoints. */
+  --cover-section-gap: 32px; /** Vertical padding of the image and text columns in the section layout. Also used as horizontal spacing around the text in the course layout from the lg breakpoint (992px) up. */
+  --cover-hero-height: 550px; /** Height of the full-bleed 'separator' and 'course' cover layouts on small screens. Overridden by cover.height.md / cover.height.lg at larger breakpoints. */
+  --cover-height-md: 680px; /** Cover height for all layouts (section image, separator and course hero) from the md breakpoint (768px) up. */
+  --cover-height-lg: 800px; /** Cover height for all layouts (section image, separator and course hero) from the lg breakpoint (992px) up. */
+  --cover-heading-gap: 16px; /** Space below the top header and main header (and the course subheader) before the next text element. */
+  --cover-subheader-gap: 24px; /** Space below the section/separator subheader, and above the separator subheader. */
+  --cover-container-max-width: 1280px; /** Maximum width of the section cover layout container. */
+  --cover-container-padding: 32px; /** Padding around the section cover container, and horizontal padding of the content column in the course and separator layouts. */
+  --cover-content-max-width: 640px; /** Maximum width of the text content block (headers and description) in all cover layouts. */
+  --cover-grid-gap: 32px; /** Gap between the image and text columns in the section layout, and left margin of the course content column, from the lg breakpoint (992px) up. */
+  --pgn-size-card-border-radius-base: var(--pgn-size-border-radius-base);
+  --pgn-typography-font-size-lg: calc(var(--pgn-typography-font-size-base) * 1.25); /** Lead text font size. */
+  --pgn-color-secondary-base: var(--pgn-color-gray-700); /** Basic secondary color. */
+  --pgn-color-action-default-gray-700: var(--pgn-color-gray-700);
+  --cover-heading-font-weight: var(--pgn-typography-font-weight-bold); /** Font weight of the section/course top header, subheader and main header, and of the separator main header and description. */
+  --cover-heading-line-height: var(--pgn-typography-line-height-base); /** Line height of the section/course top header and subheader, and of the separator top header. */
+  --cover-top-header-font-size: var(--pgn-typography-font-size-h4-base); /** Font size of the top header (eyebrow text above the main header) in the section cover layout. */
+  --cover-course-top-header-font-size: var(--pgn-typography-font-size-h3-base); /** Font size of the top header in the course cover layout. */
+  --cover-subheader-font-size: var(--pgn-typography-font-size-h5-base); /** Font size of the subheader in the course cover layout. */
+  --cover-description-font-size: var(--pgn-typography-font-size-base); /** Font size of the description text in the section and course cover layouts. */
+  --cover-description-line-height: var(--pgn-typography-line-height-sm); /** Line height of the description text in the section and course cover layouts. */
+  --cover-separator-top-header-font-size: var(--pgn-typography-font-size-h6-base); /** Font size of the top header in the separator cover layout on small screens. */
+  --cover-separator-top-header-font-weight: var(--pgn-typography-font-weight-semi-bold); /** Font weight of the top header in the separator cover layout. */
+  --cover-separator-main-header-font-size: var(--pgn-typography-font-size-display-mobile-1); /** Font size of the main (display) header in the separator cover layout on small screens. */
+  --cover-separator-subheader-font-size: var(--pgn-typography-font-size-h5-base); /** Font size of the subheader in the separator cover layout on small screens. */
+  --cover-separator-description-font-size: var(--pgn-typography-font-size-base); /** Font size of the description text in the separator cover layout on small screens. */
+  --cover-separator-description-line-height: var(--pgn-typography-line-height-lg); /** Line height of the description text in the separator cover layout. */
+  --pgn-size-card-image-border-radius: var(--pgn-size-card-border-radius-base);
+  --pgn-color-action-default-secondary-base: var(--pgn-color-secondary-base);
+  --cover-accent-color: var(--pgn-color-secondary-base); /** Accent text color applied to the top header (eyebrow text) of the section cover layout. */
+  --cover-image-border-radius: var(--pgn-size-card-image-border-radius); /** Corner radius of the image in the section cover layout. */
+}

@@ -1,0 +1,10 @@
+[unfolding-scenario.color.bg.main]
+"$type" = "color"
+"$value" = "#0070f0"
+[unfolding-scenario.color.bg.emphasis]
+"$type" = "color"
+"$value" = "#003e84"
+[unfolding-scenario.color.txt.content]
+"$type" = "color"
+"$value" = "#ffffff"
+

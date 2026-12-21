@@ -1,0 +1,126 @@
+[unfolding-scenario.button.border-radius]
+"$type" = "dimension"
+"$value" = "{size.btn.border.radius.base}"
+"$description" = "Corner radius of all buttons (.btn) inside the block."
+
+# Background colors
+[unfolding-scenario.color.bg.main]
+"$type" = "color"
+"$value" = "#1b324a"
+"$description" = "Main background of the block: the scenario stepper bar and .bg-main surfaces. Overridden by the selected palette class (palettes.scss)."
+[unfolding-scenario.color.bg.emphasis]
+"$type" = "color"
+"$value" = "#223e5d"
+"$description" = "Emphasised background: inactive step indicators in the scenario stepper and .bg-emphasis surfaces. Overridden by the selected palette class (palettes.scss)."
+
+# Interactive surfaces
+[unfolding-scenario.color.interact.default]
+"$type" = "color"
+"$value" = "#ecf5f7"
+"$description" = "Default background of the full-screen activity and interactive surfaces (.bg-interact-default: intro, headers, outcome, mobile scenario view). Also the left border colour of the tablet options pane and the mobile/tablet option feedback overlay."
+[unfolding-scenario.color.interact.emphasis]
+"$type" = "color"
+"$value" = "#d9ebef"
+"$description" = "Background of the scenario type name box on the intro screen and of the arrow bubble icon. Also used as an SVG stroke in the mobile activity header."
+[unfolding-scenario.color.interact.raised]
+"$type" = "color"
+"$value" = "#ffffff"
+"$description" = "Background of raised surfaces (.bg-interact-raised): option buttons, option feedback panel, selected options on the outcome page and the tablet scenario view."
+[unfolding-scenario.color.interact.raised-emphasis]
+"$type" = "color"
+"$value" = "#327d8a"
+"$description" = "Emphasised raised colour: background of the active option button (.bg-interact-raised-emphasis), the hover/focus arrow strip on option buttons, the icon in the intro scenario name box, and an SVG stroke in the mobile activity header."
+
+# Borders
+[unfolding-scenario.color.border.default]
+"$type" = "color"
+"$value" = "#4e657d"
+"$description" = "Colour of the short line linking step indicators in the scenario stepper."
+[unfolding-scenario.color.border.interact.default]
+"$type" = "color"
+"$value" = "#b2d8de"
+"$description" = "Border of the intro scenario name box and the arrow bubble icon, and the separator line between selected options on the outcome page."
+[unfolding-scenario.color.border.interact.emphasis]
+"$type" = "color"
+"$value" = "#327d8a"
+"$description" = "Outline of a pre-selected option button."
+[unfolding-scenario.color.border.sec.action.focus]
+"$type" = "color"
+"$value" = "#0e1d2f"
+"$description" = "Keyboard focus outline (:focus-visible) of option buttons."
+
+# Text
+[unfolding-scenario.color.text.interactive]
+"$type" = "color"
+"$value" = "#2f808e"
+"$description" = "Text colour of the scenario type name box (and its heading) on the intro screen."
+[unfolding-scenario.color.txt.content]
+"$type" = "color"
+"$value" = "#ffffff"
+"$description" = "Text on the main/emphasis backgrounds: step indicator numbers, the 'Completed!' stepper label and .text-content. Overridden by the selected palette class (palettes.scss)."
+[unfolding-scenario.color.txt.sec.content]
+"$type" = "color"
+"$value" = "#223e5d"
+"$description" = "Secondary content text (.text-sec-content), used on the intro screen and in the leave/restart confirmation modals."
+[unfolding-scenario.color.txt.interact.content]
+"$type" = "color"
+"$value" = "#223e5d"
+"$description" = "Body text on interactive surfaces (.text-interact-content): unselected option buttons, option feedback, scenario views, outcome page and mobile header. Also the number colour of the active step indicator."
+[unfolding-scenario.color.txt.interact.content-inverse]
+"$type" = "color"
+"$value" = "#ffffff"
+"$description" = "Text of the active (chosen) option button (.text-interact-content-inverse), shown on the raised-emphasis background."
+[unfolding-scenario.color.txt.interact.headings]
+"$type" = "color"
+"$value" = "#327d8a"
+"$description" = "Heading text on interactive surfaces (.text-interact-headings): activity headers, scenario views, option feedback, outcome selected options and the leave/restart confirmation modals."
+[unfolding-scenario.color.txt.interact.accent]
+"$type" = "color"
+"$value" = "#2a578d"
+"$description" = "Accent text on interactive surfaces (.text-interact-accent): the intro, outcome and scenario headings, and the subtitle in the mobile activity header."
+[unfolding-scenario.color.txt.feedback.negative]
+"$type" = "color"
+"$value" = "#db493d"
+"$description" = "Title text of negative option feedback (.text-feedback-negative in OptionFeedback)."
+[unfolding-scenario.color.txt.feedback.positive]
+"$type" = "color"
+"$value" = "#149418"
+"$description" = "Title text of positive option feedback (.text-feedback-positive in OptionFeedback)."
+[unfolding-scenario.color.txt.feedback.warning]
+"$type" = "color"
+"$value" = "#ffd900"
+"$description" = "Title text of warning option feedback (.text-feedback-warning in OptionFeedback)."
+
+# Icons
+[unfolding-scenario.color.icon.default]
+"$type" = "color"
+"$value" = "#8cc4ce"
+"$description" = "Background of the active step indicator in the scenario stepper and .bg-icon-default surfaces."
+[unfolding-scenario.color.icon.inverse]
+"$type" = "color"
+"$value" = "#ffffff"
+"$description" = "Arrow icon shown on the hover/focus strip of option buttons."
+[unfolding-scenario.color.icon.action.default]
+"$type" = "color"
+"$value" = "#ffffff"
+"$description" = "Default action icon colour (.text-icon-action-default): foreground colour of the scenario stepper bar."
+[unfolding-scenario.color.icon.action.sec.neutral]
+"$type" = "color"
+"$value" = "#1c3a5e"
+"$description" = "Neutral secondary action icons (.text-icon-action-sec-neutral): the activity close button and back/return icons in the scenario views and option feedback."
+[unfolding-scenario.color.icon.interact.default]
+"$type" = "color"
+"$value" = "#327d8a"
+"$description" = "Icon colour inside the arrow bubble."
+[unfolding-scenario.color.icon.interact.negative]
+"$type" = "color"
+"$value" = "#db493d"
+"$description" = "Icon of negative option feedback (.text-icon-interact-negative in OptionFeedback)."
+[unfolding-scenario.color.icon.interact.positive]
+"$type" = "color"
+"$value" = "#149418"
+"$description" = "Icon of positive option feedback (.text-icon-interact-positive in OptionFeedback)."
+[unfolding-scenario.color.icon.interact.warning]
+"$type" = "color"
+"$value" = "#ffd900"
+"$description" = "Icon of warning option feedback (.text-icon-interact-warning in OptionFeedback)."

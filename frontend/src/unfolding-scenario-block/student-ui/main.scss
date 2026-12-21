@@ -1,7 +1,9 @@
-// Palette classes set this block's colour variables. Imported after the base
-// declarations on the wrapper; the palette selectors are also compound, so they
-// win on specificity rather than on order alone.
-@import '../palettes';
+// Default values for this block's variables are generated from
+// tokens/default.toml into styles/variables.css (on `.unfolding-scenario-block`).
+// Palette classes then override some colour variables; the palette selectors are
+// compound, so they win on specificity rather than on order alone.
+@import '../styles/variables';
+@import '../styles/palettes';
 
 .unfolding-scenario-container {
   box-sizing: border-box;
@@ -11,144 +13,6 @@
 }
 
 .xblock-unfolding-scenario-wrapper {
-  //////////// Declarations of all css variables (design tokens) referenced by the css for this block. /////
-  // NOTE: the variables are expected to be provided by application tokens ( https://github.com/openedx/paragon/blob/release-23.x/tokens/README.md#application-tokens ),
-  // so they are rendered without the `pgn-` prefix.
-  --unfolding-scenario-button-border-radius-inner: var(
-    --unfolding-scenario-button-radius,
-    var(--pgn-size-btn-border-radius-base, 0)
-  );
-  --unfolding-scenario-text-interact-accent-inner: var(
-    --unfolding-scenario-text-interact-accent,
-    #2a578d
-  );
-  --unfolding-scenario-color-background-interactive-inner: var(
-    --unfolding-scenario-color-background-interactive,
-    #8cc9d1
-  );
-  --unfolding-scenario-color-text-interactive-inner: var(
-    --unfolding-scenario-color-text-interactive,
-    #2f808e
-  );
-  --unfolding-scenario-color-bg-emphasis-inner: var(
-    --unfolding-scenario-color-bg-emphasis,
-    #223e5d
-  );
-  --unfolding-scenario-color-bg-main-inner: var(
-    --unfolding-scenario-color-bg-main,
-    #1b324a
-  );
-  --unfolding-scenario-color-border-interact-default-inner: var(
-    --unfolding-scenario-color-border-interact-default,
-    #b2d8de
-  );
-  --unfolding-scenario-color-border-interact-emphasis-inner: var(
-    --unfolding-scenario-color-border-interact-emphasis,
-    #327d8a
-  );
-  --unfolding-scenario-color-border-sec-action-focus-inner: var(
-    --unfolding-scenario-color-border-sec-action-focus,
-    #0e1d2f
-  );
-  --unfolding-scenario-color-icon-action-sec-default-inner: var(
-    --unfolding-scenario-color-icon-action-sec-default,
-    #3874bc
-  );
-  --unfolding-scenario-color-icon-interact-default-inner: var(
-    --unfolding-scenario-color-icon-interact-default,
-    #327d8a
-  );
-  --unfolding-scenario-color-interact-default-inner: var(
-    --unfolding-scenario-color-interact-default,
-    #ecf5f7
-  );
-  --unfolding-scenario-color-interact-emphasis-inner: var(
-    --unfolding-scenario-color-interact-emphasis,
-    #d9ebef
-  );
-  --unfolding-scenario-color-interact-raised-emphasis-inner: var(
-    --unfolding-scenario-color-interact-raised-emphasis,
-    #327d8a
-  );
-  --unfolding-scenario-color-txt-interact-content-inverse-inner: var(
-    --unfolding-scenario-color-txt-interact-content-inverse,
-    #ffffff
-  );
-  --unfolding-scenario-color-txt-interact-content-inner: var(
-    --unfolding-scenario-color-txt-interact-content,
-    #223e5d
-  );
-  --unfolding-scenario-color-txt-interact-headings-inner: var(
-    --unfolding-scenario-color-txt-interact-headings,
-    #327d8a
-  );
-  --unfolding-scenario-color-txt-action-prim-default-inner: var(
-    --unfolding-scenario-color-txt-action-prim-default,
-    #ffffff
-  );
-  --unfolding-scenario-color-txt-content-inner: var(
-    --unfolding-scenario-color-txt-content,
-    #ffffff
-  );
-  --unfolding-scenario-color-txt-sec-content-inner: var(
-    --unfolding-scenario-color-txt-sec-content,
-    #223e5d
-  );
-  --unfolding-scenario-color-icon-action-default-inner: var(
-    --unfolding-scenario-color-icon-action-default,
-    #ffffff
-  );
-  --unfolding-scenario-color-border-default-inner: var(
-    --unfolding-scenario-color-border-default,
-    #4e657d
-  );
-  --unfolding-scenario-color-interact-raised-inner: var(
-    --unfolding-scenario-color-interact-raised,
-    #ffffff
-  );
-  --unfolding-scenario-color-icon-inverse-inner: var(
-    --unfolding-scenario-color-icon-inverse,
-    #ffffff
-  );
-  --unfolding-scenario-color-icon-default-inner: var(
-    --unfolding-scenario-color-icon-default,
-    #8cc4ce
-  );
-  --unfolding-scenario-color-bg-emphasis-inner: var(
-    --unfolding-scenario-color-bg-emphasis,
-    #223e5d
-  );
-  --unfolding-scenario-color-icon-action-sec-neutral-inner: var(
-    --unfolding-scenario-color-icon-action-sec-neutral,
-    #1c3a5e
-  );
-  --unfolding-scenario-color-txt-feedback-negative-inner: var(
-    --unfolding-scenario-color-txt-feedback-negative,
-    #db493d
-  );
-  --unfolding-scenario-color-icon-interact-negative-inner: var(
-    --unfolding-scenario-color-icon-interact-negative,
-    #db493d
-  );
-
-  // TODO determine the naming and colours for these positive and warning variables
-  --unfolding-scenario-color-txt-feedback-positive-inner: var(
-    --unfolding-scenario-color-txt-feedback-positive,
-    #149418
-  );
-  --unfolding-scenario-color-icon-interact-positive-inner: var(
-    --unfolding-scenario-color-icon-interact-positive,
-    #149418
-  );
-  --unfolding-scenario-color-txt-feedback-warning-inner: var(
-    --unfolding-scenario-color-txt-feedback-warning,
-    #ffd900
-  );
-  --unfolding-scenario-color-icon-interact-warning-inner: var(
-    --unfolding-scenario-color-icon-interact-warning,
-    #ffd900
-  );
-
   //////////// General styles for various components
 
   .scenario-header-title {
@@ -157,35 +21,33 @@
   }
 
   .btn {
-    border-radius: var(--unfolding-scenario-button-border-radius-inner);
+    border-radius: var(--unfolding-scenario-button-border-radius);
   }
 
   // The first intro screen
   .scenario-intro {
     // the bordered box with the outward arrow and scenario type name
     .scenario-name {
-      color: var(--unfolding-scenario-color-text-interactive-inner);
-      background-color: var(--unfolding-scenario-color-interact-emphasis-inner);
+      color: var(--unfolding-scenario-color-text-interactive);
+      background-color: var(--unfolding-scenario-color-interact-emphasis);
       border-color: var(
-        --unfolding-scenario-color-border-interact-default-inner
+        --unfolding-scenario-color-border-interact-default
       ) !important;
       border-radius: var(--pgn-spacing-spacer-base);
       border-bottom-left-radius: 0;
 
       h5 {
-        color: var(
-          --unfolding-scenario-color-text-interactive-inner
-        ) !important;
+        color: var(--unfolding-scenario-color-text-interactive) !important;
       }
 
       .border-right {
         border-color: var(
-          --unfolding-scenario-color-border-interact-default-inner
+          --unfolding-scenario-color-border-interact-default
         ) !important;
       }
 
       .pgn__icon {
-        color: var(--unfolding-scenario-color-interact-raised-emphasis-inner);
+        color: var(--unfolding-scenario-color-interact-raised-emphasis);
         zoom: 2;
       }
     }
@@ -209,7 +71,7 @@
 
     &.pre-selected {
       outline: 2px solid
-        var(--unfolding-scenario-color-border-interact-emphasis-inner);
+        var(--unfolding-scenario-color-border-interact-emphasis);
     }
 
     // Reserve the arrow space so hover/focus never reflows the option text.
@@ -220,8 +82,8 @@
       align-self: stretch;
       flex: 0 0 calc(var(--pgn-spacing-spacer-base, 16px) * 3);
       background-image: linear-gradient(
-        var(--unfolding-scenario-color-interact-raised-emphasis-inner),
-        var(--unfolding-scenario-color-interact-raised-emphasis-inner)
+        var(--unfolding-scenario-color-interact-raised-emphasis),
+        var(--unfolding-scenario-color-interact-raised-emphasis)
       );
       background-position: right;
       background-repeat: no-repeat;
@@ -229,7 +91,7 @@
 
       .pgn__icon {
         visibility: hidden;
-        color: var(--unfolding-scenario-color-icon-inverse-inner);
+        color: var(--unfolding-scenario-color-icon-inverse);
       }
     }
 
@@ -246,8 +108,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid
-        var(--unfolding-scenario-color-border-sec-action-focus-inner);
+      outline: 2px solid var(--unfolding-scenario-color-border-sec-action-focus);
       outline-offset: 2px;
     }
 
@@ -265,10 +126,9 @@
   // the styled icon of an outward arrow in a bubble
   .arrow-bubble {
     display: inline-block;
-    background-color: var(--unfolding-scenario-color-interact-emphasis-inner);
-    color: var(--unfolding-scenario-color-icon-interact-default-inner);
-    border: 1px solid
-      var(--unfolding-scenario-color-border-interact-default-inner);
+    background-color: var(--unfolding-scenario-color-interact-emphasis);
+    color: var(--unfolding-scenario-color-icon-interact-default);
+    border: 1px solid var(--unfolding-scenario-color-border-interact-default);
     border-radius: var(--pgn-spacing-spacer-base);
     border-bottom-left-radius: 0;
     padding: calc(var(--pgn-spacing-spacer-base) * 0.5);
@@ -316,7 +176,7 @@
   .tablet-options-pane-2 {
     left: 100%;
     border-left: var(--pgn-spacing-spacer-3) solid
-      var(--unfolding-scenario-color-interact-default-inner);
+      var(--unfolding-scenario-color-interact-default);
   }
   .active.tablet-options-pane-1 {
     left: -100%;
@@ -333,7 +193,7 @@
     height: 100%;
     width: 100%;
     border-left: var(--pgn-spacing-spacer-4) solid
-      var(--unfolding-scenario-color-interact-default-inner);
+      var(--unfolding-scenario-color-interact-default);
   }
 
   // To add the horizontal line separator between options in the outcome page.
@@ -341,7 +201,7 @@
     margin-top: var(--pgn-spacing-spacer-4);
     padding-top: var(--pgn-spacing-spacer-4);
     border-top: 1px solid
-      var(--unfolding-scenario-color-border-interact-default-inner);
+      var(--unfolding-scenario-color-border-interact-default);
   }
 
   // decorative component that displays the number sequence of scenarios and indicates which scenario is active
@@ -359,7 +219,7 @@
   .scenario-stepper {
     align-items: center;
     justify-content: center;
-    background-color: var(--unfolding-scenario-color-bg-main-inner);
+    background-color: var(--unfolding-scenario-color-bg-main);
     padding: var(--pgn-spacing-spacer-base);
     // the indicator numbers themselves
     .step-indicator {
@@ -374,23 +234,23 @@
         var(--pgn-typography-font-size-base) * 1.125
       ); // 18px if base size is 16px
 
-      color: var(--unfolding-scenario-color-txt-content-inner);
-      background-color: var(--unfolding-scenario-color-bg-emphasis-inner);
+      color: var(--unfolding-scenario-color-txt-content);
+      background-color: var(--unfolding-scenario-color-bg-emphasis);
 
       &.active {
-        background-color: var(--unfolding-scenario-color-icon-default-inner);
-        color: var(--unfolding-scenario-color-txt-interact-content-inner);
+        background-color: var(--unfolding-scenario-color-icon-default);
+        color: var(--unfolding-scenario-color-txt-interact-content);
       }
     }
     // a small horizontal line linking the steps
     .step-indicator-separator {
       height: 1px;
       width: 17px;
-      background-color: var(--unfolding-scenario-color-border-default-inner);
+      background-color: var(--unfolding-scenario-color-border-default);
     }
     // "Completed!" text indicator
     .step-indicator-completed {
-      color: var(--unfolding-scenario-color-txt-content-inner) !important;
+      color: var(--unfolding-scenario-color-txt-content) !important;
       font-size: calc(
         var(--pgn-typography-font-size-base) * 1.125
       ); // 18px if base size is 16px
@@ -403,7 +263,7 @@
   .fullscreen-activity {
     position: fixed;
     inset: 0;
-    background-color: var(--unfolding-scenario-color-interact-default-inner);
+    background-color: var(--unfolding-scenario-color-interact-default);
     display: flex;
     flex-direction: column;
   }
@@ -414,108 +274,86 @@
   // See OptionFeedback.tsx.
   // NOTE: this isn't finalised yet.
   .text-feedback-negative {
-    color: var(
-      --unfolding-scenario-color-txt-feedback-negative-inner
-    ) !important;
+    color: var(--unfolding-scenario-color-txt-feedback-negative) !important;
   }
   .text-icon-interact-negative {
-    color: var(
-      --unfolding-scenario-color-icon-interact-negative-inner
-    ) !important;
+    color: var(--unfolding-scenario-color-icon-interact-negative) !important;
   }
   .text-feedback-positive {
-    color: var(
-      --unfolding-scenario-color-txt-feedback-positive-inner
-    ) !important;
+    color: var(--unfolding-scenario-color-txt-feedback-positive) !important;
   }
   .text-icon-interact-positive {
-    color: var(
-      --unfolding-scenario-color-icon-interact-positive-inner
-    ) !important;
+    color: var(--unfolding-scenario-color-icon-interact-positive) !important;
   }
   .text-feedback-warning {
-    color: var(
-      --unfolding-scenario-color-txt-feedback-warning-inner
-    ) !important;
+    color: var(--unfolding-scenario-color-txt-feedback-warning) !important;
   }
   .text-icon-interact-warning {
-    color: var(
-      --unfolding-scenario-color-icon-interact-warning-inner
-    ) !important;
+    color: var(--unfolding-scenario-color-icon-interact-warning) !important;
   }
 
   // other text/background utility classes, used by various elements
   .text-interact-headings {
-    color: var(
-      --unfolding-scenario-color-txt-interact-headings-inner
-    ) !important;
+    color: var(--unfolding-scenario-color-txt-interact-headings) !important;
   }
 
   .text-interact-accent {
-    color: var(--unfolding-scenario-color-txt-interact-accent-inner) !important;
+    color: var(--unfolding-scenario-color-txt-interact-accent) !important;
   }
 
   .text-interact-content {
-    color: var(
-      --unfolding-scenario-color-txt-interact-content-inner
-    ) !important;
+    color: var(--unfolding-scenario-color-txt-interact-content) !important;
   }
 
   .text-interact-content-inverse {
     color: var(
-      --unfolding-scenario-color-txt-interact-content-inverse-inner
+      --unfolding-scenario-color-txt-interact-content-inverse
     ) !important;
   }
 
   .text-content {
-    color: var(--unfolding-scenario-color-txt-content-inner) !important;
+    color: var(--unfolding-scenario-color-txt-content) !important;
   }
 
   .text-sec-content {
-    color: var(--unfolding-scenario-color-txt-sec-content-inner) !important;
+    color: var(--unfolding-scenario-color-txt-sec-content) !important;
   }
 
   .text-icon-action-default {
-    color: var(--unfolding-scenario-color-icon-action-default-inner) !important;
+    color: var(--unfolding-scenario-color-icon-action-default) !important;
   }
 
   .text-icon-action-sec-neutral {
-    color: var(
-      --unfolding-scenario-color-icon-action-sec-neutral-inner
-    ) !important;
+    color: var(--unfolding-scenario-color-icon-action-sec-neutral) !important;
   }
 
   .bg-interact-raised-emphasis {
     background-color: var(
-      --unfolding-scenario-color-interact-raised-emphasis-inner
+      --unfolding-scenario-color-interact-raised-emphasis
     ) !important;
   }
 
   .bg-interact-raised {
     background-color: var(
-      --unfolding-scenario-color-interact-raised-inner
+      --unfolding-scenario-color-interact-raised
     ) !important;
   }
 
   .bg-emphasis {
-    background-color: var(
-      --unfolding-scenario-color-bg-emphasis-inner
-    ) !important;
+    background-color: var(--unfolding-scenario-color-bg-emphasis) !important;
   }
 
   .bg-icon-default {
-    background-color: var(
-      --unfolding-scenario-color-icon-default-inner
-    ) !important;
+    background-color: var(--unfolding-scenario-color-icon-default) !important;
   }
 
   .bg-interact-default {
     background-color: var(
-      --unfolding-scenario-color-interact-default-inner
+      --unfolding-scenario-color-interact-default
     ) !important;
   }
 
   .bg-main {
-    background-color: var(--unfolding-scenario-color-bg-main-inner) !important;
+    background-color: var(--unfolding-scenario-color-bg-main) !important;
   }
 }
