@@ -3,10 +3,8 @@ Main module defining the Card Grid XBlock
 """
 
 import logging
-
 from pathlib import Path
 
-from exemplar_common.card_types import ImageData
 from pydantic import ValidationError
 from web_fragments.fragment import Fragment
 from webob.response import Response
@@ -15,8 +13,10 @@ from xblock.exceptions import JsonHandlerError
 from xblock.fields import List, Scope, String
 from xblock.utils.resources import ResourceLoader
 
-from exemplar_common.xblock_config import get_xblock_config, XBlockView
+from exemplar_common.card_types import ImageData
 from exemplar_common.utils import strip_html_for_search
+from exemplar_common.xblock_config import XBlockView, get_xblock_config
+
 from .types import CardData, InitData, Orientation
 
 logger = logging.getLogger(__name__)
@@ -60,6 +60,12 @@ class CardGridXBlock(XBlock):
             {"display_name": "Vertical", "value": "VERTICAL"},
         ],
     )
+    highlight_position = String(
+        display_name="Highlight position",
+        default="end",
+        values=["start", "end"],
+        scope=Scope.content,
+    )
     cards = List(
         help="List of Cards", default=[DEFAULT_CARD.model_dump()], scope=Scope.content
     )
@@ -99,6 +105,7 @@ class CardGridXBlock(XBlock):
                 ),
                 "data": {
                     "orientation": self.orientation,
+                    "highlightPosition": self.highlight_position,
                     "description": self.description,
                     "cards": self.cards,
                     "displayName": self.display_name,
@@ -145,6 +152,7 @@ class CardGridXBlock(XBlock):
                 ),
                 "data": {
                     "orientation": self.orientation,
+                    "highlightPosition": self.highlight_position,
                     "description": self.description,
                     "cards": self.cards,
                     "displayName": self.display_name,
@@ -182,6 +190,7 @@ class CardGridXBlock(XBlock):
         self.display_name = validated.displayName
         self.description = validated.description
         self.orientation = validated.orientation
+        self.highlight_position = validated.highlightPosition
         self.cards = [c.model_dump() for c in validated.cards]
         self.background_color = validated.backgroundColor
         self.footer_description = validated.footerDescription

@@ -94,6 +94,20 @@
   margin-inline: 0;
 }
 
+/* Keep the content-sized highlight track first when the panels swap. */
+.card-grid-xblock--vertical.card-grid-xblock--highlight-start
+  .card-grid-cards-row {
+  grid-auto-rows: fit-content(0px) auto;
+}
+
+.card-grid-xblock--highlight-start .content-highlight--horizontal {
+  border-radius: var(--ccblk-card-radius-lg) 0 0 var(--ccblk-card-radius-lg);
+}
+
+.card-grid-xblock--highlight-start .content-highlight--vertical {
+  border-radius: var(--ccblk-card-radius-lg) var(--ccblk-card-radius-lg) 0 0;
+}
+
 .card-grid-xblock--vertical .card-grid-card-column {
   display: grid;
   grid-template-rows: subgrid;

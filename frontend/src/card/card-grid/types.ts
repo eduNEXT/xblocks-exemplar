@@ -10,6 +10,7 @@ export interface InitData {
   displayName: string;
   description: string;
   orientation: Orientation;
+  highlightPosition?: 'start' | 'end';
   backgroundColor: string;
   footerDescription: string;
 }

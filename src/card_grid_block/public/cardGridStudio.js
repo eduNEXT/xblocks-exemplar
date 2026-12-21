@@ -14175,69 +14175,128 @@ function hS({ id: e, contentTab: t, settingsTab: n }) {
 }
 // src/card/card-grid/studio-ui/components/SettingsForm.tsx
 function gS() {
-	let { values: e, setFieldValue: t } = Ax();
+	let { values: e, setFieldValue: t } = Ax(), n = e.highlightPosition ?? "end", r = e.orientation === "VERTICAL" ? {
+		start: "arrow_upward",
+		end: "arrow_downward"
+	} : {
+		start: "arrow_back",
+		end: "arrow_forward"
+	};
 	return /* @__PURE__ */ (0, I.jsxs)("div", {
 		className: "card-studio-form",
-		children: [/* @__PURE__ */ (0, I.jsxs)(Y.Group, {
-			className: "card-studio-field",
-			children: [
-				/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Card Layout" }),
-				/* @__PURE__ */ (0, I.jsx)(Y.Text, { children: "Choose whether cards in this grid use a vertical or horizontal layout." }),
-				/* @__PURE__ */ (0, I.jsxs)(k, {
-					direction: "horizontal",
-					className: "card-grid-layout-options",
-					children: [/* @__PURE__ */ (0, I.jsxs)(T, {
-						className: "card-grid-layout-option",
-						variant: e.orientation === "VERTICAL" ? "outline-success" : "outline-secondary",
-						onClick: () => t("orientation", "VERTICAL"),
-						children: [
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-icon",
-								children: /* @__PURE__ */ (0, I.jsx)("span", {
-									className: "material-icons-outlined",
-									children: "splitscreen"
+		children: [
+			/* @__PURE__ */ (0, I.jsxs)(Y.Group, {
+				className: "card-studio-field",
+				role: "group",
+				"aria-label": "Card Layout",
+				children: [
+					/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Card Layout" }),
+					/* @__PURE__ */ (0, I.jsx)(Y.Text, { children: "Choose whether cards in this grid use a vertical or horizontal layout." }),
+					/* @__PURE__ */ (0, I.jsxs)(k, {
+						direction: "horizontal",
+						className: "card-grid-layout-options",
+						children: [/* @__PURE__ */ (0, I.jsxs)(T, {
+							className: "card-grid-layout-option",
+							type: "button",
+							"aria-pressed": e.orientation === "VERTICAL",
+							variant: e.orientation === "VERTICAL" ? "outline-success" : "outline-secondary",
+							onClick: () => t("orientation", "VERTICAL"),
+							children: [
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-icon",
+									"aria-hidden": "true",
+									children: /* @__PURE__ */ (0, I.jsx)("span", {
+										className: "material-icons-outlined",
+										children: "splitscreen"
+									})
+								}),
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-title",
+									children: /* @__PURE__ */ (0, I.jsx)("strong", { children: "Vertical Cards" })
+								}),
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-description",
+									children: "Content sits above and below"
 								})
-							}),
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-title",
-								children: /* @__PURE__ */ (0, I.jsx)("strong", { children: "Vertical Cards" })
-							}),
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-description",
-								children: "Content sits above and below"
-							})
-						]
-					}), /* @__PURE__ */ (0, I.jsxs)(T, {
-						className: "card-grid-layout-option",
-						variant: e.orientation === "HORIZONTAL" ? "outline-success" : "outline-secondary",
-						onClick: () => t("orientation", "HORIZONTAL"),
-						children: [
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-icon",
-								children: /* @__PURE__ */ (0, I.jsx)("span", {
-									className: "material-icons-outlined",
-									children: "vertical_split"
+							]
+						}), /* @__PURE__ */ (0, I.jsxs)(T, {
+							className: "card-grid-layout-option",
+							type: "button",
+							"aria-pressed": e.orientation === "HORIZONTAL",
+							variant: e.orientation === "HORIZONTAL" ? "outline-success" : "outline-secondary",
+							onClick: () => t("orientation", "HORIZONTAL"),
+							children: [
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-icon",
+									"aria-hidden": "true",
+									children: /* @__PURE__ */ (0, I.jsx)("span", {
+										className: "material-icons-outlined",
+										children: "vertical_split"
+									})
+								}),
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-title",
+									children: /* @__PURE__ */ (0, I.jsx)("strong", { children: "Horizontal Cards" })
+								}),
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-description",
+									children: "Content sits side-by-side"
 								})
-							}),
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-title",
-								children: /* @__PURE__ */ (0, I.jsx)("strong", { children: "Horizontal Cards" })
-							}),
-							/* @__PURE__ */ (0, I.jsx)("p", {
-								className: "card-grid-layout-option-description",
-								children: "Content sits side-by-side"
-							})
-						]
-					})]
-				})
-			]
-		}), /* @__PURE__ */ (0, I.jsxs)(Y.Group, {
-			className: "card-studio-field card-studio-field--last",
-			children: [/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Background Color" }), /* @__PURE__ */ (0, I.jsx)(Jh, {
-				color: e.backgroundColor,
-				setColor: (e) => t("backgroundColor", e)
-			})]
-		})]
+							]
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, I.jsxs)(Y.Group, {
+				className: "card-studio-field",
+				role: "group",
+				"aria-label": "Highlight position",
+				children: [
+					/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Highlight position" }),
+					/* @__PURE__ */ (0, I.jsx)(Y.Text, { children: "Choose where highlighted text appears across all cards." }),
+					/* @__PURE__ */ (0, I.jsx)(k, {
+						direction: "horizontal",
+						className: "card-grid-layout-options",
+						children: ["start", "end"].map((e) => /* @__PURE__ */ (0, I.jsxs)(T, {
+							type: "button",
+							className: "card-grid-layout-option",
+							variant: n === e ? "outline-success" : "outline-secondary",
+							"aria-pressed": n === e,
+							onClick: () => t("highlightPosition", e),
+							children: [
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-icon",
+									"aria-hidden": "true",
+									children: /* @__PURE__ */ (0, I.jsx)("span", {
+										className: "material-icons-outlined",
+										children: r[e]
+									})
+								}),
+								/* @__PURE__ */ (0, I.jsx)("p", {
+									className: "card-grid-layout-option-title",
+									children: /* @__PURE__ */ (0, I.jsx)("strong", { children: e === "start" ? "Start" : "End" })
+								}),
+								/* @__PURE__ */ (0, I.jsxs)("p", {
+									className: "card-grid-layout-option-description",
+									children: [
+										"At the ",
+										e,
+										" of the card content"
+									]
+								})
+							]
+						}, e))
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, I.jsxs)(Y.Group, {
+				className: "card-studio-field card-studio-field--last",
+				children: [/* @__PURE__ */ (0, I.jsx)(Y.Label, { children: "Background Color" }), /* @__PURE__ */ (0, I.jsx)(Jh, {
+					color: e.backgroundColor,
+					setColor: (e) => t("backgroundColor", e)
+				})]
+			})
+		]
 	});
 }
 // node_modules/.pnpm/@tinymce+tinymce-react@6.3.1_react-dom@18.3.1_react@18.3.1__react@18.3.1_tinymce@8.10.2/node_modules/@tinymce/tinymce-react/lib/es2015/main/ts/components/EditorPropTypes.js
@@ -62838,7 +62897,7 @@ function YI({ initData: e }) {
 	});
 }
 // src/card/card-grid/studio-ui/StudioUI.css?inline
-var XI = ".icon-selector.dropdown-toggle:after{display:none}.icon-list-popup{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:292px;min-height:242px;max-height:300px;overflow:scroll}button:not(:disabled).icon-symbol{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:auto;color:var(--card-studio-icon-color,var(--pgn-color-gray-600));border:0}button:not(:disabled).icon-symbol:hover{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary))}button:not(:disabled).icon-symbol:focus{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary));border:0}.xblock-root .input-group .pgn__form-control-decorator-group{margin-right:0}.xblock-root .input-group .pgn__form-control-decorator-group .form-control{border-top-right-radius:0;border-bottom-right-radius:0}.pgn__modal-header.studio-header{padding:calc(var(--pgn-spacing-modal-inner-padding-base) / 2) var(--pgn-spacing-modal-header-padding-base-x);z-index:1}.studio-header-title{align-items:center;gap:var(--pgn-spacing-spacer-2,8px);display:flex}.studio-header-tabs-nav{flex-wrap:nowrap;padding-right:64px}.studio-header-tabs-nav .nav-link{appearance:none;font-family:inherit;font-size:inherit;line-height:inherit;cursor:pointer;background-color:#0000}.wrapper.xblock-iframe-content .xblock-v1-studio_view{display:flex}.xblock-root,.xblock-root .react-studio-block,.xblock-root .react-studio-block .container-fluid{height:100%}.react-studio-block{flex-grow:1}.react-studio-block *,.react-studio-block :before,.react-studio-block :after{box-sizing:border-box}.react-studio-block{margin-bottom:0!important}.xblock-actions{border-top:1px solid var(--pgn-color-gray-200);background:var(--pgn-color-white);z-index:1;justify-content:flex-end;gap:.5em;padding:.75em 1em;display:flex;position:sticky;bottom:0;box-shadow:0 -2px 6px #0000000d}.react-colorful{-webkit-user-select:none;user-select:none;cursor:default;flex-direction:column;width:200px;height:200px;display:flex;position:relative}.react-colorful__saturation{background-image:linear-gradient(#0000,#000),linear-gradient(90deg,#fff,#fff0);border-color:#0000 #0000 #000;border-bottom-style:solid;border-bottom-width:12px;border-radius:8px 8px 0 0;flex-grow:1;position:relative}.react-colorful__pointer-fill,.react-colorful__alpha-gradient{content:\"\";pointer-events:none;border-radius:inherit;position:absolute;inset:0}.react-colorful__alpha-gradient,.react-colorful__saturation{box-shadow:inset 0 0 0 1px #0000000d}.react-colorful__hue,.react-colorful__alpha{height:24px;position:relative}.react-colorful__hue{background:linear-gradient(90deg,red 0%,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,red 100%)}.react-colorful__last-control{border-radius:0 0 8px 8px}.react-colorful__interactive{border-radius:inherit;touch-action:none;outline:none;position:absolute;inset:0}.react-colorful__pointer{z-index:1;box-sizing:border-box;background-color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;position:absolute;transform:translate(-50%,-50%);box-shadow:0 2px 4px #0003}.react-colorful__interactive:focus .react-colorful__pointer{transform:translate(-50%,-50%)scale(1.1)}.react-colorful__alpha,.react-colorful__alpha-pointer{background-color:#fff;background-image:url(\"data:image/svg+xml,<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"16\\\" height=\\\"16\\\" fill-opacity=\\\".05\\\"><rect x=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/><rect y=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/></svg>\")}.react-colorful__saturation-pointer{z-index:3}.react-colorful__hue-pointer{z-index:2}.material-icons-outlined{text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;-moz-osx-font-smoothing:grayscale;font-feature-settings:\"liga\";direction:ltr;font-family:Material Icons Outlined;font-size:24px;font-style:normal;font-weight:400;line-height:1;display:inline-block}.card-studio{flex-direction:column;justify-content:space-between;min-height:635px;display:flex}.card-studio-tab-content{flex:auto;min-height:0}.card-studio-form{padding:var(--card-studio-padding,var(--pgn-spacing-spacer-3,16px))}.card-studio-field{margin-bottom:var(--card-studio-section-gap,var(--pgn-spacing-spacer-4,24px))}.card-studio-field--last{margin-bottom:0}.card-grid-layout-options{gap:var(--card-studio-gap,var(--pgn-spacing-spacer-3,16px));margin-top:var(--card-studio-gap,var(--pgn-spacing-spacer-3,16px))}.card-grid-layout-option{padding:var(--card-studio-section-padding,var(--pgn-spacing-spacer-4,24px));flex-direction:column;flex:1 1 0;display:flex}.card-grid-layout-option-icon,.card-grid-layout-option-title,.card-grid-layout-option-description{margin-top:0}.card-grid-layout-option-icon,.card-grid-layout-option-title{margin-bottom:var(--card-studio-row-gap,var(--pgn-spacing-spacer-2,8px))}.card-grid-layout-option-description{font-size:var(--card-studio-help-font-size,var(--pgn-typography-font-size-sm,.875rem));margin-bottom:0}", ZI = (e, t, n) => {
+var XI = ".icon-selector.dropdown-toggle:after{display:none}.icon-list-popup{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:292px;min-height:242px;max-height:300px;overflow:scroll}button:not(:disabled).icon-symbol{background-color:var(--card-studio-icon-background,var(--pgn-color-body-bg));width:auto;color:var(--card-studio-icon-color,var(--pgn-color-gray-600));border:0}button:not(:disabled).icon-symbol:hover{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary))}button:not(:disabled).icon-symbol:focus{background-color:var(--card-studio-icon-background-selected,var(--pgn-color-light));color:var(--card-studio-icon-color-selected,var(--pgn-color-primary));border:0}.xblock-root .input-group .pgn__form-control-decorator-group{margin-right:0}.xblock-root .input-group .pgn__form-control-decorator-group .form-control{border-top-right-radius:0;border-bottom-right-radius:0}.pgn__modal-header.studio-header{padding:calc(var(--pgn-spacing-modal-inner-padding-base) / 2) var(--pgn-spacing-modal-header-padding-base-x);z-index:1}.studio-header-title{align-items:center;gap:var(--pgn-spacing-spacer-2,8px);display:flex}.studio-header-tabs-nav{flex-wrap:nowrap;padding-right:64px}.studio-header-tabs-nav .nav-link{appearance:none;font-family:inherit;font-size:inherit;line-height:inherit;cursor:pointer;background-color:#0000}.wrapper.xblock-iframe-content .xblock-v1-studio_view{display:flex}.xblock-root,.xblock-root .react-studio-block,.xblock-root .react-studio-block .container-fluid{height:100%}.react-studio-block{flex-grow:1}.react-studio-block *,.react-studio-block :before,.react-studio-block :after{box-sizing:border-box}.react-studio-block{margin-bottom:0!important}.xblock-actions{border-top:1px solid var(--pgn-color-gray-200);background:var(--pgn-color-white);z-index:1;justify-content:flex-end;gap:.5em;padding:.75em 1em;display:flex;position:sticky;bottom:0;box-shadow:0 -2px 6px #0000000d}.react-colorful{-webkit-user-select:none;user-select:none;cursor:default;flex-direction:column;width:200px;height:200px;display:flex;position:relative}.react-colorful__saturation{background-image:linear-gradient(#0000,#000),linear-gradient(90deg,#fff,#fff0);border-color:#0000 #0000 #000;border-bottom-style:solid;border-bottom-width:12px;border-radius:8px 8px 0 0;flex-grow:1;position:relative}.react-colorful__pointer-fill,.react-colorful__alpha-gradient{content:\"\";pointer-events:none;border-radius:inherit;position:absolute;inset:0}.react-colorful__alpha-gradient,.react-colorful__saturation{box-shadow:inset 0 0 0 1px #0000000d}.react-colorful__hue,.react-colorful__alpha{height:24px;position:relative}.react-colorful__hue{background:linear-gradient(90deg,red 0%,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,red 100%)}.react-colorful__last-control{border-radius:0 0 8px 8px}.react-colorful__interactive{border-radius:inherit;touch-action:none;outline:none;position:absolute;inset:0}.react-colorful__pointer{z-index:1;box-sizing:border-box;background-color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;position:absolute;transform:translate(-50%,-50%);box-shadow:0 2px 4px #0003}.react-colorful__interactive:focus .react-colorful__pointer{transform:translate(-50%,-50%)scale(1.1)}.react-colorful__alpha,.react-colorful__alpha-pointer{background-color:#fff;background-image:url(\"data:image/svg+xml,<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"16\\\" height=\\\"16\\\" fill-opacity=\\\".05\\\"><rect x=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/><rect y=\\\"8\\\" width=\\\"8\\\" height=\\\"8\\\"/></svg>\")}.react-colorful__saturation-pointer{z-index:3}.react-colorful__hue-pointer{z-index:2}.material-icons-outlined{text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;-moz-osx-font-smoothing:grayscale;font-feature-settings:\"liga\";direction:ltr;font-family:Material Icons Outlined;font-size:24px;font-style:normal;font-weight:400;line-height:1;display:inline-block}.card-studio{flex-direction:column;justify-content:space-between;min-height:635px;display:flex}.card-studio-tab-content{flex:auto;min-height:0}.card-studio-form{padding:var(--card-studio-padding,var(--pgn-spacing-spacer-3,16px))}.card-studio-field{margin-bottom:var(--card-studio-section-gap,var(--pgn-spacing-spacer-4,24px))}.card-studio-field--last{margin-bottom:0}.card-studio-form .card-grid-layout-options{align-items:stretch;gap:var(--card-studio-gap,var(--pgn-spacing-spacer-3,16px));margin-top:var(--card-studio-gap,var(--pgn-spacing-spacer-3,16px));flex-wrap:wrap}.card-grid-layout-option{overflow-wrap:anywhere;min-width:0;padding:var(--card-studio-section-padding,var(--pgn-spacing-spacer-4,24px));flex-direction:column;flex:14rem;display:flex}.card-grid-layout-option[aria-pressed=true]{box-shadow:inset 0 0 0 2px}.card-grid-layout-option-icon,.card-grid-layout-option-title,.card-grid-layout-option-description{margin-top:0}.card-grid-layout-option-icon,.card-grid-layout-option-title{margin-bottom:var(--card-studio-row-gap,var(--pgn-spacing-spacer-2,8px))}.card-grid-layout-option-description{font-size:var(--card-studio-help-font-size,var(--pgn-typography-font-size-sm,.875rem));margin-bottom:0}", ZI = (e, t, n) => {
 	let r = A(e);
 	n.data.cards && n.data.cards.length || (n.data.cards = [GI()]);
 	let i = r.parentElement?.parentElement;

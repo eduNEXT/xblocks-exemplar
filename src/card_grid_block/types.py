@@ -7,7 +7,8 @@ These need to be in sync with the frontend types. Update the corresponding
 types in the `frontend/src/card/card-grid/types.ts` file, when making changes here.
 """
 
-from typing import Annotated
+from typing import Annotated, Literal
+
 from pydantic import AfterValidator, BaseModel
 
 from exemplar_common.card_types import CardData, Orientation
@@ -30,6 +31,7 @@ class InitData(BaseModel):
 
     # Alignment of the content in the cards.
     orientation: Orientation
+    highlightPosition: Literal["start", "end"] = "end"
 
     # Background color of the block
     backgroundColor: str = "#FFFFFF"

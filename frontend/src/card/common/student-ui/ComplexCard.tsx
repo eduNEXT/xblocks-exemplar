@@ -21,6 +21,7 @@ interface ComplexCardProps {
   data: CardData;
   imageFit?: ImageFit;
   imagePosition?: ImageData['position'];
+  highlightFirst?: boolean;
 }
 
 interface ContentLayoutProps {
@@ -28,6 +29,7 @@ interface ContentLayoutProps {
   secondaryContent: CardData['secondaryContent'];
   imageFit?: ImageFit;
   imagePosition?: ImageData['position'];
+  highlightFirst?: boolean;
 }
 
 export const ContentLayout = ({
@@ -35,6 +37,7 @@ export const ContentLayout = ({
   secondaryContent,
   imageFit = 'cover',
   imagePosition = 'start',
+  highlightFirst = false,
   children,
 }: PropsWithChildren<ContentLayoutProps>) => {
   let secondaryContentElement = null;
@@ -83,14 +86,21 @@ export const ContentLayout = ({
       ? 'complex-card-layout complex-card-layout--horizontal'
       : 'complex-card-layout complex-card-layout--vertical';
 
+  const showHighlightFirst =
+    highlightFirst && secondaryContent?.kind === 'CONTENT_HIGHLIGHT';
+  const secondaryPanel = (
+    <div className="complex-card-layout-panel complex-card-layout-panel--secondary">
+      {secondaryContentElement}
+    </div>
+  );
+
   return (
     <div className={layoutClass}>
+      {showHighlightFirst && secondaryPanel}
       <div className="complex-card-layout-panel complex-card-layout-panel--primary">
         {children}
       </div>
-      <div className="complex-card-layout-panel complex-card-layout-panel--secondary">
-        {secondaryContentElement}
-      </div>
+      {!showHighlightFirst && secondaryPanel}
     </div>
   );
 };
@@ -100,6 +110,7 @@ export default function ComplexCard({
   data,
   imageFit = 'cover',
   imagePosition = 'start',
+  highlightFirst = false,
 }: ComplexCardProps) {
   // Use minWidth so 768px matches Grid's tablet layout; small.maxWidth can include it.
   const isTabletUp = useMediaQuery({ minWidth: breakpoints.medium.minWidth });
@@ -139,6 +150,7 @@ export default function ComplexCard({
         secondaryContent={data.secondaryContent}
         imageFit={imageFit}
         imagePosition={imagePosition}
+        highlightFirst={highlightFirst}
       >
         <Card.Body
           className={

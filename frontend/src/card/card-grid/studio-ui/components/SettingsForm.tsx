@@ -9,9 +9,19 @@ import type { InitData } from '@/card/card-grid/types';
 export default function SettingsForm() {
   const { values, setFieldValue } = useFormikContext<InitData>();
 
+  const highlightPosition = values.highlightPosition ?? 'end';
+  const icons =
+    values.orientation === 'VERTICAL'
+      ? { start: 'arrow_upward', end: 'arrow_downward' }
+      : { start: 'arrow_back', end: 'arrow_forward' };
+
   return (
     <div className="card-studio-form">
-      <Form.Group className="card-studio-field">
+      <Form.Group
+        className="card-studio-field"
+        role="group"
+        aria-label="Card Layout"
+      >
         <Form.Label>Card Layout</Form.Label>
         <Form.Text>
           Choose whether cards in this grid use a vertical or horizontal layout.
@@ -19,6 +29,8 @@ export default function SettingsForm() {
         <Stack direction="horizontal" className="card-grid-layout-options">
           <Button
             className="card-grid-layout-option"
+            type="button"
+            aria-pressed={values.orientation === 'VERTICAL'}
             variant={
               values.orientation === 'VERTICAL'
                 ? 'outline-success'
@@ -26,7 +38,7 @@ export default function SettingsForm() {
             }
             onClick={() => setFieldValue('orientation', 'VERTICAL')}
           >
-            <p className="card-grid-layout-option-icon">
+            <p className="card-grid-layout-option-icon" aria-hidden="true">
               <span className="material-icons-outlined">splitscreen</span>
             </p>
             <p className="card-grid-layout-option-title">
@@ -38,6 +50,8 @@ export default function SettingsForm() {
           </Button>
           <Button
             className="card-grid-layout-option"
+            type="button"
+            aria-pressed={values.orientation === 'HORIZONTAL'}
             variant={
               values.orientation === 'HORIZONTAL'
                 ? 'outline-success'
@@ -45,7 +59,7 @@ export default function SettingsForm() {
             }
             onClick={() => setFieldValue('orientation', 'HORIZONTAL')}
           >
-            <p className="card-grid-layout-option-icon">
+            <p className="card-grid-layout-option-icon" aria-hidden="true">
               <span className="material-icons-outlined">vertical_split</span>
             </p>
             <p className="card-grid-layout-option-title">
@@ -55,6 +69,44 @@ export default function SettingsForm() {
               Content sits side-by-side
             </p>
           </Button>
+        </Stack>
+      </Form.Group>
+      <Form.Group
+        className="card-studio-field"
+        role="group"
+        aria-label="Highlight position"
+      >
+        <Form.Label>Highlight position</Form.Label>
+        <Form.Text>
+          Choose where highlighted text appears across all cards.
+        </Form.Text>
+        <Stack direction="horizontal" className="card-grid-layout-options">
+          {(['start', 'end'] as const).map((position) => (
+            <Button
+              key={position}
+              type="button"
+              className="card-grid-layout-option"
+              variant={
+                highlightPosition === position
+                  ? 'outline-success'
+                  : 'outline-secondary'
+              }
+              aria-pressed={highlightPosition === position}
+              onClick={() => setFieldValue('highlightPosition', position)}
+            >
+              <p className="card-grid-layout-option-icon" aria-hidden="true">
+                <span className="material-icons-outlined">
+                  {icons[position]}
+                </span>
+              </p>
+              <p className="card-grid-layout-option-title">
+                <strong>{position === 'start' ? 'Start' : 'End'}</strong>
+              </p>
+              <p className="card-grid-layout-option-description">
+                At the {position} of the card content
+              </p>
+            </Button>
+          ))}
         </Stack>
       </Form.Group>
       <Form.Group className="card-studio-field card-studio-field--last">

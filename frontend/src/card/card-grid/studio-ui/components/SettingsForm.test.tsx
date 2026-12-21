@@ -80,6 +80,38 @@ describe('Card Grid > SettingsForm', () => {
     });
   });
 
+  it('keeps the highlight selection and updates the icons when the layout changes', async () => {
+    const user = userEvent.setup();
+    await renderForm(makeInitData({ orientation: 'VERTICAL' }));
+    const tile = (name: RegExp) => screen.getByRole('button', { name });
+    const start = tile(/^Start At the start of the card content$/);
+    const end = tile(/^End At the end of the card content$/);
+    expect(end).toHaveAttribute('aria-pressed', 'true');
+    expect(start).toHaveTextContent('arrow_upward');
+    await user.click(start);
+    await user.click(tile(/Horizontal Cards/));
+    expect(start).toHaveAttribute('aria-pressed', 'true');
+    expect(start).toHaveTextContent('arrow_back');
+    expect(end).toHaveTextContent('arrow_forward');
+    await user.click(end);
+    await user.click(tile(/Vertical Cards/));
+    expect(end).toHaveAttribute('aria-pressed', 'true');
+    expect(end).toHaveTextContent('arrow_downward');
+  });
+
+  it('names both groups and exposes pressed state without icon names', async () => {
+    await renderForm(makeInitData({ orientation: 'VERTICAL' }));
+    for (const name of ['Card Layout', 'Highlight position']) {
+      expect(screen.getByRole('group', { name })).toBeInTheDocument();
+    }
+    for (const [name, pressed] of [
+      [/^Vertical Cards/, true],
+      [/^Horizontal Cards/, false],
+    ] as const) {
+      expect(screen.getByRole('button', { name, pressed })).toBeInTheDocument();
+    }
+  });
+
   describe('Background color', () => {
     it('shows the color from the init data', async () => {
       const { container } = await renderForm(

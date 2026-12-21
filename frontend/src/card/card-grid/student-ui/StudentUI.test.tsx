@@ -179,6 +179,54 @@ describe('Card Grid StudentUI', () => {
     },
   );
 
+  it.each([
+    ['VERTICAL', undefined, false],
+    ['VERTICAL', 'start', true],
+    ['HORIZONTAL', 'start', true],
+  ] as const)(
+    'orders every highlight for %s / %s',
+    (orientation, highlightPosition, first) => {
+      const highlights = [4, 5].map(
+        (id): CardData => ({
+          id,
+          name: 'Card ' + id,
+          title: 'Body ' + id,
+          secondaryContent: {
+            kind: 'CONTENT_HIGHLIGHT',
+            title: 'Detail ' + id,
+            subtitle: '',
+            description: '',
+          },
+        }),
+      );
+      const initData = makeInitData({
+        cards: [...highlights, mockCards[1]],
+        orientation,
+        highlightPosition,
+      });
+      const { container } = render(
+        <StudentUI runtime={mockRuntime} initData={initData} />,
+      );
+      expect(
+        container.querySelector('.card-grid-xblock--highlight-start') !== null,
+      ).toBe(first);
+      for (const { id } of highlights) {
+        const body = screen.getByText('Body ' + id);
+        const detail = screen.getByText('Detail ' + id);
+        expect(body.compareDocumentPosition(detail)).toBe(
+          first
+            ? Node.DOCUMENT_POSITION_PRECEDING
+            : Node.DOCUMENT_POSITION_FOLLOWING,
+        );
+      }
+      expect(
+        screen
+          .getByText('Card 2')
+          .compareDocumentPosition(screen.getByText('Hello')),
+      ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    },
+  );
+
   it('marks highlights and updates the vertical layout scope when orientation changes', () => {
     const highlight: CardData = {
       id: 4,
