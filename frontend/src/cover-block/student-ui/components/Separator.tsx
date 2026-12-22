@@ -6,7 +6,7 @@ import type { CoverBlockFields } from '../../apiTypes.ts';
 const Separator: React.FC<CoverBlockFields> = (props) => {
   const styles = deriveStyles(props);
   return (
-    <div className="separator-cover" data-testid="separator">
+    <div className="xblock-cover-block separator-cover" data-testid="separator">
       <div className="separator-cover-image-container">
         <img
           className="separator-cover-image"

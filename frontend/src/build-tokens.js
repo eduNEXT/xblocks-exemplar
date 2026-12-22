@@ -151,7 +151,7 @@ const getXBlockStyleDictionaryConfig = (block) => ({
           destination: `${block.path}/styles/variables.css`,
           filter: 'isSource',
           options: {
-            selector: `.${block.path}`,
+            selector: `.xblock-${block.path}`,
             outputReferences: true,
           },
         },

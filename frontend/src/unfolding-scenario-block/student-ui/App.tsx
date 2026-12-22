@@ -16,7 +16,7 @@ const MODAL_MAGIC_STRING = 'unfolding-scenario-modal';
  * the default palette, so the block always has one.
  */
 const wrapperClass = (colorVariant: string | null | undefined): string =>
-  `xblock-unfolding-scenario-wrapper ${paletteClass(colorVariant)}`;
+  `xblock-unfolding-scenario-block xblock-unfolding-scenario-wrapper ${paletteClass(colorVariant)}`;
 
 // This app is an entry point for two separate views:
 // 1. the intro page loaded in the normal content iframe along with other course content,

@@ -6,7 +6,7 @@ import type { CoverBlockFields } from '../../apiTypes.ts';
 const CourseCover: React.FC<CoverBlockFields> = (props) => {
   const styles = deriveStyles(props);
   return (
-    <div className="course-cover" data-testid="course-cover">
+    <div className="xblock-cover-block course-cover" data-testid="course-cover">
       <div className="course-cover-image-container">
         <img
           className="course-cover-image"

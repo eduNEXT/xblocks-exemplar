@@ -8,7 +8,10 @@ const SectionCover: React.FC<CoverBlockFields> = (props) => {
     ? 'section-cover--image-left'
     : 'section-cover--image-right';
   return (
-    <div className={`section-cover ${layoutClass}`} data-testid="section-cover">
+    <div
+      className={`xblock-cover-block section-cover ${layoutClass}`}
+      data-testid="section-cover"
+    >
       <Row className="section-cover-layout">
         <Col xs={12} lg={5} className="section-cover-image-column">
           <img
