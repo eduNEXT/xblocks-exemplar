@@ -1,8 +1,8 @@
 import { Col, Row } from '@openedx/paragon';
 import { useRef } from 'react';
+import { GridCard } from './GridCard';
 import { useRowImageProportions } from './useRowImageProportions';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
-import ComplexCard from '@/card/common/student-ui/ComplexCard';
 import type { InitData } from '@/card/card-grid/types';
 
 interface StudentUIProps {
@@ -64,30 +64,13 @@ function StudentUI({
         </Row>
         <Row ref={rowRef} className="card-grid-cards-row">
           {cards.map((c, i) => (
-            <Col
-              {...sizes}
-              className={`card-grid-card-column${c.secondaryContent?.kind === 'CONTENT_HIGHLIGHT' ? ' card-grid-card-column--highlight' : ''}`}
-              {...(i === 0 && offset)}
+            <GridCard
               key={c.id ?? i}
-            >
-              <ComplexCard
-                imageSize={
-                  orientation === 'VERTICAL' &&
-                  c.secondaryContent?.kind === 'IMAGE'
-                    ? (c.secondaryContent.size ?? '1/3')
-                    : undefined
-                }
-                imageFit={orientation === 'HORIZONTAL' ? 'contain' : 'cover'}
-                imagePosition={
-                  c.secondaryContent?.kind === 'IMAGE'
-                    ? c.secondaryContent.position
-                    : undefined
-                }
-                orientation={orientation}
-                highlightFirst={highlightFirst}
-                data={c}
-              />
-            </Col>
+              data={c}
+              orientation={orientation}
+              highlightFirst={highlightFirst}
+              columnSizes={i === 0 ? { ...sizes, ...offset } : sizes}
+            />
           ))}
         </Row>
         <Row className="card-grid-footer-row">
