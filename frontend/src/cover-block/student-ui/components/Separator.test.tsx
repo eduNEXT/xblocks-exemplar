@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@opencraft/xblock-react-utils/testing';
 import { initDataFactory } from '../../lib/specHelpers.tsx';
-import type { DescriptionAlignment } from '../../apiTypes.ts';
+import type { TextAlignment } from '../../apiTypes.ts';
 import Separator from './Separator.tsx';
 
 describe('Separator.tsx', () => {
@@ -14,7 +14,7 @@ describe('Separator.tsx', () => {
     'positions all text together at %s',
     (position) => {
       const data = initDataFactory({
-        description_alignment: position as DescriptionAlignment,
+        text_alignment: position as TextAlignment,
       });
       const screen = render(<Separator {...data} />);
       const block = screen.getByTestId('separator');
@@ -30,7 +30,7 @@ describe('Separator.tsx', () => {
     'preserves the original layout for %s',
     (position) => {
       const data = initDataFactory({
-        description_alignment: position as DescriptionAlignment | undefined,
+        text_alignment: position as TextAlignment | undefined,
       });
       const screen = render(<Separator {...data} />);
       expect(screen.getByText(data.description).parentElement).toBe(
@@ -40,13 +40,13 @@ describe('Separator.tsx', () => {
     },
   );
   it.each(['center', 'left', 'right', 'top', 'bottom'])(
-    'omits blank headings when the description is at %s',
+    'omits blank headings when the text is at %s',
     (position) => {
       const data = initDataFactory({
         top_header: '',
         main_header: '  ',
         subheader: '',
-        description_alignment: position as DescriptionAlignment,
+        text_alignment: position as TextAlignment,
       });
       const screen = render(<Separator {...data} />);
       const block = screen.getByTestId('separator');
@@ -63,7 +63,7 @@ describe('Separator.tsx', () => {
   it('positions headings even without a description', () => {
     const data = initDataFactory({
       description: '  ',
-      description_alignment: 'bottom' as DescriptionAlignment,
+      text_alignment: 'bottom' as TextAlignment,
     });
     const screen = render(<Separator {...data} />);
     const block = screen.getByTestId('separator');

@@ -2,18 +2,14 @@ import { Col, Form, Row } from '@openedx/paragon';
 import { Field, useField } from 'formik';
 import { URLFilePickerWrapper } from '../../../shared/components/URLFilePickerWrapper.tsx';
 import type { XBlockConfig } from '../../../types.ts';
-import {
-  Variant,
-  ImagePosition,
-  DescriptionAlignment,
-} from '../../apiTypes.ts';
+import { Variant, ImagePosition, TextAlignment } from '../../apiTypes.ts';
 
 const CoverForm = () => {
   const [variant] = useField<Variant>('variant');
   const [imagePosition] = useField<ImagePosition>('image_position');
   const [mediaUrl, , { setValue: setMediaUrl }] = useField<string>('media_url');
   const [description] = useField<string>('description');
-  const [alignment] = useField<DescriptionAlignment>('description_alignment');
+  const [alignment] = useField<TextAlignment>('text_alignment');
   const colorsEnabled = variant.value !== Variant.section;
   const sectionVariant = variant.value === Variant.section;
   const mainColumSizes = {
@@ -64,13 +60,13 @@ const CoverForm = () => {
             <Form.Control
               as="select"
               {...alignment}
-              value={alignment.value ?? DescriptionAlignment.center}
+              value={alignment.value ?? TextAlignment.center}
             >
-              <option value={DescriptionAlignment.top}>Top</option>
-              <option value={DescriptionAlignment.bottom}>Bottom</option>
-              <option value={DescriptionAlignment.left}>Left</option>
-              <option value={DescriptionAlignment.right}>Right</option>
-              <option value={DescriptionAlignment.center}>Center</option>
+              <option value={TextAlignment.top}>Top</option>
+              <option value={TextAlignment.bottom}>Bottom</option>
+              <option value={TextAlignment.left}>Left</option>
+              <option value={TextAlignment.right}>Right</option>
+              <option value={TextAlignment.center}>Center</option>
             </Form.Control>
           </Form.Group>
         )}

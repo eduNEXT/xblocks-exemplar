@@ -1,5 +1,5 @@
 import { n as e, t } from "./rolldown-runtime-CYdcPHCu.js";
-import { C as n, S as r, _ as i, a, b as o, c as s, d as c, f as l, g as u, h as d, i as f, l as p, m, n as h, o as g, p as _, r as v, s as y, t as b, u as x, v as S, x as C, y as w } from "./dist-aaUs2o--.js";
+import { C as n, S as r, _ as i, a, b as o, c as s, d as c, f as l, g as u, h as d, i as f, l as p, m, n as h, o as g, p as _, r as v, s as y, t as b, u as x, v as S, x as C, y as w } from "./dist-gmNWkE4Y.js";
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/ActionRow/index.js
 var T = /* @__PURE__ */ e(n()), E = /* @__PURE__ */ e(r());
 function D({ as: e = "div", isStacked: t = !1, children: n, ...r }) {
@@ -8991,7 +8991,7 @@ var A_ = (0, T.createContext)(null), j_ = () => (0, T.useContext)(A_), $ = s(), 
 		})
 	] }) : e;
 }, P_ = () => {
-	let [e] = b_("variant"), [t] = b_("image_position"), [n, , { setValue: r }] = b_("media_url"), [o] = b_("description"), [s] = b_("description_alignment"), c = e.value !== y.section, l = e.value === y.section, d = {
+	let [e] = b_("variant"), [t] = b_("image_position"), [n, , { setValue: r }] = b_("media_url"), [o] = b_("description"), [s] = b_("text_alignment"), c = e.value !== y.section, l = e.value === y.section, d = {
 		xs: 12,
 		sm: c ? 8 : 12,
 		lg: c ? 10 : 12
@@ -9052,26 +9052,26 @@ var A_ = (0, T.createContext)(null), j_ = () => (0, T.useContext)(A_), $ = s(), 
 					children: [/* @__PURE__ */ (0, $.jsx)(K.Label, { children: "Text alignment" }), /* @__PURE__ */ (0, $.jsxs)(K.Control, {
 						as: "select",
 						...s,
-						value: s.value ?? a.center,
+						value: s.value ?? g.center,
 						children: [
 							/* @__PURE__ */ (0, $.jsx)("option", {
-								value: a.top,
+								value: g.top,
 								children: "Top"
 							}),
 							/* @__PURE__ */ (0, $.jsx)("option", {
-								value: a.bottom,
+								value: g.bottom,
 								children: "Bottom"
 							}),
 							/* @__PURE__ */ (0, $.jsx)("option", {
-								value: a.left,
+								value: g.left,
 								children: "Left"
 							}),
 							/* @__PURE__ */ (0, $.jsx)("option", {
-								value: a.right,
+								value: g.right,
 								children: "Right"
 							}),
 							/* @__PURE__ */ (0, $.jsx)("option", {
-								value: a.center,
+								value: g.center,
 								children: "Center"
 							})
 						]
@@ -9120,10 +9120,10 @@ var A_ = (0, T.createContext)(null), j_ = () => (0, T.useContext)(A_), $ = s(), 
 						as: "select",
 						...t,
 						children: [/* @__PURE__ */ (0, $.jsx)("option", {
-							value: g.right,
+							value: a.right,
 							children: "Image Right"
 						}), /* @__PURE__ */ (0, $.jsx)("option", {
-							value: g.left,
+							value: a.left,
 							children: "Image Left"
 						})]
 					})]

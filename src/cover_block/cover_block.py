@@ -17,8 +17,8 @@ from exemplar_common.utils import strip_html_for_search
 from exemplar_common.xblock_config import get_xblock_config, XBlockView
 from .types import (
     CoverBlockFields,
-    DescriptionAlignment,
     ImagePosition,
+    TextAlignment,
     WorkbenchScenario,
 )
 
@@ -117,9 +117,9 @@ class CoverBlock(XBlock):
         scope=Scope.content,
         help="Description text color",
     )
-    description_alignment = String(
+    text_alignment = String(
         display_name="Text alignment",
-        default=DescriptionAlignment.CENTER.value,
+        default=TextAlignment.CENTER.value,
         scope=Scope.content,
         help="Position of the headings and description on separator covers.",
     )
@@ -190,7 +190,7 @@ class CoverBlock(XBlock):
             subheader_color=self.subheader_color,
             description=self.description,
             description_color=self.description_color,
-            description_alignment=self.description_alignment,
+            text_alignment=self.text_alignment,
             media_url=media_with_fallback(self.media_url),
             media_alt_text=self.media_alt_text,
             image_position=self.image_position,

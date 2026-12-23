@@ -1,15 +1,14 @@
 import * as React from 'react';
 import { Col, Row } from '@openedx/paragon';
 import { deriveStyles } from '../../lib/utils.ts';
-import { type CoverBlockFields, DescriptionAlignment } from '../../apiTypes.ts';
+import { type CoverBlockFields, TextAlignment } from '../../apiTypes.ts';
 
 const Separator: React.FC<CoverBlockFields> = (props) => {
   const styles = deriveStyles(props);
-  // Keep the existing field name so saved Separator settings still work.
   const position =
-    props.description_alignment === DescriptionAlignment.center
+    props.text_alignment === TextAlignment.center
       ? undefined
-      : props.description_alignment;
+      : props.text_alignment;
   return (
     <div
       className="xblock-cover-block separator-cover"

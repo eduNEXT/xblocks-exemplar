@@ -1,5 +1,5 @@
 import "./rolldown-runtime-CYdcPHCu.js";
-import { C as e, _ as t, a as n, c as r, g as i, n as a, o, s } from "./dist-aaUs2o--.js";
+import { C as e, _ as t, a as n, c as r, g as i, n as a, o, s } from "./dist-gmNWkE4Y.js";
 e();
 var c = (e, t) => t ? t.match(/^#([0-9]|[a-f]){6}$/i) ? { color: t } : (console.error(`Bogus color found for ${e}: ${t}`), {}) : {}, l = (e) => ({
 	top_header: c("top_header", e.top_header_color),
@@ -58,9 +58,9 @@ var c = (e, t) => t ? t.match(/^#([0-9]|[a-f]){6}$/i) ? { color: t } : (console.
 		})]
 	});
 }, f = (e) => {
-	let n = e.image_position === o.left ? "section-cover--image-left" : "section-cover--image-right";
+	let r = e.image_position === n.left ? "section-cover--image-left" : "section-cover--image-right";
 	return /* @__PURE__ */ (0, u.jsx)("div", {
-		className: `xblock-cover-block section-cover ${n}`,
+		className: `xblock-cover-block section-cover ${r}`,
 		"data-testid": "section-cover",
 		children: /* @__PURE__ */ (0, u.jsxs)(i, {
 			className: "section-cover-layout",
@@ -102,11 +102,11 @@ var c = (e, t) => t ? t.match(/^#([0-9]|[a-f]){6}$/i) ? { color: t } : (console.
 		})
 	});
 }, p = (e) => {
-	let r = l(e), a = e.description_alignment === n.center ? void 0 : e.description_alignment;
+	let n = l(e), r = e.text_alignment === o.center ? void 0 : e.text_alignment;
 	return /* @__PURE__ */ (0, u.jsxs)("div", {
 		className: "xblock-cover-block separator-cover",
 		"data-testid": "separator",
-		"data-alignment": a,
+		"data-alignment": r,
 		children: [/* @__PURE__ */ (0, u.jsx)("div", {
 			className: "separator-cover-image-container",
 			children: /* @__PURE__ */ (0, u.jsx)("img", {
@@ -127,22 +127,22 @@ var c = (e, t) => t ? t.match(/^#([0-9]|[a-f]){6}$/i) ? { color: t } : (console.
 					children: [
 						e.top_header?.trim() && /* @__PURE__ */ (0, u.jsx)("div", {
 							className: "separator-cover-top-header",
-							style: r.top_header,
+							style: n.top_header,
 							children: e.top_header
 						}),
 						e.main_header?.trim() && /* @__PURE__ */ (0, u.jsx)("h1", {
 							className: "separator-cover-main-header",
-							style: r.main_header,
+							style: n.main_header,
 							children: e.main_header
 						}),
 						e.subheader?.trim() && /* @__PURE__ */ (0, u.jsx)("h4", {
 							className: "separator-cover-subheader",
-							style: r.subheader,
+							style: n.subheader,
 							children: e.subheader
 						}),
 						e.description?.trim() && /* @__PURE__ */ (0, u.jsx)("p", {
 							className: "separator-cover-description",
-							style: r.description,
+							style: n.description,
 							children: e.description
 						})
 					]

@@ -135,7 +135,7 @@ describe('App.tsx', () => {
     $.mockjax({
       url: '/handler/studio_save',
       method: 'POST',
-      data: JSON.stringify({ ...data, description_alignment: 'right' }),
+      data: JSON.stringify({ ...data, text_alignment: 'right' }),
       contentType: 'application/json',
       responseText: {},
     });

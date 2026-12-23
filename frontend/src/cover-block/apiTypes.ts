@@ -19,7 +19,7 @@ export interface CoverBlockFields {
   subheader_color: string;
   description: string;
   description_color: string;
-  description_alignment?: DescriptionAlignment;
+  text_alignment?: TextAlignment;
   media_url: string;
   media_alt_text: string;
   image_position?: ImagePosition;
@@ -30,7 +30,7 @@ export const enum Variant {
   course = "course",
   separator = "separator"
 }
-export const enum DescriptionAlignment {
+export const enum TextAlignment {
   top = "top",
   bottom = "bottom",
   left = "left",
