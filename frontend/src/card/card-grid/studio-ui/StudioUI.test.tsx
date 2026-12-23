@@ -65,6 +65,79 @@ beforeEach(() => {
 });
 
 describe('Studio UI', () => {
+  it('saves independent image sizes through background and orientation changes', async () => {
+    const user = userEvent.setup();
+    const cards = [1, 2].map((id) => ({
+      id,
+      name: `Photo ${id}`,
+      title: `Photo ${id}`,
+      secondaryContent: {
+        kind: 'IMAGE' as const,
+        location: '/photo.svg',
+        altText: 'Landscape',
+      },
+    }));
+    renderWithConfig(
+      <StudioUI
+        initData={{ ...defaultInitData, cards, orientation: 'VERTICAL' }}
+      />,
+    );
+    const imageSize = () =>
+      screen.getByRole('combobox', { name: 'Image size' });
+    expect(imageSize()).toHaveValue('1/3');
+    expect(
+      within(imageSize())
+        .getAllByRole('option')
+        .map((option) => option.textContent),
+    ).toEqual(['1/3 — 800 × 534 px', '2/3 — 800 × 1068 px']);
+    expect(imageSize()).toHaveAccessibleDescription(
+      /less than the selected share/,
+    );
+    await user.selectOptions(imageSize(), '2/3');
+    await user.click(screen.getByText('Photo 2'));
+    expect(imageSize()).toHaveValue('1/3');
+    await user.click(screen.getByText('Photo 1'));
+    expect(imageSize()).toHaveValue('2/3');
+    await user.click(
+      screen.getByRole('checkbox', { name: 'Use image as card background' }),
+    );
+    expect(
+      screen.queryByRole('combobox', { name: 'Image size' }),
+    ).not.toBeInTheDocument();
+    await user.click(
+      screen.getByRole('checkbox', { name: 'Use image as card background' }),
+    );
+    expect(imageSize()).toHaveValue('2/3');
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
+    await user.click(screen.getByRole('button', { name: /Horizontal Cards/ }));
+    await user.click(screen.getByRole('tab', { name: 'Content' }));
+    expect(
+      screen.queryByRole('combobox', { name: 'Image size' }),
+    ).not.toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
+    await user.click(screen.getByRole('button', { name: /Vertical Cards/ }));
+    await user.click(screen.getByRole('tab', { name: 'Content' }));
+    expect(imageSize()).toHaveValue('2/3');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(saveStudioBlock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          cards: [
+            {
+              ...cards[0],
+              secondaryContent: {
+                ...cards[0].secondaryContent,
+                size: '2/3',
+                useAsBackground: false,
+              },
+            },
+            cards[1],
+          ],
+        }),
+      }),
+    );
+  });
+
   it('saves independent image positions through card, background and layout changes', async () => {
     const user = userEvent.setup();
     const cards = [1, 2].map((id) => ({

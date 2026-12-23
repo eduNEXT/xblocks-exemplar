@@ -10,7 +10,10 @@ export default function ContentForm() {
 
   return (
     <div>
-      <CardListEditor enableImagePosition />
+      <CardListEditor
+        enableImagePosition
+        enableImageSize={values.orientation === 'VERTICAL'}
+      />
       <Form.Group className="card-studio-field">
         <Form.Label>Leading Content</Form.Label>
         <Form.Text muted>

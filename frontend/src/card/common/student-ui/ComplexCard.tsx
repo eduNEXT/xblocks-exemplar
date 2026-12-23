@@ -21,6 +21,7 @@ interface ComplexCardProps {
   data: CardData;
   imageFit?: ImageFit;
   imagePosition?: ImageData['position'];
+  imageSize?: ImageData['size'];
   highlightFirst?: boolean;
 }
 
@@ -110,6 +111,7 @@ export default function ComplexCard({
   data,
   imageFit = 'cover',
   imagePosition = 'start',
+  imageSize,
   highlightFirst = false,
 }: ComplexCardProps) {
   // Use minWidth so 768px matches Grid's tablet layout; small.maxWidth can include it.
@@ -119,6 +121,7 @@ export default function ComplexCard({
   const imageContent =
     data.secondaryContent?.kind === 'IMAGE' ? data.secondaryContent : null;
   const useImageBackground = imageContent?.useAsBackground ?? false;
+  const sizeImage = Boolean(imageSize && imageContent && !useImageBackground);
   const isTextOnly = data.secondaryContent?.kind === 'TEXT_ONLY';
   let cardClassName = 'complex-card';
   if (useImageBackground) {
@@ -130,6 +133,10 @@ export default function ComplexCard({
   if (imageContent && !useImageBackground && imagePosition === 'end') {
     cardClassName += ' complex-card--image-end';
   }
+  if (sizeImage) {
+    cardClassName += ' complex-card--sized-image';
+    if (imageSize === '2/3') cardClassName += ' complex-card--image-two-thirds';
+  }
   if (isTextOnly) {
     cardClassName += ' complex-card--text-only';
   }
@@ -138,6 +145,31 @@ export default function ComplexCard({
         '--ccblk-card-background-image': `url("${imageContent?.location}")`,
       } as CSSProperties)
     : undefined;
+
+  const bodyContent = (
+    <>
+      <Card.Header title={data.title} subtitle={data.subtitle} />
+      {data.description && <Card.Section>{data.description}</Card.Section>}
+      {data.ctaLabel && data.ctaLink && (
+        <Card.Section className="complex-card-cta-section">
+          <Button
+            variant="accent"
+            className="complex-card-cta-button rounded-pill"
+            href={data.ctaLink}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <strong>{data.ctaLabel}</strong>
+          </Button>
+        </Card.Section>
+      )}
+      {data.secondaryContent?.kind === 'HOVER_LIST' && (
+        <Card.Section>
+          <HoverList {...data.secondaryContent} />
+        </Card.Section>
+      )}
+    </>
+  );
 
   return (
     <Card
@@ -161,25 +193,10 @@ export default function ComplexCard({
               : 'complex-card-body'
           }
         >
-          <Card.Header title={data.title} subtitle={data.subtitle} />
-          {data.description && <Card.Section>{data.description}</Card.Section>}
-          {data.ctaLabel && data.ctaLink && (
-            <Card.Section className="complex-card-cta-section">
-              <Button
-                variant="accent"
-                className="complex-card-cta-button rounded-pill"
-                href={data.ctaLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <strong>{data.ctaLabel}</strong>
-              </Button>
-            </Card.Section>
-          )}
-          {data.secondaryContent?.kind === 'HOVER_LIST' && (
-            <Card.Section>
-              <HoverList {...data.secondaryContent} />
-            </Card.Section>
+          {sizeImage ? (
+            <div className="complex-card-body-content">{bodyContent}</div>
+          ) : (
+            bodyContent
           )}
         </Card.Body>
       </ContentLayout>

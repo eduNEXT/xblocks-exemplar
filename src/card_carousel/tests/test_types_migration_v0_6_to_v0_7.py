@@ -34,6 +34,7 @@ def test_older_image_card_data_is_compatible():
             "altText": "description",
             "useAsBackground": False,
             "position": "start",
+            "size": "1/3",
         },
     }
 

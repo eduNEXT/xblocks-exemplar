@@ -1,7 +1,8 @@
 import { ResponsiveContext } from '@openedx/paragon';
+import { act, fireEvent } from '@testing-library/react';
 import { render, screen } from '@opencraft/xblock-react-utils/testing';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import StudentUI from './StudentUI';
 import type { CardData, ImageData } from '@/card/common/types';
 import type { InitData } from '@/card/card-grid/types';
@@ -58,6 +59,304 @@ const makeInitData = (overrides: Partial<InitData> = {}): InitData => ({
 });
 
 describe('Card Grid StudentUI', () => {
+  describe('vertical image sizing', () => {
+    type Measurements = Record<
+      string,
+      { width: number; textHeight: number; top: number }
+    >;
+
+    const imageCard = (id: number, size: ImageData['size']): CardData => ({
+      id,
+      name: `Card ${id}`,
+      title: `Card ${id}`,
+      secondaryContent: {
+        kind: 'IMAGE',
+        location: '/photo.svg',
+        altText: `Artwork ${id}`,
+        size,
+      },
+    });
+
+    // JSDOM has no layout. Supply only the card width, natural content height
+    // and visual-row position that the browser would measure.
+    function mockMeasurements(measurements: Measurements) {
+      vi.spyOn(
+        HTMLElement.prototype,
+        'getBoundingClientRect',
+      ).mockImplementation(function (this: HTMLElement) {
+        const card =
+          this.closest('.complex-card') ?? this.querySelector('.complex-card');
+        if (!card) return new DOMRect();
+        const title = card.querySelector(
+          '.pgn__card-header-title-md',
+        )!.textContent!;
+        const { width, textHeight, top } = measurements[title];
+        const height = this.classList.contains('complex-card-body-content')
+          ? textHeight
+          : 0;
+        return new DOMRect(0, top, width, height);
+      });
+    }
+
+    function captureResizeObservers() {
+      const observers: Array<{
+        targets: Element[];
+        update: () => void;
+        disconnect: ReturnType<typeof vi.fn>;
+      }> = [];
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          targets: Element[] = [];
+          disconnect = vi.fn();
+          unobserve() {}
+          constructor(public update: () => void) {
+            observers.push(this);
+          }
+          observe(target: Element) {
+            this.targets.push(target);
+          }
+        },
+      );
+      return observers;
+    }
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+    });
+
+    it.each([
+      {
+        name: 'brief one-third',
+        size: '1/3',
+        text: 80,
+        width: 400,
+        height: '120px',
+        panel: 40,
+      },
+      {
+        name: 'brief two-thirds',
+        size: '2/3',
+        text: 80,
+        width: 400,
+        height: '240px',
+        panel: 160,
+      },
+      {
+        name: 'exact reference boundary',
+        size: '2/3',
+        text: 256,
+        width: 384,
+        height: '768px',
+        panel: 512,
+      },
+    ] as const)('sizes $name', ({ size, text, width, height, panel }) => {
+      mockMeasurements({ 'Card 1': { width, textHeight: text, top: 0 } });
+      const { container } = render(
+        <StudentUI
+          runtime={mockRuntime}
+          initData={makeInitData({ cards: [imageCard(1, size)] })}
+        />,
+      );
+      const card = container.querySelector<HTMLElement>('.complex-card')!;
+      expect(card.style.minHeight).toBe(height);
+      expect(
+        parseFloat(card.style.getPropertyValue('--card-image-height')),
+      ).toBe(panel);
+    });
+
+    it('keeps rows independent and regroups cards after reflow', () => {
+      const measurements = {
+        'Card 1': { width: 400, textHeight: 80, top: 0 },
+        'Card 2': { width: 400, textHeight: 80, top: 0 },
+        'Card 3': { width: 400, textHeight: 1000, top: 272 },
+      };
+      mockMeasurements(measurements);
+      const observers = captureResizeObservers();
+      const { container } = render(
+        <StudentUI
+          runtime={mockRuntime}
+          initData={makeInitData({
+            cards: [
+              imageCard(1, '1/3'),
+              imageCard(2, '2/3'),
+              imageCard(3, '2/3'),
+            ],
+          })}
+        />,
+      );
+      const cards = [
+        ...container.querySelectorAll<HTMLElement>('.complex-card'),
+      ];
+      expect(cards.map((c) => c.style.minHeight)).toEqual([
+        '240px',
+        '240px',
+        '1200px',
+      ]);
+      expect(
+        cards.map((c) =>
+          parseFloat(c.style.getPropertyValue('--card-image-height')),
+        ),
+      ).toEqual([80, 160, 200]);
+
+      measurements['Card 2'].top = 1232;
+      measurements['Card 3'].top = 0;
+      const row = container.querySelector('.card-grid-cards-row')!;
+      act(() => observers.find((o) => o.targets.includes(row))!.update());
+      expect(cards.map((c) => c.style.minHeight)).toEqual([
+        '1200px',
+        '240px',
+        '1200px',
+      ]);
+    });
+
+    it('updates sizing after edits, loading and resizing, then cleans up', () => {
+      const measurements = {
+        'Card 1': { width: 400, textHeight: 300, top: 0 },
+      };
+      mockMeasurements(measurements);
+      let sourceHeight = 400;
+      vi.spyOn(
+        HTMLImageElement.prototype,
+        'naturalWidth',
+        'get',
+      ).mockReturnValue(800);
+      vi.spyOn(
+        HTMLImageElement.prototype,
+        'naturalHeight',
+        'get',
+      ).mockImplementation(() => sourceHeight);
+      const observers = captureResizeObservers();
+      const { container, rerender } = render(
+        <StudentUI
+          runtime={mockRuntime}
+          initData={makeInitData({ cards: [imageCard(1, '1/3')] })}
+        />,
+      );
+      const card = container.querySelector<HTMLElement>('.complex-card')!;
+      expect(card.style.minHeight).toBe('450px');
+      rerender(
+        <StudentUI
+          runtime={mockRuntime}
+          initData={makeInitData({ cards: [imageCard(1, '2/3')] })}
+        />,
+      );
+      expect(card.style.minHeight).toBe('800px');
+      expect(
+        parseFloat(card.style.getPropertyValue('--card-image-height')),
+      ).toBe(500);
+      const row = container.querySelector('.card-grid-cards-row')!;
+      const observer = observers.filter((o) => o.targets.includes(row)).at(-1)!;
+
+      sourceHeight = 1600;
+      fireEvent.load(screen.getByAltText('Artwork 1'));
+      expect(card.style.minHeight).toBe('800px');
+      measurements['Card 1'].textHeight = 1000;
+      act(() => observer.update());
+      expect(card.style.minHeight).toBe('1200px');
+      expect(
+        parseFloat(card.style.getPropertyValue('--card-image-height')),
+      ).toBe(200);
+      measurements['Card 1'].width = 200;
+      act(() => observer.update());
+      expect(card.style.minHeight).toBe('1100px');
+      measurements['Card 1'].width = 400;
+      measurements['Card 1'].textHeight = 300;
+      act(() => observer.update());
+      expect(card.style.minHeight).toBe('800px');
+      expect(
+        parseFloat(card.style.getPropertyValue('--card-image-height')),
+      ).toBe(500);
+
+      rerender(
+        <StudentUI
+          runtime={mockRuntime}
+          initData={makeInitData({
+            orientation: 'HORIZONTAL',
+            cards: [imageCard(1, '2/3')],
+          })}
+        />,
+      );
+      expect(observer.disconnect).toHaveBeenCalledOnce();
+      expect(card.style.minHeight).toBe('');
+      expect(card.style.getPropertyValue('--card-image-height')).toBe('');
+    });
+  });
+
+  it.each([
+    {
+      name: 'omitted default',
+      imageFields: {},
+      orientation: 'VERTICAL',
+      width: 1440,
+      sized: true,
+      twoThirds: false,
+    },
+    {
+      name: 'explicit one-third',
+      imageFields: { size: '1/3' },
+      orientation: 'VERTICAL',
+      width: 1440,
+      sized: true,
+      twoThirds: false,
+    },
+    {
+      name: 'two-thirds on mobile',
+      imageFields: { size: '2/3' },
+      orientation: 'VERTICAL',
+      width: 390,
+      sized: true,
+      twoThirds: true,
+    },
+    {
+      name: 'horizontal stacked on mobile',
+      imageFields: { size: '2/3' },
+      orientation: 'HORIZONTAL',
+      width: 390,
+      sized: false,
+      twoThirds: false,
+    },
+    {
+      name: 'background',
+      imageFields: { size: '2/3', useAsBackground: true },
+      orientation: 'VERTICAL',
+      width: 1440,
+      sized: false,
+      twoThirds: false,
+    },
+  ] as const)(
+    'scopes vertical image sizing for $name',
+    ({ imageFields, orientation, width, sized, twoThirds }) => {
+      const cards: CardData[] = [
+        {
+          id: 1,
+          name: 'Photo',
+          title: 'Readable text',
+          secondaryContent: {
+            kind: 'IMAGE',
+            location: '/photo.svg',
+            altText: 'Artwork',
+            ...imageFields,
+          },
+        },
+      ];
+      const { container } = render(
+        <ResponsiveContext.Provider value={{ width }}>
+          <StudentUI
+            runtime={mockRuntime}
+            initData={makeInitData({ cards, orientation })}
+          />
+        </ResponsiveContext.Provider>,
+      );
+      const card = container.querySelector('.complex-card')!;
+      expect(card.classList.contains('complex-card--sized-image')).toBe(sized);
+      expect(card.classList.contains('complex-card--image-two-thirds')).toBe(
+        twoThirds,
+      );
+    },
+  );
+
   it.each([
     {
       name: 'legacy image',
