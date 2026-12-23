@@ -11,13 +11,21 @@
   order: 1;
 }
 
+.card-carousel-xblock
+  .pgn__card-carousel:has(.card-carousel-navigation)
+  .pgn__card-deck {
+  --pgn-spacing-card-margin-deck-bottom: var(
+    --ccblk-spacing-deck-gap,
+    var(--card-section-gap, var(--pgn-spacing-spacer-3, 1rem))
+  );
+}
+
 .card-carousel-xblock .card-carousel-navigation {
   order: 2;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--pgn-spacing-spacer-4-5, 2rem);
-  margin-top: var(--card-section-gap, var(--pgn-spacing-spacer-3, 1rem));
 }
 
 .card-carousel-xblock .card-carousel-navigation__dots {
