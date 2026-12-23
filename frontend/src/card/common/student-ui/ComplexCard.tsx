@@ -189,8 +189,8 @@ export default function ComplexCard({
             data.secondaryContent?.kind === 'IMAGE' &&
             layoutOrientation === 'HORIZONTAL' &&
             !useImageBackground
-              ? 'complex-card-body complex-card-body--horizontal-image'
-              : 'complex-card-body'
+              ? 'complex-card-body card-measure complex-card-body--horizontal-image'
+              : 'complex-card-body card-measure'
           }
         >
           {sizeImage ? (

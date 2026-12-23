@@ -4,7 +4,7 @@ import MaterialIcon from './MaterialIcon';
 
 export function RichList({ items }: { items: RichListItem[] }) {
   return (
-    <div className="rich-list">
+    <div className="rich-list card-measure">
       {items.map((item, i) => (
         <div className="rich-list-item" key={i}>
           <Stack direction="horizontal" className="rich-list-row">

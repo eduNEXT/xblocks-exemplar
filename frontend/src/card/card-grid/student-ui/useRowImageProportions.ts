@@ -189,10 +189,9 @@ export function useRowImageProportions(
 
     const observer = new ResizeObserver(update);
     observer.observe(container);
-    // Observe natural content, not stretched bodies or image panels.
-    for (const element of container.querySelectorAll(
-      '.complex-card-body-content, .complex-card-body > :not(.complex-card-body-content), .content-highlight > *, .rich-list > *',
-    ))
+    // `card-measure` marks the boxes whose content sets the row height. Watch
+    // their children, because the boxes themselves stretch with the row.
+    for (const element of container.querySelectorAll('.card-measure > *'))
       observer.observe(element);
     update();
     return () => {

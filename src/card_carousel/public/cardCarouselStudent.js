@@ -915,7 +915,7 @@ Z.Status = W, Z.Header = B, Z.Divider = he, Z.Section = V, Z.Footer = H, Z.Image
 var Q = c();
 function ke({ title: e, subtitle: t, description: n, orientation: r }) {
 	return /* @__PURE__ */ (0, Q.jsxs)("div", {
-		className: `content-highlight ${r === "HORIZONTAL" ? "content-highlight--horizontal" : "content-highlight--vertical"}`,
+		className: `content-highlight card-measure ${r === "HORIZONTAL" ? "content-highlight--horizontal" : "content-highlight--vertical"}`,
 		children: [
 			/* @__PURE__ */ (0, Q.jsx)("h4", {
 				className: "content-highlight-subtitle text-accent",
@@ -950,7 +950,7 @@ function Ae({ name: e, bg: t, fg: n, size: r }) {
 // src/card/common/student-ui/RichList.tsx
 function je({ items: e }) {
 	return /* @__PURE__ */ (0, Q.jsx)("div", {
-		className: "rich-list",
+		className: "rich-list card-measure",
 		children: e.map((t, n) => /* @__PURE__ */ (0, Q.jsxs)("div", {
 			className: "rich-list-item",
 			children: [/* @__PURE__ */ (0, Q.jsxs)(_, {
@@ -1117,7 +1117,7 @@ function Ie({ orientation: e, data: t, imageFit: n = "cover", imagePosition: r =
 			imagePosition: r,
 			highlightFirst: a,
 			children: /* @__PURE__ */ (0, Q.jsx)(Z.Body, {
-				className: t.secondaryContent?.kind === "IMAGE" && o === "HORIZONTAL" && !l ? "complex-card-body complex-card-body--horizontal-image" : "complex-card-body",
+				className: t.secondaryContent?.kind === "IMAGE" && o === "HORIZONTAL" && !l ? "complex-card-body card-measure complex-card-body--horizontal-image" : "complex-card-body card-measure",
 				children: d ? /* @__PURE__ */ (0, Q.jsx)("div", {
 					className: "complex-card-body-content",
 					children: _

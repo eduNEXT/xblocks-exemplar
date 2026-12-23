@@ -437,7 +437,7 @@ function re(e, t, n) {
 			}
 		}, a = new ResizeObserver(i);
 		a.observe(n);
-		for (let e of n.querySelectorAll(".complex-card-body-content, .complex-card-body > :not(.complex-card-body-content), .content-highlight > *, .rich-list > *")) a.observe(e);
+		for (let e of n.querySelectorAll(".card-measure > *")) a.observe(e);
 		return i(), () => {
 			a.disconnect();
 			for (let e of r) e.style.removeProperty("min-height"), e.style.removeProperty("--card-image-height");
@@ -452,7 +452,7 @@ function re(e, t, n) {
 var Z = m();
 function ie({ title: e, subtitle: t, description: n, orientation: r }) {
 	return /* @__PURE__ */ (0, Z.jsxs)("div", {
-		className: `content-highlight ${r === "HORIZONTAL" ? "content-highlight--horizontal" : "content-highlight--vertical"}`,
+		className: `content-highlight card-measure ${r === "HORIZONTAL" ? "content-highlight--horizontal" : "content-highlight--vertical"}`,
 		children: [
 			/* @__PURE__ */ (0, Z.jsx)("h4", {
 				className: "content-highlight-subtitle text-accent",
@@ -487,7 +487,7 @@ function Q({ name: e, bg: t, fg: n, size: r }) {
 // src/card/common/student-ui/RichList.tsx
 function ae({ items: e }) {
 	return /* @__PURE__ */ (0, Z.jsx)("div", {
-		className: "rich-list",
+		className: "rich-list card-measure",
 		children: e.map((t, n) => /* @__PURE__ */ (0, Z.jsxs)("div", {
 			className: "rich-list-item",
 			children: [/* @__PURE__ */ (0, Z.jsxs)(f, {
@@ -654,7 +654,7 @@ function le({ orientation: e, data: t, imageFit: n = "cover", imagePosition: r =
 			imagePosition: r,
 			highlightFirst: a,
 			children: /* @__PURE__ */ (0, Z.jsx)(W.Body, {
-				className: t.secondaryContent?.kind === "IMAGE" && o === "HORIZONTAL" && !f ? "complex-card-body complex-card-body--horizontal-image" : "complex-card-body",
+				className: t.secondaryContent?.kind === "IMAGE" && o === "HORIZONTAL" && !f ? "complex-card-body card-measure complex-card-body--horizontal-image" : "complex-card-body card-measure",
 				children: p ? /* @__PURE__ */ (0, Z.jsx)("div", {
 					className: "complex-card-body-content",
 					children: _
