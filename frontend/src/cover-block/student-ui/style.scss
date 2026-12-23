@@ -312,7 +312,6 @@
     --cover-separator-main-header-font-size,
     var(--pgn-typography-font-size-display-mobile-1, 3rem)
   );
-  text-align: center;
 }
 
 .separator-cover-subheader {
@@ -320,7 +319,6 @@
     --cover-separator-subheader-font-size,
     var(--pgn-typography-font-size-h5-base, 1.25rem)
   );
-  text-align: center;
   margin-top: var(--cover-subheader-gap);
 }
 
@@ -365,5 +363,54 @@
       --cover-separator-description-font-size-md,
       var(--pgn-typography-font-size-lg, 1.25rem)
     );
+  }
+}
+
+.separator-cover--aligned {
+  height: auto;
+  overflow-wrap: anywhere;
+
+  .separator-cover-content-row {
+    min-height: var(--cover-height);
+    padding: var(--cover-container-padding);
+  }
+
+  // The subheader provides this gap; keep it when the subheader is blank.
+  .separator-cover-main-header + .separator-cover-description {
+    margin-top: var(--cover-subheader-gap);
+  }
+
+  .separator-cover-text-content > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.separator-cover--text-top .separator-cover-content-column {
+  align-items: flex-start;
+}
+
+.separator-cover--text-bottom .separator-cover-content-column {
+  align-items: flex-end;
+}
+
+.separator-cover--text-left {
+  .separator-cover-content-row {
+    justify-content: flex-start;
+  }
+
+  .separator-cover-text-content {
+    margin-left: 0;
+    text-align: left;
+  }
+}
+
+.separator-cover--text-right {
+  .separator-cover-content-row {
+    justify-content: flex-end;
+  }
+
+  .separator-cover-text-content {
+    margin-right: 0;
+    text-align: right;
   }
 }

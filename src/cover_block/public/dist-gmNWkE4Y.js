@@ -9064,11 +9064,13 @@ var Mn = function(e) {
 })), Fn = /* @__PURE__ */ function(e) {
 	return e.section = "section", e.course = "course", e.separator = "separator", e;
 }({}), In = /* @__PURE__ */ function(e) {
+	return e.top = "top", e.bottom = "bottom", e.left = "left", e.right = "right", e.center = "center", e;
+}({}), Ln = /* @__PURE__ */ function(e) {
 	return e.left = "left", e.right = "right", e;
-}({}), Ln = (/* @__PURE__ */ t(((e) => {
+}({}), Rn = (/* @__PURE__ */ t(((e) => {
 	var t = m();
 	e.createRoot = t.createRoot, e.hydrateRoot = t.hydrateRoot;
-})))(), Rn = Pn(), zn = (0, c.createContext)({
+})))(), zn = Pn(), Bn = (0, c.createContext)({
 	runtime: {
 		handlerUrl() {
 			return "";
@@ -9076,19 +9078,19 @@ var Mn = function(e) {
 		notify() {}
 	},
 	element: document.createElement("div")
-}), Bn = (e) => {
-	let t = (0, c.useContext)(zn);
+}), Vn = (e) => {
+	let t = (0, c.useContext)(Bn);
 	return t.runtime.handlerUrl(t.element, e);
-}, Vn = (e, t) => {
+}, Hn = (e, t) => {
 	for (let n of Object.getOwnPropertyNames(t)) if (n.startsWith("_jsrt")) {
 		let r = n;
 		e[r] = t[r];
 	}
-}, Hn = (e) => {
+}, Un = (e) => {
 	let t = e && "jquery" in e ? e[0] : e;
 	if (!t || !(t instanceof Element)) throw console.error("Invalid DOM element provided to renderBlock:", e), Error("Invalid DOM Element. See previously logged details.");
-	return Vn(t, e), t;
-}, Un = async (e) => {
+	return Hn(t, e), t;
+}, Wn = async (e) => {
 	let t = {};
 	try {
 		t = (await (await fetch(e)).json()).PARAGON_THEME_URLS;
@@ -9100,8 +9102,8 @@ var Mn = function(e) {
 		core: ["https://cdn.jsdelivr.net/npm/@openedx/paragon@23/dist/core.min.css", t?.core?.urls?.brandOverride].filter(Boolean),
 		theme: r
 	};
-}, Wn = ({ runtime: e, element: t, config: n, styles: r }) => async (i) => {
-	let { core: a, theme: o } = await Un(n.mfe_config_api), s = Hn(t), l = s, u = s.attachShadow({ mode: "open" });
+}, Gn = ({ runtime: e, element: t, config: n, styles: r }) => async (i) => {
+	let { core: a, theme: o } = await Wn(n.mfe_config_api), s = Un(t), l = s, u = s.attachShadow({ mode: "open" });
 	if (l = document.createElement("div"), l.classList.add("xblock-root"), u.appendChild(l), r) {
 		let e = document.createElement("style");
 		e.textContent = r, u.appendChild(e);
@@ -9112,32 +9114,32 @@ var Mn = function(e) {
 	}), o.forEach((e) => {
 		let t = document.createElement("link");
 		t.rel = "stylesheet", t.href = e, u?.appendChild(t), document.head.querySelector(`link[href="${e}"]`) || document.head.appendChild(t.cloneNode());
-	}), (0, Ln.createRoot)(l).render(/* @__PURE__ */ (0, Rn.jsx)(c.StrictMode, { children: /* @__PURE__ */ (0, Rn.jsx)(zn.Provider, {
+	}), (0, Rn.createRoot)(l).render(/* @__PURE__ */ (0, zn.jsx)(c.StrictMode, { children: /* @__PURE__ */ (0, zn.jsx)(Bn.Provider, {
 		value: {
 			runtime: e,
 			element: s
 		},
-		children: /* @__PURE__ */ (0, Rn.jsx)(Mn, {
+		children: /* @__PURE__ */ (0, zn.jsx)(Mn, {
 			locale: "en",
 			children: i
 		})
 	}) }));
-}, Gn = () => ({
+}, Kn = () => ({
 	contentType: "application/json",
 	method: "POST"
-}), Kn = (e) => {
+}), qn = (e) => {
 	let t = {
-		...Gn(),
+		...Kn(),
 		...e
 	};
 	return typeof t.data == "object" && t.data !== null && t.contentType === "application/json" && (t.data = JSON.stringify(t.data)), new Promise((e, n) => {
 		$.ajax(t).done(e).fail(n);
 	});
-}, qn = async ({ saveUrl: e, data: t, runtime: n, errorMessage: r = "Failed to save configuration" }) => {
+}, Jn = async ({ saveUrl: e, data: t, runtime: n, errorMessage: r = "Failed to save configuration" }) => {
 	n.notify("save", { state: "start" });
 	let i;
 	try {
-		i = await Kn({
+		i = await qn({
 			url: e,
 			data: t
 		}), n.notify("save", { state: "end" });
@@ -9150,4 +9152,4 @@ var Mn = function(e) {
 	}
 	return i;
 };
-export { r as S, m as _, In as a, a as b, Dn as c, C as d, te as f, _ as g, x as h, Bn as i, wn as l, ne as m, Wn as n, Fn as o, w as p, qn as r, Pn as s, zn as t, vn as u, u as v, i as x, o as y };
+export { r as C, i as S, _, Ln as a, o as b, Pn as c, vn as d, C as f, x as g, ne as h, Vn as i, Dn as l, w as m, Gn as n, In as o, te as p, Jn as r, Fn as s, Bn as t, wn as u, m as v, a as x, u as y };

@@ -97,7 +97,7 @@
 [cover.container.padding]
 "$type" = "dimension"
 "$value" = "32px"
-"$description" = "Padding around the section cover container, and horizontal padding of the content column in the course and separator layouts."
+"$description" = "Padding around the section cover container, horizontal padding of the content column in the course and separator layouts, and padding around the separator text when it is not centered."
 [cover.section.gap]
 "$type" = "dimension"
 "$value" = "32px"
@@ -117,4 +117,4 @@
 [cover.subheader.gap]
 "$type" = "dimension"
 "$value" = "24px"
-"$description" = "Space below the section/separator subheader, and above the separator subheader."
+"$description" = "Space below the section/separator subheader, and above the separator subheader. Also used between the separator main header and description when the text is not centered and there is no subheader."

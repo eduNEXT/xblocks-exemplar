@@ -24,9 +24,9 @@
   --cover-height-md: 680px; /** Cover height for all layouts (section image, separator and course hero) from the md breakpoint (768px) up. */
   --cover-height-lg: 800px; /** Cover height for all layouts (section image, separator and course hero) from the lg breakpoint (992px) up. */
   --cover-heading-gap: 16px; /** Space below the top header and main header (and the course subheader) before the next text element. */
-  --cover-subheader-gap: 24px; /** Space below the section/separator subheader, and above the separator subheader. */
+  --cover-subheader-gap: 24px; /** Space below the section/separator subheader, and above the separator subheader. Also used between the separator main header and description when the text is not centered and there is no subheader. */
   --cover-container-max-width: 1280px; /** Maximum width of the section cover layout container. */
-  --cover-container-padding: 32px; /** Padding around the section cover container, and horizontal padding of the content column in the course and separator layouts. */
+  --cover-container-padding: 32px; /** Padding around the section cover container, horizontal padding of the content column in the course and separator layouts, and padding around the separator text when it is not centered. */
   --cover-content-max-width: 640px; /** Maximum width of the text content block (headers and description) in all cover layouts. */
   --cover-grid-gap: 32px; /** Gap between the image and text columns in the section layout, and left margin of the course content column, from the lg breakpoint (992px) up. */
   --pgn-size-card-border-radius-base: var(--pgn-size-border-radius-base);

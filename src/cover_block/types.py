@@ -23,6 +23,14 @@ class ImagePosition(StrEnum):
     RIGHT = "right"
 
 
+class TextAlignment(StrEnum):
+    TOP = "top"
+    BOTTOM = "bottom"
+    LEFT = "left"
+    RIGHT = "right"
+    CENTER = "center"
+
+
 Color = Annotated[str, AfterValidator(is_color)]
 
 
@@ -41,6 +49,7 @@ class CoverBlockFields(BaseModel, extra="forbid", use_enum_values=True):
     subheader_color: Color
     description: str
     description_color: Color
+    text_alignment: TextAlignment = TextAlignment.CENTER
     media_url: str
     media_alt_text: str
     image_position: ImagePosition = ImagePosition.RIGHT

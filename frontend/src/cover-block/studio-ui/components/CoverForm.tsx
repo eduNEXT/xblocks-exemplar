@@ -2,15 +2,17 @@ import { Col, Form, Row } from '@openedx/paragon';
 import { Field, useField } from 'formik';
 import { URLFilePickerWrapper } from '../../../shared/components/URLFilePickerWrapper.tsx';
 import type { XBlockConfig } from '../../../types.ts';
-import { Variant, ImagePosition } from '../../apiTypes.ts';
+import { Variant, ImagePosition, TextAlignment } from '../../apiTypes.ts';
 
 const CoverForm = () => {
   const [variant] = useField<Variant>('variant');
   const [imagePosition] = useField<ImagePosition>('image_position');
   const [mediaUrl, , { setValue: setMediaUrl }] = useField<string>('media_url');
   const [description] = useField<string>('description');
+  const [textAlignment] = useField<TextAlignment>('text_alignment');
   const colorsEnabled = variant.value !== Variant.section;
   const sectionVariant = variant.value === Variant.section;
+  const separatorVariant = variant.value === Variant.separator;
   const mainColumSizes = {
     xs: 12,
     sm: colorsEnabled ? 8 : 12,
@@ -47,6 +49,24 @@ const CoverForm = () => {
             <option value={Variant.separator}>Separator</option>
           </Form.Control>
         </Form.Group>
+        {separatorVariant && (
+          <Form.Group
+            className="cover-editor-field"
+            as={Col}
+            controlId="cover-form-text-alignment"
+            xs={12}
+            sm={6}
+          >
+            <Form.Label>Text alignment</Form.Label>
+            <Form.Control as="select" {...textAlignment}>
+              <option value={TextAlignment.top}>Top</option>
+              <option value={TextAlignment.bottom}>Bottom</option>
+              <option value={TextAlignment.left}>Left</option>
+              <option value={TextAlignment.right}>Right</option>
+              <option value={TextAlignment.center}>Center</option>
+            </Form.Control>
+          </Form.Group>
+        )}
         <Form.Group
           className="cover-editor-field"
           as={Col}

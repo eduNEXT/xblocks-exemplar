@@ -109,3 +109,14 @@ def test_index_dictionary():
     assert result["content"]["cover_block_content"] == (
         "Neural Function How neurons communicate A descriptive paragraph."
     )
+
+
+def test_invalid_alignment_does_not_replace_saved_position():
+    """
+    Test that an invalid text_alignment is rejected and the saved one is kept.
+    """
+    block = make_block(variant="separator", text_alignment="left")
+    data = {**block.field_data(), "text_alignment": "diagonal"}
+    result = block.handle("studio_save", make_post_request(data))
+    assert result.status_code == 400
+    assert block.field_data()["text_alignment"] == "left"
