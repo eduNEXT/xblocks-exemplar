@@ -257,7 +257,10 @@ describe('Card Carousel StudentUI', () => {
     {
       eyebrow: { text: '', icon: 'theater_comedy' },
       label: 'icon only',
-      getLabel: () => screen.getByRole('img', { name: 'theater comedy' }),
+      getLabel: () =>
+        screen.getByText('theater_comedy', {
+          selector: '[aria-hidden="true"]',
+        }),
     },
   ])('renders an eyebrow with $label', ({ eyebrow, getLabel }) => {
     render(

@@ -6,23 +6,11 @@ interface CardEyebrowProps {
 
 function CardEyebrow({ eyebrow }: CardEyebrowProps) {
   const { text, icon } = eyebrow;
-  const iconAriaProps: {
-    'aria-hidden'?: boolean;
-    role?: 'img';
-    'aria-label'?: string;
-  } = {};
-
-  if (text) {
-    iconAriaProps['aria-hidden'] = true;
-  } else {
-    iconAriaProps.role = 'img';
-    iconAriaProps['aria-label'] = icon.replaceAll('_', ' ');
-  }
 
   return (
     <span className="card-carousel-eyebrow">
       {icon && (
-        <span className="material-icons-outlined" {...iconAriaProps}>
+        <span className="material-icons-outlined" aria-hidden="true">
           {icon}
         </span>
       )}

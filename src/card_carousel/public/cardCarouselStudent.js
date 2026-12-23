@@ -1130,12 +1130,12 @@ function Le({ orientation: e, data: t, beforeTitle: n, imageFit: r = "cover", im
 }
 // src/card/card-carousel/student-ui/CardEyebrow.tsx
 function Re({ eyebrow: e }) {
-	let { text: t, icon: n } = e, r = {};
-	return t ? r["aria-hidden"] = !0 : (r.role = "img", r["aria-label"] = n.replaceAll("_", " ")), /* @__PURE__ */ (0, Z.jsxs)("span", {
+	let { text: t, icon: n } = e;
+	return /* @__PURE__ */ (0, Z.jsxs)("span", {
 		className: "card-carousel-eyebrow",
 		children: [n && /* @__PURE__ */ (0, Z.jsx)("span", {
 			className: "material-icons-outlined",
-			...r,
+			"aria-hidden": "true",
 			children: n
 		}), t && /* @__PURE__ */ (0, Z.jsx)("span", { children: t })]
 	});
