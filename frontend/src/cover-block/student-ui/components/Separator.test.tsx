@@ -39,7 +39,7 @@ describe('Separator.tsx', () => {
       expect(screen.getByTestId('separator').dataset.alignment).toBeUndefined();
     },
   );
-  it.each(['center', 'left', 'right', 'top', 'bottom'])(
+  it.each(['left', 'right', 'top', 'bottom'])(
     'omits blank headings when the text is at %s',
     (position) => {
       const data = initDataFactory({
@@ -54,9 +54,30 @@ describe('Separator.tsx', () => {
         block.querySelector('.separator-cover-top-header, h1, h4'),
       ).toBeNull();
       expect(screen.getByText(data.description)).toBeTruthy();
-      expect(block.dataset.alignment).toBe(
-        position === 'center' ? undefined : position,
-      );
+      expect(block.dataset.alignment).toBe(position);
+    },
+  );
+
+  it.each([undefined, 'center'])(
+    'keeps blank elements in place for %s',
+    (position) => {
+      const data = initDataFactory({
+        top_header: '',
+        main_header: '  ',
+        subheader: '',
+        description: '',
+        text_alignment: position as TextAlignment | undefined,
+      });
+      const screen = render(<Separator {...data} />);
+      const group = screen
+        .getByTestId('separator')
+        .querySelector('.separator-cover-text-content');
+      expect(Array.from(group!.children, (child) => child.className)).toEqual([
+        'separator-cover-top-header',
+        'separator-cover-main-header',
+        'separator-cover-subheader',
+        'separator-cover-description',
+      ]);
     },
   );
 

@@ -9,6 +9,8 @@ const Separator: React.FC<CoverBlockFields> = (props) => {
     props.text_alignment === TextAlignment.center
       ? undefined
       : props.text_alignment;
+  // Centered covers keep their blank elements, so existing blocks do not move.
+  const isShown = (text: string) => !position || !!text?.trim();
   return (
     <div
       className="xblock-cover-block separator-cover"
@@ -31,7 +33,7 @@ const Separator: React.FC<CoverBlockFields> = (props) => {
           className="separator-cover-content-column"
         >
           <div className="separator-cover-text-content">
-            {props.top_header?.trim() && (
+            {isShown(props.top_header) && (
               <div
                 className="separator-cover-top-header"
                 style={styles.top_header}
@@ -39,7 +41,7 @@ const Separator: React.FC<CoverBlockFields> = (props) => {
                 {props.top_header}
               </div>
             )}
-            {props.main_header?.trim() && (
+            {isShown(props.main_header) && (
               <h1
                 className="separator-cover-main-header"
                 style={styles.main_header}
@@ -47,7 +49,7 @@ const Separator: React.FC<CoverBlockFields> = (props) => {
                 {props.main_header}
               </h1>
             )}
-            {props.subheader?.trim() && (
+            {isShown(props.subheader) && (
               <h4
                 className="separator-cover-subheader"
                 style={styles.subheader}
@@ -55,7 +57,7 @@ const Separator: React.FC<CoverBlockFields> = (props) => {
                 {props.subheader}
               </h4>
             )}
-            {props.description?.trim() && (
+            {isShown(props.description) && (
               <p
                 className="separator-cover-description"
                 style={styles.description}

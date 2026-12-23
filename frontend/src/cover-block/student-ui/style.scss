@@ -368,10 +368,6 @@
   }
 }
 
-.separator-cover-text-content > :last-child {
-  margin-bottom: 0;
-}
-
 .separator-cover[data-alignment] {
   height: auto;
   overflow-wrap: anywhere;
@@ -381,6 +377,10 @@
     height: auto;
     margin-inline: 0;
     padding-block: var(--cover-container-padding);
+  }
+
+  .separator-cover-text-content > :last-child {
+    margin-bottom: 0;
   }
 
   &[data-alignment='top'] .separator-cover-content-column {
