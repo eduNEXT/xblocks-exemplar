@@ -1,4 +1,4 @@
-import { Icon, IconButton, Button } from '@openedx/paragon';
+import { Icon, IconButton, Button, Sticky } from '@openedx/paragon';
 import { ArrowOutward, KeyboardReturn } from '@openedx/paragon/icons';
 import { OptionComponent } from './OptionComponent';
 import {
@@ -61,8 +61,8 @@ const ScenarioDescription = ({
   scenario,
   onNext,
 }: ScenarioDescriptionProps) => (
-  <div className="d-flex flex-column h-100 w-100">
-    <div className="d-flex flex-column pt-4 px-4 flex-grow-1 w-100 bg-interact-default">
+  <div className="mobile-options-pane">
+    <div className="mobile-options-pane-inner">
       <h5 className="text-interact-accent">{scenario.heading}</h5>
       <div
         className="text-interact-content pb-3"
@@ -77,16 +77,16 @@ const ScenarioDescription = ({
         </span>
       </div>
       <div
-        className="text-interact-content"
+        className="text-interact-content flex-grow-1"
         dangerouslySetInnerHTML={{
           __html: scenario.instructionDescription,
         }}
       />
-      <div className="d-flex flex-column justify-content-end flex-grow-1 w-100 bg-interact-default">
+      <Sticky position="bottom">
         <Button variant="primary" className="w-100 mb-4" onClick={onNext}>
           Continue
         </Button>
-      </div>
+      </Sticky>
     </div>
   </div>
 );
@@ -112,43 +112,47 @@ const ScenarioOptions = ({
   onSelectOption,
   onBack,
 }: ScenarioOptionsProps) => (
-  <div className="p-4 h-100 w-100 d-flex flex-column bg-interact-default">
-    <IconButton
-      className="text-icon-action-sec-neutral"
-      src={KeyboardReturn}
-      alt="Return"
-      onClick={onBack}
-    />
-    <h5 className="text-interact-headings">{scenario.prompt}</h5>
-    <div className="d-flex flex-column flex-grow-1">
-      {scenario.options.map((option, i) => (
-        <OptionComponent
-          active={activeOptionIndex === i}
-          onClick={() => onSelectOption(i)}
-          preSelected={preSelectedOptions.has(i)}
-        >
-          {option.value}
-        </OptionComponent>
-      ))}
-    </div>
-    {interactionType != 'SelectOne' && (
-      <Button
-        variant="primary"
-        className="w-100"
-        disabled={!isContinueEnabled}
-        onClick={onContinue}
-      >
-        Continue
-      </Button>
-    )}
-    {activeOptionIndex !== null ? (
-      <OptionFeedback
-        interactionType={interactionType}
-        isContinueEnabled={isContinueEnabled}
-        onContinue={onContinue}
-        option={scenario.options[activeOptionIndex]}
-        onReturn={() => onSelectOption(null)}
+  <div className="mobile-options-pane">
+    <div className="mobile-options-pane-inner">
+      <IconButton
+        className="flex-shrink-0 text-icon-action-sec-neutral" // for some reason, the browser thinks it has flex-shrink: 1 by default, so we need to override it here.
+        src={KeyboardReturn}
+        alt="Return"
+        onClick={onBack}
       />
-    ) : null}
+      <h5 className="text-interact-headings">{scenario.prompt}</h5>
+      <div className="d-flex flex-column flex-grow-1">
+        {scenario.options.map((option, i) => (
+          <OptionComponent
+            active={activeOptionIndex === i}
+            onClick={() => onSelectOption(i)}
+            preSelected={preSelectedOptions.has(i)}
+          >
+            {option.value}
+          </OptionComponent>
+        ))}
+      </div>
+      {interactionType != 'SelectOne' && (
+        <Sticky position="bottom">
+          <Button
+            variant="primary"
+            className="w-100 mb-4"
+            disabled={!isContinueEnabled}
+            onClick={onContinue}
+          >
+            Continue
+          </Button>
+        </Sticky>
+      )}
+      {activeOptionIndex !== null ? (
+        <OptionFeedback
+          interactionType={interactionType}
+          isContinueEnabled={isContinueEnabled}
+          onContinue={onContinue}
+          option={scenario.options[activeOptionIndex]}
+          onReturn={() => onSelectOption(null)}
+        />
+      ) : null}
+    </div>
   </div>
 );

@@ -1,4 +1,4 @@
-import { useWindowSize, breakpoints } from '@openedx/paragon';
+import { breakpoints, useMediaQuery } from '@openedx/paragon';
 import { ArrowOutward } from '@openedx/paragon/icons';
 import { type Introduction } from '../../apiTypes';
 import { Image, Button, Col, Icon, Row } from '@openedx/paragon';
@@ -10,9 +10,7 @@ interface IntroProps {
 }
 
 export const Intro = ({ name, introduction, onLaunch }: IntroProps) => {
-  const windowSize = useWindowSize();
-  const width = windowSize.width || window.innerWidth;
-  const isMobile = width < breakpoints.extraSmall.maxWidth!;
+  const isMobile = useMediaQuery({ maxWidth: breakpoints.extraSmall.maxWidth });
   return (
     <div className="rounded-lg overflow-hidden scenario-intro bg-interact-default">
       <Row className="p-0">

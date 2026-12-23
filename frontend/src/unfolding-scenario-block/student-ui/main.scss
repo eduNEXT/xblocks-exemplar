@@ -137,6 +137,7 @@
   // Transitions for a scenario view, when the user clicks an option or clicks the return button.
   .options-pane {
     transition: left 0.5s;
+    min-height: 100%;
   }
   @media (prefers-reduced-motion: reduce) {
     .options-pane {
@@ -164,6 +165,7 @@
   // Transitions for a *tablet* scenario view, when the user clicks an option or clicks the return button.
   .tablet-options-pane {
     transition: left 0.5s;
+    min-height: 100%;
   }
   @media (prefers-reduced-motion: reduce) {
     .tablet-options-pane {
@@ -185,6 +187,21 @@
     left: 0%;
   }
 
+  .mobile-options-pane {
+    width: 100%;
+    height: 100%;
+    background-color: var(--unfolding-scenario-color-interact-default-inner);
+    overflow: scroll;
+
+    .mobile-options-pane-inner {
+      display: flex;
+      flex-direction: column;
+      padding: calc(var(--pgn-spacing-spacer-base) * 1.5);
+      padding-bottom: 0;
+      min-height: 100%;
+    }
+  }
+
   // full screen overlay wrapper for for the option feedback page on mobile and tablet
   .option-feedback-wrapper {
     position: fixed;
@@ -194,6 +211,19 @@
     width: 100%;
     border-left: var(--pgn-spacing-spacer-4) solid
       var(--unfolding-scenario-color-interact-default);
+    background-color: var(--unfolding-scenario-color-interact-raised);
+    overflow: scroll;
+
+    .option-feedback-wrapper-inner {
+      width: 100%;
+      min-height: 100%;
+      padding: calc(var(--pgn-spacing-spacer-base) * 1.5);
+      padding-bottom: 0;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+    }
   }
 
   // To add the horizontal line separator between options in the outcome page.

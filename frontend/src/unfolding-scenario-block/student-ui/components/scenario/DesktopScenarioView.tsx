@@ -21,14 +21,15 @@ export const DesktopScenarioView = ({
   onContinue,
   onSelectOption,
 }: DesktopScenarioViewProps) => {
+  const isOptionSelected: boolean = activeOptionIndex !== null;
   return (
-    <div className="pt-3 mx-3 h-100">
+    <div className="h-100">
       <div
         className="position-relative w-100 h-100"
         style={{ overflowX: 'hidden' }}
       >
         <div
-          className={`d-flex h-100 w-50 position-absolute align-items-center ${activeOptionIndex !== null ? 'active' : ''} options-pane options-pane-1`}
+          className={`d-flex w-50 p-4 position-absolute align-items-center ${isOptionSelected ? 'active' : ''} options-pane options-pane-1`}
         >
           <div>
             <h5 className="text-interact-accent">{scenario.heading}</h5>
@@ -53,44 +54,48 @@ export const DesktopScenarioView = ({
           </div>
         </div>
         <div
-          className={`d-flex w-50 h-100 position-absolute align-items-center ${activeOptionIndex !== null ? 'active' : ''} options-pane options-pane-2`}
+          className={`d-flex flex-column w-50 p-4 position-absolute ${isOptionSelected ? 'active' : ''} options-pane options-pane-2`}
         >
-          {activeOptionIndex !== null && (
-            <div className="d-flex mr-3 align-items-center">
-              <IconButton
-                className="text-icon-action-sec-neutral"
-                src={KeyboardReturn}
-                alt="Return"
-                onClick={() => onSelectOption(null)}
-              />
+          <div className="flex-grow-1 d-flex flex-column justify-content-center">
+            <div className="d-flex">
+              {isOptionSelected && (
+                <div className="d-flex mr-3 align-items-center">
+                  <IconButton
+                    className="text-icon-action-sec-neutral"
+                    src={KeyboardReturn}
+                    alt="Return"
+                    onClick={() => onSelectOption(null)}
+                  />
+                </div>
+              )}
+              <div className="flex-grow-1">
+                <h5 className="text-interact-headings">{scenario.prompt}</h5>
+                <div className="d-flex flex-column">
+                  {scenario.options.map((option, i) => (
+                    <OptionComponent
+                      active={activeOptionIndex === i}
+                      onClick={() => onSelectOption(i)}
+                      preSelected={preSelectedOptions.has(i)}
+                    >
+                      {option.value}
+                    </OptionComponent>
+                  ))}
+                </div>
+              </div>
             </div>
-          )}
-          <div className="flex-grow-1">
-            <h5 className="text-interact-headings">{scenario.prompt}</h5>
-            <div className="d-flex flex-column flex-grow-1">
-              {scenario.options.map((option, i) => (
-                <OptionComponent
-                  active={activeOptionIndex === i}
-                  onClick={() => onSelectOption(i)}
-                  preSelected={preSelectedOptions.has(i)}
-                >
-                  {option.value}
-                </OptionComponent>
-              ))}
-            </div>
-            <div className="d-flex justify-content-end">
-              <Button
-                variant="primary"
-                disabled={!isContinueEnabled}
-                onClick={onContinue}
-              >
-                Continue
-              </Button>
-            </div>
+          </div>
+          <div className="d-flex justify-content-end">
+            <Button
+              variant="primary"
+              disabled={!isContinueEnabled}
+              onClick={onContinue}
+            >
+              Continue
+            </Button>
           </div>
         </div>
         <div
-          className={`w-50 h-100 p-6 position-absolute d-flex flex-column align-items-start justify-content-center ${activeOptionIndex !== null ? 'active' : ''} options-pane options-pane-3`}
+          className={`w-50 p-6 position-absolute d-flex flex-column align-items-start justify-content-center ${isOptionSelected ? 'active' : ''} options-pane options-pane-3`}
         >
           {activeOptionIndex !== null ? (
             <OptionFeedbackContent

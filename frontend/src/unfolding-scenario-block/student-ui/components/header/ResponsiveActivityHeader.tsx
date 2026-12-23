@@ -1,4 +1,4 @@
-import { useWindowSize, breakpoints } from '@openedx/paragon';
+import { breakpoints, useMediaQuery } from '@openedx/paragon';
 import { type ActivityHeaderProps } from './header-common';
 import { DesktopActivityHeader } from './DesktopActivityHeader';
 import { MobileActivityHeader } from './MobileActivityHeader';
@@ -11,10 +11,12 @@ export const ResponsiveActivityHeader = ({
   activeScenarioIndex,
   totalScenarios,
 }: ActivityHeaderProps) => {
-  const windowSize = useWindowSize();
-  const width = windowSize.width || window.innerWidth;
+  const isMobile = useMediaQuery({ maxWidth: breakpoints.extraSmall.maxWidth });
+  const isTabletOrSmaller = useMediaQuery({
+    maxWidth: breakpoints.large.maxWidth,
+  });
 
-  if (width < breakpoints.extraSmall.maxWidth!) {
+  if (isMobile) {
     return (
       <MobileActivityHeader
         onClose={onClose}
@@ -23,7 +25,7 @@ export const ResponsiveActivityHeader = ({
         totalScenarios={totalScenarios}
       />
     );
-  } else if (width < breakpoints.large.maxWidth!) {
+  } else if (isTabletOrSmaller) {
     return (
       <TabletActivityHeader
         onClose={onClose}

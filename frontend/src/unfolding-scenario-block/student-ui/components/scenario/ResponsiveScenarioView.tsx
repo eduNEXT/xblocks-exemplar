@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useWindowSize, breakpoints } from '@openedx/paragon';
+import { breakpoints, useMediaQuery } from '@openedx/paragon';
 import {
   type InteractionType,
   type Scenario,
@@ -21,7 +21,6 @@ export const ResponsiveScenarioView = ({
   onContinue,
   onSelectOption,
 }: ResponsiveScenarioViewProps) => {
-  const windowSize = useWindowSize();
   const [activeOptionIndex, setActiveOptionIndex] = useState<number | null>(
     null,
   );
@@ -37,8 +36,11 @@ export const ResponsiveScenarioView = ({
     // In select one mode, enable if there is an active option currently
     (interactionType == 'SelectOne' && activeOptionIndex !== null);
 
-  const width = windowSize.width || window.innerWidth;
-  if (width < breakpoints.extraSmall.maxWidth!) {
+  const isMobile = useMediaQuery({ maxWidth: breakpoints.extraSmall.maxWidth });
+  const isTabletOrSmaller = useMediaQuery({
+    maxWidth: breakpoints.large.maxWidth,
+  });
+  if (isMobile) {
     return (
       <MobileScenarioView
         interactionType={interactionType}
@@ -58,7 +60,7 @@ export const ResponsiveScenarioView = ({
         }}
       />
     );
-  } else if (width < breakpoints.large.maxWidth!) {
+  } else if (isTabletOrSmaller) {
     return (
       <TabletScenarioView
         interactionType={interactionType}

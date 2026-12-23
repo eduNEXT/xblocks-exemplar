@@ -7,7 +7,8 @@ import {
   Button,
   Icon,
   IconButton,
-  useWindowSize,
+  Sticky,
+  useMediaQuery,
 } from '@openedx/paragon';
 import {
   Cancel,
@@ -32,34 +33,34 @@ export const OptionFeedback = ({
   onContinue,
   onReturn,
 }: OptionFeedbackProps) => {
-  const windowSize = useWindowSize();
-  const width = windowSize.width || window.innerWidth;
-  const isMobile = width < breakpoints.extraSmall.maxWidth!;
+  const isMobile = useMediaQuery({ maxWidth: breakpoints.extraSmall.maxWidth });
   return (
-    <div className="option-feedback-wrapper bg-interact-raised p-4">
-      <div className="w-100 h-100 position-relative d-flex flex-column justify-content-center">
-        <h5 className="text-interact-headings">{option.value}</h5>
-        <OptionFeedbackContent option={option} />
-        <IconButton
-          className="text-icon-action-sec-neutral"
-          src={KeyboardReturn}
-          alt="Return"
-          onClick={onReturn}
-        />
+    <div className="option-feedback-wrapper">
+      <div className="option-feedback-wrapper-inner">
+        <div className="flex-grow-1 d-flex flex-column justify-content-center">
+          <h5 className="text-interact-headings">{option.value}</h5>
+          <OptionFeedbackContent option={option} />
+          <IconButton
+            className="text-icon-action-sec-neutral mt-2 mb-4"
+            src={KeyboardReturn}
+            alt="Return"
+            onClick={onReturn}
+          />
+        </div>
         {interactionType == 'SelectOne' && (
-          <div
-            className="position-absolute w-100 text-right"
-            style={{ bottom: 0 }}
+          <Sticky
+            className={isMobile ? '' : 'justify-content-end'}
+            position="bottom"
           >
             <Button
               variant="primary"
-              className={`${isMobile ? 'w-100' : ''}`}
+              className={`${isMobile ? 'w-100' : ''} mb-4`}
               disabled={!isContinueEnabled}
               onClick={onContinue}
             >
               Continue
             </Button>
-          </div>
+          </Sticky>
         )}
       </div>
     </div>
@@ -99,7 +100,9 @@ export const OptionFeedbackContent = ({
         <Icon src={iconSrc} className={`text-icon-interact-${variant} mr-2`} />
         <span className={`text-feedback-${variant}`}>{title}</span>
       </p>
-      <p className="text-interact-content">{option.feedback}</p>
+      {option.feedback ? (
+        <p className="text-interact-content">{option.feedback}</p>
+      ) : null}
     </>
   );
 };

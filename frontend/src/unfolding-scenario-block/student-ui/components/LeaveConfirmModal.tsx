@@ -1,4 +1,4 @@
-import { useWindowSize, breakpoints } from '@openedx/paragon';
+import { breakpoints, useMediaQuery } from '@openedx/paragon';
 import { Button } from '@openedx/paragon';
 import { ModalBase } from './ModalBase';
 
@@ -11,9 +11,7 @@ export const LeaveConfirmModal = ({
   onCancel,
   onConfirm,
 }: LeaveConfirmModalProps) => {
-  const windowSize = useWindowSize();
-  const width = windowSize.width || window.innerWidth;
-  const isMobile = width < breakpoints.extraSmall.maxWidth!;
+  const isMobile = useMediaQuery({ maxWidth: breakpoints.extraSmall.maxWidth });
 
   return (
     <ModalBase onCancel={onCancel} title="Leave interactive?">
