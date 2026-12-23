@@ -400,7 +400,7 @@ function Y(e) {
 		if (!e) continue;
 		let { width: r } = e.getBoundingClientRect();
 		if (r <= 0) continue;
-		let i = e.querySelector(".complex-card-body"), a = i?.querySelector(".complex-card-body-content"), o = a && i ? a.getBoundingClientRect().height + q(i) : J(i), s = e.classList.contains("complex-card--sized-image"), c = s ? r * K : J(e.querySelector(".content-highlight, .rich-list")), l = e.classList.contains("complex-card--image-two-thirds") ? 2 / 3 : 1 / 3, u = Math.round(n.getBoundingClientRect().top * 64) / 64, d = t.get(u) ?? [];
+		let i = e.querySelector(".complex-card-body"), a = i?.querySelector(".complex-card-body-content"), o = a && i ? a.getBoundingClientRect().height + q(i) : J(i), s = e.classList.contains("complex-card--sized-image"), c = s ? r * K : J(e.querySelector(".content-highlight, .rich-list")), l = e.classList.contains("complex-card--image-two-thirds") ? 2 / 3 : 1 / 3, u = Math.round(n.getBoundingClientRect().top), d = t.get(u) ?? [];
 		d.push({
 			card: e,
 			width: r,
@@ -419,7 +419,7 @@ function X(e) {
 		a = Math.max(a, e);
 	} else r = Math.max(r, o.secondaryHeight);
 	let o = t + n, s;
-	return s = a > i || o > i ? Math.max(i, o) : Math.max(a, t + r), Math.ceil(s * 64) / 64;
+	return s = a > i || o > i ? Math.max(i, o) : Math.max(a, t + r), Math.ceil(s);
 }
 function re(e, t, n) {
 	(0, g.useLayoutEffect)(() => {
@@ -432,7 +432,7 @@ function re(e, t, n) {
 				for (let { card: n, textHeight: i, width: a, hasSizedImage: o, imageFraction: s } of e) {
 					if (!o) continue;
 					let e = t * s, c = t - i, l = a * G * s, u = Math.max(0, Math.min(e, c, l));
-					Math.abs((parseFloat(n.style.minHeight) || 0) - t) > .01 && (n.style.minHeight = `${t}px`), n.style.setProperty("--card-image-height", `${u}px`), r.add(n);
+					parseFloat(n.style.minHeight) !== t && (n.style.minHeight = `${t}px`), n.style.setProperty("--card-image-height", `${u}px`), r.add(n);
 				}
 			}
 		}, a = new ResizeObserver(i);

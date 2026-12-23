@@ -43,8 +43,8 @@ interface CardMeasurement {
 
 /**
  * Group measured cards by column top so rows follow responsive reflow.
- * Round tops to 1/64 px to ignore tiny subpixel differences. Non-image cards
- * also contribute content measurements to their row.
+ * Cards in a row share the same top, so whole pixels are enough to group them.
+ * Non-image cards also contribute content measurements to their row.
  */
 function measureRows(container: HTMLElement) {
   const rows = new Map<number, CardMeasurement[]>();
@@ -75,7 +75,7 @@ function measureRows(container: HTMLElement) {
       ? 2 / 3
       : 1 / 3;
 
-    const top = Math.round(column.getBoundingClientRect().top * 64) / 64;
+    const top = Math.round(column.getBoundingClientRect().top);
     const row = rows.get(top) ?? [];
     row.push({
       card,
@@ -132,7 +132,9 @@ function calculateRowHeight(row: CardMeasurement[]) {
     // Brief rows stay compact while respecting each selected image share.
     height = Math.max(proportionalHeight, tallestText + tallestOtherSecondary);
   }
-  return Math.ceil(height * 64) / 64;
+  // Round up so text always fits. Browsers shorten decimals in inline styles, so
+  // whole pixels also let us compare this with the height already applied.
+  return Math.ceil(height);
 }
 
 /**
@@ -176,9 +178,7 @@ export function useRowImageProportions(
               maximumImageHeight,
             ),
           );
-          if (
-            Math.abs((parseFloat(card.style.minHeight) || 0) - rowHeight) > 0.01
-          ) {
+          if (parseFloat(card.style.minHeight) !== rowHeight) {
             card.style.minHeight = `${rowHeight}px`;
           }
           card.style.setProperty('--card-image-height', `${panelHeight}px`);
