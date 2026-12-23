@@ -64,6 +64,7 @@ export interface ImageData {
   useAsBackground?: boolean;
   /** Placement before or after the primary content; currently used by Grid. */
   position?: 'start' | 'end';
+  size?: '1/3' | '2/3';
 }
 /**
  * The secondary content that renders into a "rich list" with icon, title and

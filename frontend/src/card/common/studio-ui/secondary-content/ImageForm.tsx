@@ -12,9 +12,11 @@ import type {
 export default function ImageForm({
   cardIndex,
   enableImagePosition = false,
+  enableImageSize = false,
 }: {
   cardIndex: number;
   enableImagePosition?: boolean;
+  enableImageSize?: boolean;
 }) {
   const { values, handleChange, setFieldValue } =
     useFormikContext<FormDataPartial>();
@@ -46,6 +48,26 @@ export default function ImageForm({
 
   return (
     <>
+      {enableImageSize && !image.useAsBackground && (
+        <Form.Group controlId={`card-${cardIndex}-image-size`}>
+          <Form.Label>Image size</Form.Label>
+          <Form.Control
+            as="select"
+            name={`${prefix}.size`}
+            value={image.size ?? '1/3'}
+            onChange={handleChange}
+          >
+            <option value="1/3">1/3 — 800 × 534 px</option>
+            <option value="2/3">2/3 — 800 × 1068 px</option>
+          </Form.Control>
+          <Form.Control.Feedback type="default">
+            Selecting 2/3 may make the row taller. Long text takes priority, so
+            the image may occupy less than the selected share. Images fill the
+            available area and may be cropped. Recommended dimensions are a
+            guide; actual sizes vary with content and screen width.
+          </Form.Control.Feedback>
+        </Form.Group>
+      )}
       <Form.Group>
         <Form.Label>Image Source URL</Form.Label>
         <URLFilePickerWrapper<XBlockConfig>
