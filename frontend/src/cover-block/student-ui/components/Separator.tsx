@@ -24,7 +24,7 @@ const Separator: React.FC<CoverBlockFields> = (props) => {
           alt={props.media_alt_text}
         />
       </div>
-      <Row className="separator-cover-content-row">
+      <Row className="separator-cover-content-row" noGutters={!!position}>
         <Col
           xs={12}
           md={10}

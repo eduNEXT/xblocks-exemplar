@@ -375,8 +375,12 @@
   .separator-cover-content-row {
     min-height: var(--cover-height);
     height: auto;
-    margin-inline: 0;
-    padding-block: var(--cover-container-padding);
+    padding: var(--cover-container-padding);
+  }
+
+  // The subheader provides this gap; keep it when the subheader is blank.
+  .separator-cover-main-header + .separator-cover-description {
+    margin-top: var(--cover-subheader-gap);
   }
 
   .separator-cover-text-content > :last-child {

@@ -20,6 +20,9 @@ describe('Separator.tsx', () => {
       const block = screen.getByTestId('separator');
       const group = block.querySelector('.separator-cover-text-content');
       expect(block.dataset.alignment).toBe(position);
+      expect(
+        block.querySelector('.separator-cover-content-row.no-gutters'),
+      ).toBeTruthy();
       expect(Array.from(group!.children, (child) => child.textContent)).toEqual(
         [data.top_header, data.main_header, data.subheader, data.description],
       );
@@ -37,6 +40,9 @@ describe('Separator.tsx', () => {
         screen.getByText(data.main_header).parentElement,
       );
       expect(screen.getByTestId('separator').dataset.alignment).toBeUndefined();
+      expect(
+        screen.getByTestId('separator').querySelector('.no-gutters'),
+      ).toBeNull();
     },
   );
   it.each(['left', 'right', 'top', 'bottom'])(
