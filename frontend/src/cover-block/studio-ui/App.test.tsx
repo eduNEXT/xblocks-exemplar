@@ -106,7 +106,7 @@ describe('App.tsx', () => {
       expect(courseScreen.queryByLabelText('Image Position')).toBeNull(),
     );
   });
-  it('saves Text alignment only shown for Separators', async () => {
+  it('shows, keeps and saves Text alignment for the separator variant only', async () => {
     const data = initDataFactory({ variant: Variant.separator });
     const { screen, runtime } = specRender(<App {...data} />);
     const user = userEvent.setup();

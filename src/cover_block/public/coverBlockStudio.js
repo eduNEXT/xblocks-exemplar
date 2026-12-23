@@ -8991,7 +8991,7 @@ var A_ = (0, T.createContext)(null), j_ = () => (0, T.useContext)(A_), $ = s(), 
 		})
 	] }) : e;
 }, P_ = () => {
-	let [e] = b_("variant"), [t] = b_("image_position"), [n, , { setValue: r }] = b_("media_url"), [o] = b_("description"), [s] = b_("text_alignment"), c = e.value !== y.section, l = e.value === y.section, d = {
+	let [e] = b_("variant"), [t] = b_("image_position"), [n, , { setValue: r }] = b_("media_url"), [o] = b_("description"), [s] = b_("text_alignment"), c = e.value !== y.section, l = e.value === y.section, d = e.value === y.separator, f = {
 		xs: 12,
 		sm: c ? 8 : 12,
 		lg: c ? 10 : 12
@@ -9043,7 +9043,7 @@ var A_ = (0, T.createContext)(null), j_ = () => (0, T.useContext)(A_), $ = s(), 
 						]
 					})]
 				}),
-				e.value === y.separator && /* @__PURE__ */ (0, $.jsxs)(K.Group, {
+				d && /* @__PURE__ */ (0, $.jsxs)(K.Group, {
 					className: "cover-editor-field",
 					as: i,
 					controlId: "cover-form-text-alignment",
@@ -9052,7 +9052,6 @@ var A_ = (0, T.createContext)(null), j_ = () => (0, T.useContext)(A_), $ = s(), 
 					children: [/* @__PURE__ */ (0, $.jsx)(K.Label, { children: "Text alignment" }), /* @__PURE__ */ (0, $.jsxs)(K.Control, {
 						as: "select",
 						...s,
-						value: s.value ?? g.center,
 						children: [
 							/* @__PURE__ */ (0, $.jsx)("option", {
 								value: g.top,
@@ -9132,7 +9131,7 @@ var A_ = (0, T.createContext)(null), j_ = () => (0, T.useContext)(A_), $ = s(), 
 					className: "cover-editor-field",
 					as: i,
 					controlId: "cover-form-top-header",
-					...d,
+					...f,
 					children: [/* @__PURE__ */ (0, $.jsx)(K.Label, { children: "Top Header" }), /* @__PURE__ */ (0, $.jsx)(x_, {
 						as: K.Control,
 						name: "top_header"
@@ -9156,7 +9155,7 @@ var A_ = (0, T.createContext)(null), j_ = () => (0, T.useContext)(A_), $ = s(), 
 					className: "cover-editor-field",
 					as: i,
 					controlId: "cover-form-main-header",
-					...d,
+					...f,
 					children: [/* @__PURE__ */ (0, $.jsx)(K.Label, { children: "Main Header" }), /* @__PURE__ */ (0, $.jsx)(x_, {
 						as: K.Control,
 						name: "main_header"
@@ -9180,7 +9179,7 @@ var A_ = (0, T.createContext)(null), j_ = () => (0, T.useContext)(A_), $ = s(), 
 					className: "cover-editor-field",
 					as: i,
 					controlId: "cover-form-subheader",
-					...d,
+					...f,
 					children: [/* @__PURE__ */ (0, $.jsx)(K.Label, { children: "Subheader" }), /* @__PURE__ */ (0, $.jsx)(x_, {
 						as: K.Control,
 						name: "subheader"
@@ -9204,7 +9203,7 @@ var A_ = (0, T.createContext)(null), j_ = () => (0, T.useContext)(A_), $ = s(), 
 					className: "cover-editor-field",
 					as: i,
 					controlId: "cover-form-description",
-					...d,
+					...f,
 					children: [/* @__PURE__ */ (0, $.jsx)(K.Label, { children: "Description" }), /* @__PURE__ */ (0, $.jsx)(K.Control, {
 						as: "textarea",
 						...o

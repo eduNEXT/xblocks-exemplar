@@ -9,9 +9,10 @@ const CoverForm = () => {
   const [imagePosition] = useField<ImagePosition>('image_position');
   const [mediaUrl, , { setValue: setMediaUrl }] = useField<string>('media_url');
   const [description] = useField<string>('description');
-  const [alignment] = useField<TextAlignment>('text_alignment');
+  const [textAlignment] = useField<TextAlignment>('text_alignment');
   const colorsEnabled = variant.value !== Variant.section;
   const sectionVariant = variant.value === Variant.section;
+  const separatorVariant = variant.value === Variant.separator;
   const mainColumSizes = {
     xs: 12,
     sm: colorsEnabled ? 8 : 12,
@@ -48,7 +49,7 @@ const CoverForm = () => {
             <option value={Variant.separator}>Separator</option>
           </Form.Control>
         </Form.Group>
-        {variant.value === Variant.separator && (
+        {separatorVariant && (
           <Form.Group
             className="cover-editor-field"
             as={Col}
@@ -57,11 +58,7 @@ const CoverForm = () => {
             sm={6}
           >
             <Form.Label>Text alignment</Form.Label>
-            <Form.Control
-              as="select"
-              {...alignment}
-              value={alignment.value ?? TextAlignment.center}
-            >
+            <Form.Control as="select" {...textAlignment}>
               <option value={TextAlignment.top}>Top</option>
               <option value={TextAlignment.bottom}>Bottom</option>
               <option value={TextAlignment.left}>Left</option>

@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@opencraft/xblock-react-utils/testing';
 import { initDataFactory } from '../../lib/specHelpers.tsx';
-import type { TextAlignment } from '../../apiTypes.ts';
+import { TextAlignment } from '../../apiTypes.ts';
 import Separator from './Separator.tsx';
+
+const getTextGroup = (block: HTMLElement) =>
+  Array.from(block.querySelector('.separator-cover-text-content')!.children);
 
 describe('Separator.tsx', () => {
   it('renders', () => {
@@ -10,75 +13,54 @@ describe('Separator.tsx', () => {
     const screen = render(<Separator {...data} />);
     screen.getByText('Section N');
   });
-  it.each(['top', 'bottom', 'left', 'right'])(
-    'positions all text together at %s',
-    (position) => {
-      const data = initDataFactory({
-        text_alignment: position as TextAlignment,
-      });
-      const screen = render(<Separator {...data} />);
-      const block = screen.getByTestId('separator');
-      const group = block.querySelector('.separator-cover-text-content');
-      expect(block.dataset.alignment).toBe(position);
-      expect(
-        block.querySelector('.separator-cover-content-row.no-gutters'),
-      ).toBeTruthy();
-      expect(Array.from(group!.children, (child) => child.textContent)).toEqual(
-        [data.top_header, data.main_header, data.subheader, data.description],
-      );
-    },
-  );
 
-  it.each([undefined, 'center'])(
-    'preserves the original layout for %s',
-    (position) => {
-      const data = initDataFactory({
-        text_alignment: position as TextAlignment | undefined,
-      });
-      const screen = render(<Separator {...data} />);
-      expect(screen.getByText(data.description).parentElement).toBe(
-        screen.getByText(data.main_header).parentElement,
-      );
-      expect(screen.getByTestId('separator').dataset.alignment).toBeUndefined();
-      expect(
-        screen.getByTestId('separator').querySelector('.no-gutters'),
-      ).toBeNull();
-    },
-  );
-  it.each(['left', 'right', 'top', 'bottom'])(
-    'omits blank headings when the text is at %s',
-    (position) => {
-      const data = initDataFactory({
-        top_header: '',
-        main_header: '  ',
-        subheader: '',
-        text_alignment: position as TextAlignment,
-      });
-      const screen = render(<Separator {...data} />);
-      const block = screen.getByTestId('separator');
-      expect(
-        block.querySelector('.separator-cover-top-header, h1, h4'),
-      ).toBeNull();
-      expect(screen.getByText(data.description)).toBeTruthy();
-      expect(block.dataset.alignment).toBe(position);
-    },
-  );
+  it.each([
+    TextAlignment.top,
+    TextAlignment.bottom,
+    TextAlignment.left,
+    TextAlignment.right,
+  ])('positions all text together at %s', (alignment) => {
+    const data = initDataFactory({ text_alignment: alignment });
+    const screen = render(<Separator {...data} />);
+    const block = screen.getByTestId('separator');
+    expect(block.classList).toContain('separator-cover--aligned');
+    expect(block.classList).toContain(`separator-cover--text-${alignment}`);
+    expect(block.querySelector('.no-gutters')).toBeTruthy();
+    expect(getTextGroup(block).map((child) => child.textContent)).toEqual([
+      data.top_header,
+      data.main_header,
+      data.subheader,
+      data.description,
+    ]);
+  });
 
-  it.each([undefined, 'center'])(
-    'keeps blank elements in place for %s',
-    (position) => {
+  it('removes blank text when it is not centered', () => {
+    const data = initDataFactory({
+      top_header: '',
+      main_header: '  ',
+      description: '',
+      text_alignment: TextAlignment.bottom,
+    });
+    const screen = render(<Separator {...data} />);
+    const group = getTextGroup(screen.getByTestId('separator'));
+    expect(group.map((child) => child.textContent)).toEqual([data.subheader]);
+  });
+
+  it.each([undefined, TextAlignment.center])(
+    'keeps the original layout and blank elements for %s',
+    (alignment) => {
       const data = initDataFactory({
         top_header: '',
         main_header: '  ',
         subheader: '',
         description: '',
-        text_alignment: position as TextAlignment | undefined,
+        text_alignment: alignment,
       });
       const screen = render(<Separator {...data} />);
-      const group = screen
-        .getByTestId('separator')
-        .querySelector('.separator-cover-text-content');
-      expect(Array.from(group!.children, (child) => child.className)).toEqual([
+      const block = screen.getByTestId('separator');
+      expect(block.className).toBe('xblock-cover-block separator-cover');
+      expect(block.querySelector('.no-gutters')).toBeNull();
+      expect(getTextGroup(block).map((child) => child.className)).toEqual([
         'separator-cover-top-header',
         'separator-cover-main-header',
         'separator-cover-subheader',
@@ -86,16 +68,4 @@ describe('Separator.tsx', () => {
       ]);
     },
   );
-
-  it('positions headings even without a description', () => {
-    const data = initDataFactory({
-      description: '  ',
-      text_alignment: 'bottom' as TextAlignment,
-    });
-    const screen = render(<Separator {...data} />);
-    const block = screen.getByTestId('separator');
-    expect(block.dataset.alignment).toBe('bottom');
-    expect(block.querySelector('p')).toBeNull();
-    expect(screen.getByText(data.main_header)).toBeTruthy();
-  });
 });

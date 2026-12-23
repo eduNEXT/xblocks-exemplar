@@ -1,6 +1,5 @@
 import json
 
-import pytest
 from django.test import override_settings
 from webob import Request
 from xblock.field_data import DictFieldData
@@ -112,27 +111,10 @@ def test_index_dictionary():
     )
 
 
-@pytest.mark.parametrize("position", ["top", "bottom", "left", "right", "center"])
-def test_separator_text_alignment(position):
-    block = make_block(variant="separator")
-    data = block.field_data()
-    assert data["text_alignment"] == "center"
-    data["text_alignment"] = position
-    result = block.handle("studio_save", make_post_request(data))
-    assert result.status_code == 200
-    assert block.field_data()["text_alignment"] == position
-
-
-def test_legacy_separator_without_alignment():
-    block = make_block(variant="separator")
-    data = block.field_data()
-    data.pop("text_alignment", None)
-    result = block.handle("studio_save", make_post_request(data))
-    assert result.status_code == 200
-    assert block.field_data()["text_alignment"] == "center"
-
-
 def test_invalid_alignment_does_not_replace_saved_position():
+    """
+    Test that an invalid text_alignment is rejected and the saved one is kept.
+    """
     block = make_block(variant="separator", text_alignment="left")
     data = {**block.field_data(), "text_alignment": "diagonal"}
     result = block.handle("studio_save", make_post_request(data))

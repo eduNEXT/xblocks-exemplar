@@ -5,17 +5,17 @@ import { type CoverBlockFields, TextAlignment } from '../../apiTypes.ts';
 
 const Separator: React.FC<CoverBlockFields> = (props) => {
   const styles = deriveStyles(props);
-  const position =
-    props.text_alignment === TextAlignment.center
-      ? undefined
-      : props.text_alignment;
+  const isAligned =
+    !!props.text_alignment && props.text_alignment !== TextAlignment.center;
+  const layoutClass = isAligned
+    ? ` separator-cover--aligned separator-cover--text-${props.text_alignment}`
+    : '';
   // Centered covers keep their blank elements, so existing blocks do not move.
-  const isShown = (text: string) => !position || !!text?.trim();
+  const isShown = (text: string) => !isAligned || !!text.trim();
   return (
     <div
-      className="xblock-cover-block separator-cover"
+      className={`xblock-cover-block separator-cover${layoutClass}`}
       data-testid="separator"
-      data-alignment={position}
     >
       <div className="separator-cover-image-container">
         <img
@@ -24,7 +24,9 @@ const Separator: React.FC<CoverBlockFields> = (props) => {
           alt={props.media_alt_text}
         />
       </div>
-      <Row className="separator-cover-content-row" noGutters={!!position}>
+      {/* Gutters separate columns. With a single column they would only leave
+          half a gutter at the edges, so the row sets the outer margin. */}
+      <Row className="separator-cover-content-row" noGutters={isAligned}>
         <Col
           xs={12}
           md={10}
