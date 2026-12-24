@@ -21,6 +21,9 @@
   }
 
   .btn {
+    min-width: var(--unfolding-scenario-button-min-width);
+    padding: var(--unfolding-scenario-button-padding-y)
+      var(--unfolding-scenario-button-padding-x);
     border-radius: var(--unfolding-scenario-button-border-radius);
   }
 
@@ -232,6 +235,28 @@
     padding-top: var(--pgn-spacing-spacer-4);
     border-top: 1px solid
       var(--unfolding-scenario-color-border-interact-default);
+  }
+
+  // Restart and Exit on the outcome page. Sticky rather than fixed, so they stay in
+  // view while scrolling but keep their own space after the content, and nothing is
+  // left hidden behind them. The fade keeps the transparent Restart button readable.
+  .outcome-actions {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--pgn-spacing-spacer-3);
+    width: 100%;
+    margin-top: auto;
+    padding: var(--pgn-spacing-spacer-5) var(--pgn-spacing-spacer-4)
+      var(--pgn-spacing-spacer-4);
+    background-image: linear-gradient(
+      to bottom,
+      transparent,
+      var(--unfolding-scenario-color-interact-default)
+        var(--pgn-spacing-spacer-6)
+    );
   }
 
   // decorative component that displays the number sequence of scenarios and indicates which scenario is active

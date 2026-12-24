@@ -2,6 +2,18 @@
 "$type" = "dimension"
 "$value" = "{size.btn.border.radius.base}"
 "$description" = "Corner radius of all buttons (.btn) inside the block."
+[unfolding-scenario.button.min-width]
+"$type" = "dimension"
+"$value" = "auto"
+"$description" = "Minimum width of all buttons (.btn) inside the block."
+[unfolding-scenario.button.padding-y]
+"$type" = "dimension"
+"$value" = "{spacing.btn.padding.y.base}"
+"$description" = "Vertical padding of all buttons (.btn) inside the block."
+[unfolding-scenario.button.padding-x]
+"$type" = "dimension"
+"$value" = "{spacing.btn.padding.x.base}"
+"$description" = "Horizontal padding of all buttons (.btn) inside the block."
 
 # Background colors
 [unfolding-scenario.color.bg.main]
