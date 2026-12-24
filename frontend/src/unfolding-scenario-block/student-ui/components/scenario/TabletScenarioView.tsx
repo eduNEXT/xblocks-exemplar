@@ -32,15 +32,15 @@ export const TabletScenarioView = ({
       style={{ overflowX: 'hidden' }}
     >
       <div
-        className={`w-100 position-absolute p-4 d-flex flex-column ${activeOptionIndex !== null ? 'active' : ''} tablet-options-pane tablet-options-pane-1`}
+        className={`w-100 position-absolute py-4 scenario-gutter d-flex flex-column ${activeOptionIndex !== null ? 'active' : ''} tablet-options-pane tablet-options-pane-1`}
       >
         <div>
           <h5 className="text-interact-accent">{scenario.heading}</h5>
           <div
-            className="text-interact-content pb-3"
+            className="scenario-body text-interact-content"
             dangerouslySetInnerHTML={{ __html: scenario.description }}
           />
-          <div className="d-flex align-items-center mt-3 mb-2">
+          <div className="scenario-instruction-title d-flex align-items-center mb-2">
             <div className="arrow-bubble">
               <Icon src={ArrowOutward} />
             </div>
@@ -50,11 +50,13 @@ export const TabletScenarioView = ({
           </div>
         </div>
         <div
-          className="text-interact-content"
+          className="scenario-body text-interact-content"
           dangerouslySetInnerHTML={{ __html: scenario.instructionDescription }}
         />
         <div className="flex-grow-1">
-          <h5 className="text-interact-headings">{scenario.prompt}</h5>
+          <h5 className="scenario-prompt text-interact-headings">
+            {scenario.prompt}
+          </h5>
           <div className="d-flex flex-column flex-grow-1">
             {scenario.options.map((option, i) => (
               <OptionComponent

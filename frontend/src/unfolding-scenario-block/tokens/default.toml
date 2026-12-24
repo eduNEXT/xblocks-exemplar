@@ -124,3 +124,9 @@
 "$type" = "color"
 "$value" = "#ffd900"
 "$description" = "Icon of warning option feedback (.text-icon-interact-warning in OptionFeedback)."
+
+# Option cards
+[unfolding-scenario.option.box-shadow]
+"$type" = "shadow"
+"$value" = "0 0.875rem 1.25rem rgba(14, 29, 47, 0.06)"
+"$description" = "Shadow of the option cards in the scenario steps."

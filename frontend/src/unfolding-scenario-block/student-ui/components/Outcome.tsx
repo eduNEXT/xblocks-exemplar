@@ -32,7 +32,7 @@ export const OutcomeComponent = ({
   return (
     <div className="d-flex flex-grow-1 flex-wrap mh-100 overflow-auto">
       <div
-        className="p-4 bg-interact-default"
+        className={`${isMobile ? 'p-4' : 'py-4 scenario-gutter'} bg-interact-default`}
         style={{
           flex: `0 0 ${isMobile ? '100%' : '60%'}`,
         }}

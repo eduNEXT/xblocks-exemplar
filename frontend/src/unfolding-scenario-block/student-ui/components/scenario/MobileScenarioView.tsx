@@ -65,10 +65,10 @@ const ScenarioDescription = ({
     <div className="mobile-options-pane-inner">
       <h5 className="text-interact-accent">{scenario.heading}</h5>
       <div
-        className="text-interact-content pb-3"
+        className="scenario-body text-interact-content"
         dangerouslySetInnerHTML={{ __html: scenario.description }}
       />
-      <div className="d-flex align-items-center mt-3 mb-2">
+      <div className="scenario-instruction-title d-flex align-items-center mb-2">
         <div className="arrow-bubble">
           <Icon src={ArrowOutward} />
         </div>
@@ -120,7 +120,9 @@ const ScenarioOptions = ({
         alt="Return"
         onClick={onBack}
       />
-      <h5 className="text-interact-headings">{scenario.prompt}</h5>
+      <h5 className="scenario-prompt text-interact-headings">
+        {scenario.prompt}
+      </h5>
       <div className="d-flex flex-column flex-grow-1">
         {scenario.options.map((option, i) => (
           <OptionComponent

@@ -29,15 +29,15 @@ export const DesktopScenarioView = ({
         style={{ overflowX: 'hidden' }}
       >
         <div
-          className={`d-flex w-50 p-4 position-absolute align-items-center ${isOptionSelected ? 'active' : ''} options-pane options-pane-1`}
+          className={`w-50 position-absolute scenario-gutter ${isOptionSelected ? 'active' : ''} options-pane options-pane-1`}
         >
           <div>
             <h5 className="text-interact-accent">{scenario.heading}</h5>
             <div
-              className="text-interact-content pb-3"
+              className="scenario-body text-interact-content"
               dangerouslySetInnerHTML={{ __html: scenario.description }}
             />
-            <div className="d-flex align-items-center mt-3 mb-2">
+            <div className="scenario-instruction-title d-flex align-items-center mb-2">
               <div className="arrow-bubble">
                 <Icon src={ArrowOutward} />
               </div>
@@ -54,9 +54,9 @@ export const DesktopScenarioView = ({
           </div>
         </div>
         <div
-          className={`d-flex flex-column w-50 p-4 position-absolute ${isOptionSelected ? 'active' : ''} options-pane options-pane-2`}
+          className={`d-flex flex-column w-50 position-absolute scenario-gutter ${isOptionSelected ? 'active' : ''} options-pane options-pane-2`}
         >
-          <div className="flex-grow-1 d-flex flex-column justify-content-center">
+          <div className="flex-grow-1">
             <div className="d-flex">
               {isOptionSelected && (
                 <div className="d-flex mr-3 align-items-center">
@@ -69,7 +69,9 @@ export const DesktopScenarioView = ({
                 </div>
               )}
               <div className="flex-grow-1">
-                <h5 className="text-interact-headings">{scenario.prompt}</h5>
+                <h5 className="scenario-prompt text-interact-headings">
+                  {scenario.prompt}
+                </h5>
                 <div className="d-flex flex-column">
                   {scenario.options.map((option, i) => (
                     <OptionComponent
