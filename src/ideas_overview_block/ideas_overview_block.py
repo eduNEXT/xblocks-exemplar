@@ -165,6 +165,27 @@ class IdeasOverviewBlock(StudioEditableXBlockMixin, XBlock):
         self.background_color = validated_data.backgroundColor
         return {"result": "success"}
 
+    def xml_text_content(self):
+        """Export the Dict ``content`` field as JSON text, since lxml only accepts strings."""
+        return json.dumps(self.content) if self.content else None
+
+    @classmethod
+    def parse_xml(cls, node, runtime, keys):
+        """Restore ``content`` from the node's JSON text.
+
+        XBlock only does this for fields in ``Scope.content``.
+        """
+        block = super().parse_xml(node, runtime, keys)
+        text = (node.text or "").strip()
+        if text:
+            try:
+                block.content = Content.model_validate_json(text).model_dump()
+            except ValidationError:
+                log.warning(
+                    "Ignoring invalid content in OLX for block %s", keys.usage_id
+                )
+        return block
+
     def index_dictionary(self):
         """
         Return dictionary prepared with block content and type for indexing.
