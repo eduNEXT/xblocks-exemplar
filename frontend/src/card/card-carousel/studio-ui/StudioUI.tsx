@@ -1,6 +1,6 @@
 import { useContext, useMemo } from 'react';
 import { Formik } from 'formik';
-import { type InitData } from '@/card/card-carousel/types';
+import type { InitData } from '@/card/card-carousel/types';
 import { newCard } from '@/card/common/utils';
 import {
   RuntimeContext,
@@ -10,6 +10,7 @@ import {
 import SettingsForm from '@/card/card-carousel/studio-ui/SettingsForm';
 import CarouselEditor from '@/card/common/studio-ui/CardListEditor';
 import StudioForm from '@/card/common/studio-ui/StudioForm';
+import EyebrowFields from './EyebrowFields';
 
 interface StudioUIProps {
   initData: InitData;
@@ -43,7 +44,14 @@ function StudioUI({ initData }: StudioUIProps) {
     >
       <StudioForm
         id="card-carousel-studio-tabs"
-        contentTab={<CarouselEditor enableCardOrientation />}
+        contentTab={
+          <CarouselEditor
+            enableCardOrientation
+            renderBeforeTitle={(cardIndex) => (
+              <EyebrowFields cardIndex={cardIndex} />
+            )}
+          />
+        }
         settingsTab={<SettingsForm />}
       />
     </Formik>

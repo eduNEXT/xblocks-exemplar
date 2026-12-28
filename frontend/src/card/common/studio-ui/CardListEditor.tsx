@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Button from '@openedx/paragon/dist/Button';
 import { Add as AddIcon } from '@openedx/paragon/icons';
 import CardEditor from './CardEditor';
@@ -65,12 +65,14 @@ interface CardListEditorProps {
   enableCardOrientation?: boolean;
   enableImagePosition?: boolean;
   enableImageSize?: boolean;
+  renderBeforeTitle?: (cardIndex: number) => ReactNode;
 }
 
 export default function CardListEditor({
   enableCardOrientation = false,
   enableImagePosition = false,
   enableImageSize = false,
+  renderBeforeTitle,
 }: CardListEditorProps) {
   const { values, setFieldValue } = useFormikContext<FormDataPartial>();
   const [activeCard, setActiveCard] = useState(0);
@@ -127,6 +129,7 @@ export default function CardListEditor({
                   enableOrientation={enableCardOrientation}
                   enableImagePosition={enableImagePosition}
                   enableImageSize={enableImageSize}
+                  beforeTitle={renderBeforeTitle?.(activeCard)}
                 />
               )}
             </div>

@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react';
 import { CardCarousel } from '@openedx/paragon';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import { type InitData } from '@/card/card-carousel/types';
 import ComplexCard from '@/card/common/student-ui/ComplexCard';
+import CardEyebrow from './CardEyebrow';
 import CarouselNavigation from './CarouselNavigation';
 import CarouselCardCountContext from './CarouselCardCountContext';
 
@@ -38,14 +40,22 @@ function StudentUI({
             columnSizes={columnSizes}
             CardCarouselControls={CarouselNavigation}
           >
-            {cards.map((card, index) => (
-              <ComplexCard
-                orientation={card.orientation}
-                data={card}
-                imagePosition={imagePosition}
-                key={index}
-              />
-            ))}
+            {cards.map((card, index) => {
+              const { eyebrow } = card;
+              let beforeTitle: ReactNode = undefined;
+              if (eyebrow && (eyebrow.text || eyebrow.icon)) {
+                beforeTitle = <CardEyebrow eyebrow={eyebrow} />;
+              }
+              return (
+                <ComplexCard
+                  key={index}
+                  orientation={card.orientation}
+                  data={card}
+                  imagePosition={imagePosition}
+                  beforeTitle={beforeTitle}
+                />
+              );
+            })}
           </CardCarousel>
         </CarouselCardCountContext.Provider>
       </div>
