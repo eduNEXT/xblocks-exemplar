@@ -33,6 +33,7 @@
   --unfolding-scenario-color-icon-interact-negative: #DB493DFF; /** Icon of negative option feedback (.text-icon-interact-negative in OptionFeedback). */
   --unfolding-scenario-color-icon-interact-positive: #149418FF; /** Icon of positive option feedback (.text-icon-interact-positive in OptionFeedback). */
   --unfolding-scenario-color-icon-interact-warning: #FFD900FF; /** Icon of warning option feedback (.text-icon-interact-warning in OptionFeedback). */
+  --unfolding-scenario-option-box-shadow: 0 0.875rem 1.25rem rgba(14, 29, 47, 0.06); /** Shadow of the option cards in the scenario steps. */
   --pgn-size-btn-border-radius-base: var(--pgn-size-border-radius-base);
   --unfolding-scenario-button-border-radius: var(--pgn-size-btn-border-radius-base); /** Corner radius of all buttons (.btn) inside the block. */
 }
