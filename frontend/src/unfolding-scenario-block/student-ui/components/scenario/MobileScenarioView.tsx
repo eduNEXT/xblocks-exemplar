@@ -68,7 +68,7 @@ const ScenarioDescription = ({
         className="scenario-body text-interact-content"
         dangerouslySetInnerHTML={{ __html: scenario.description }}
       />
-      <div className="scenario-instruction-title d-flex align-items-center mb-2">
+      <div className="scenario-instruction-title d-flex align-items-center mt-4.5 mb-2">
         <div className="arrow-bubble">
           <Icon src={ArrowOutward} />
         </div>
@@ -120,7 +120,7 @@ const ScenarioOptions = ({
         alt="Return"
         onClick={onBack}
       />
-      <h5 className="scenario-prompt text-interact-headings">
+      <h5 className="scenario-prompt text-interact-headings mb-4.5">
         {scenario.prompt}
       </h5>
       <div className="d-flex flex-column flex-grow-1">

@@ -29,7 +29,7 @@ export const DesktopScenarioView = ({
         style={{ overflowX: 'hidden' }}
       >
         <div
-          className={`w-50 position-absolute scenario-gutter ${isOptionSelected ? 'active' : ''} options-pane options-pane-1`}
+          className={`w-50 position-absolute scenario-gutter pt-4.5 pb-4 ${isOptionSelected ? 'active' : ''} options-pane options-pane-1`}
         >
           <div>
             <h5 className="text-interact-accent">{scenario.heading}</h5>
@@ -37,7 +37,7 @@ export const DesktopScenarioView = ({
               className="scenario-body text-interact-content"
               dangerouslySetInnerHTML={{ __html: scenario.description }}
             />
-            <div className="scenario-instruction-title d-flex align-items-center mb-2">
+            <div className="scenario-instruction-title d-flex align-items-center mt-4.5 mb-2">
               <div className="arrow-bubble">
                 <Icon src={ArrowOutward} />
               </div>
@@ -54,7 +54,7 @@ export const DesktopScenarioView = ({
           </div>
         </div>
         <div
-          className={`d-flex flex-column w-50 position-absolute scenario-gutter ${isOptionSelected ? 'active' : ''} options-pane options-pane-2`}
+          className={`d-flex flex-column w-50 position-absolute scenario-gutter pt-4.5 pb-4 ${isOptionSelected ? 'active' : ''} options-pane options-pane-2`}
         >
           <div className="flex-grow-1">
             <div className="d-flex">
@@ -69,7 +69,7 @@ export const DesktopScenarioView = ({
                 </div>
               )}
               <div className="flex-grow-1">
-                <h5 className="scenario-prompt text-interact-headings">
+                <h5 className="scenario-prompt text-interact-headings mb-4.5">
                   {scenario.prompt}
                 </h5>
                 <div className="d-flex flex-column">
