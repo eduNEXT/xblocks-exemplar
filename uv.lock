@@ -384,7 +384,7 @@ wheels = [
 
 [[package]]
 name = "exemplar-blocks"
-version = "0.17.3"
+version = "0.17.4"
 source = { editable = "." }
 dependencies = [
     { name = "nh3" },
