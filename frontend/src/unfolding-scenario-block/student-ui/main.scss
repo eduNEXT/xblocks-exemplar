@@ -260,20 +260,9 @@
       var(--unfolding-scenario-color-border-interact-default);
   }
 
-  // Restart and Exit on the outcome page. Sticky rather than fixed, so they stay in
-  // view while scrolling but keep their own space after the content, and nothing is
-  // left hidden behind them. The fade keeps the transparent Restart button readable.
+  // Restart and Exit on the outcome page. The fade keeps the transparent Restart button readable.
   .outcome-actions {
-    position: sticky;
-    bottom: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
     gap: var(--pgn-spacing-spacer-3);
-    width: 100%;
-    margin-top: auto;
-    padding: var(--pgn-spacing-spacer-5) var(--pgn-spacing-spacer-4)
-      var(--pgn-spacing-spacer-4);
     background-image: linear-gradient(
       to bottom,
       transparent,

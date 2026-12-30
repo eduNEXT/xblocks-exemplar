@@ -1,5 +1,5 @@
 import { breakpoints, useMediaQuery } from '@openedx/paragon';
-import { Button } from '@openedx/paragon';
+import { Button, Sticky } from '@openedx/paragon';
 import {
   type InteractionType,
   type Outcome,
@@ -30,7 +30,10 @@ export const OutcomeComponent = ({
   const isMobile = useMediaQuery({ maxWidth: breakpoints.extraSmall.maxWidth });
 
   const actions = (
-    <div className="outcome-actions">
+    <Sticky
+      position="bottom"
+      className={`outcome-actions flex-wrap justify-content-end mt-auto pt-5 pb-4 shadow-none ${isMobile ? 'px-4' : 'scenario-gutter'}`}
+    >
       <Button
         variant="outline-primary"
         iconAfter={Replay}
@@ -47,7 +50,7 @@ export const OutcomeComponent = ({
       >
         Exit
       </Button>
-    </div>
+    </Sticky>
   );
 
   return (
