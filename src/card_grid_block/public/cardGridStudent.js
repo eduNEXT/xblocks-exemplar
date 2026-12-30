@@ -551,12 +551,14 @@ var ie = ({ orientation: e, secondaryContent: t, imageFit: n = "cover", imagePos
 		]
 	});
 };
-function ae({ orientation: e, data: t, imageFit: n = "cover", imagePosition: r = "start", imageSize: i, highlightFirst: a = !1 }) {
-	let o = c({ minWidth: u.medium.minWidth }) ? e : "VERTICAL", l = n === "contain", d = t.secondaryContent?.kind === "IMAGE" ? t.secondaryContent : null, f = d?.useAsBackground ?? !1, p = !!(i && d && !f), m = t.secondaryContent?.kind === "TEXT_ONLY", h = "complex-card";
-	f && (h += " complex-card--image-background"), l && d && !f && (h += " complex-card--contained-image"), d && !f && r === "end" && (h += " complex-card--image-end"), p && (h += " complex-card--sized-image", i === "2/3" && (h += " complex-card--image-two-thirds")), m && (h += " complex-card--text-only");
-	let g = f ? { "--ccblk-card-background-image": `url("${d?.location}")` } : void 0, _ = /* @__PURE__ */ (0, G.jsxs)(G.Fragment, { children: [
+function ae({ orientation: e, data: t, beforeTitle: n, imageFit: r = "cover", imagePosition: i = "start", imageSize: a, highlightFirst: o = !1 }) {
+	let l = c({ minWidth: u.medium.minWidth }) ? e : "VERTICAL", d = r === "contain", f = t.secondaryContent?.kind === "IMAGE" ? t.secondaryContent : null, p = f?.useAsBackground ?? !1, m = !!(a && f && !p), h = t.secondaryContent?.kind === "TEXT_ONLY", g = "complex-card";
+	p && (g += " complex-card--image-background"), d && f && !p && (g += " complex-card--contained-image"), f && !p && i === "end" && (g += " complex-card--image-end"), m && (g += " complex-card--sized-image", a === "2/3" && (g += " complex-card--image-two-thirds")), h && (g += " complex-card--text-only");
+	let _ = p ? { "--ccblk-card-background-image": `url("${f?.location}")` } : void 0, v = t.title;
+	n && (v = /* @__PURE__ */ (0, G.jsxs)(G.Fragment, { children: [n, t.title && /* @__PURE__ */ (0, G.jsx)("span", { children: t.title })] }));
+	let y = /* @__PURE__ */ (0, G.jsxs)(G.Fragment, { children: [
 		/* @__PURE__ */ (0, G.jsx)(W.Header, {
-			title: t.title,
+			title: v,
 			subtitle: t.subtitle
 		}),
 		t.description && /* @__PURE__ */ (0, G.jsx)(W.Section, { children: t.description }),
@@ -574,21 +576,21 @@ function ae({ orientation: e, data: t, imageFit: n = "cover", imagePosition: r =
 		t.secondaryContent?.kind === "HOVER_LIST" && /* @__PURE__ */ (0, G.jsx)(W.Section, { children: /* @__PURE__ */ (0, G.jsx)(Y, { ...t.secondaryContent }) })
 	] });
 	return /* @__PURE__ */ (0, G.jsx)(W, {
-		orientation: o.toLowerCase(),
-		className: h,
-		style: g,
+		orientation: l.toLowerCase(),
+		className: g,
+		style: _,
 		children: /* @__PURE__ */ (0, G.jsx)(ie, {
-			orientation: o,
+			orientation: l,
 			secondaryContent: t.secondaryContent,
-			imageFit: n,
-			imagePosition: r,
-			highlightFirst: a,
+			imageFit: r,
+			imagePosition: i,
+			highlightFirst: o,
 			children: /* @__PURE__ */ (0, G.jsx)(W.Body, {
-				className: t.secondaryContent?.kind === "IMAGE" && o === "HORIZONTAL" && !f ? "complex-card-body card-measure complex-card-body--horizontal-image" : "complex-card-body card-measure",
-				children: p ? /* @__PURE__ */ (0, G.jsx)("div", {
+				className: t.secondaryContent?.kind === "IMAGE" && l === "HORIZONTAL" && !p ? "complex-card-body card-measure complex-card-body--horizontal-image" : "complex-card-body card-measure",
+				children: m ? /* @__PURE__ */ (0, G.jsx)("div", {
 					className: "complex-card-body-content",
-					children: _
-				}) : _
+					children: y
+				}) : y
 			})
 		})
 	});
