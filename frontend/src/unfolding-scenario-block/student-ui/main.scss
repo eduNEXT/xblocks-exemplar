@@ -36,6 +36,11 @@
     padding: var(--unfolding-scenario-button-padding-y)
       var(--unfolding-scenario-button-padding-x);
     border-radius: var(--unfolding-scenario-button-border-radius);
+    // Paragon calculates the focus ring from its own button radius, not from the block's.
+    --pgn-size-btn-focus-border-radius-base: calc(
+      var(--unfolding-scenario-button-border-radius) +
+        var(--pgn-spacing-btn-focus-border-gap)
+    );
   }
 
   // The first intro screen
