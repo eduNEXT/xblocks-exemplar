@@ -3,6 +3,7 @@ from io import BytesIO
 from typing import Literal
 
 import pytest
+from pydantic import ValidationError
 from webob import Request
 from xblock.exceptions import JsonHandlerError
 from xblock.field_data import DictFieldData
@@ -251,7 +252,7 @@ def test_course_round_trip_keeps_edited_block():
     content = Content(
         header='<p><strong>Educación & evaluación</strong> "clave"</p>',
         footer="<p>Consider these.</p>",
-        ideas=[{"title": 'Q&A: "why"', "points": ["<em>First:</em> qué & cómo"]}],
+        ideas=[{"title": 'Q&A: "why"', "points": ["<em>First:</em> qué & cómo 🎉"]}],
     ).model_dump()
     block = make_exportable_block(
         display_name="My ideas", content=content, background_color="#AABBCC"
@@ -273,16 +274,16 @@ def test_course_round_trip_keeps_unedited_block():
     assert imported.content == IdeasOverviewBlock.content.default
 
 
-@pytest.mark.parametrize("text", ["{not json", "[1]", '{"a": 1}'])
-def test_import_ignores_invalid_content(text, caplog):
-    """Invalid content in the OLX logs a warning instead of stopping the import."""
-    runtime = ToyRuntime()
+@pytest.mark.parametrize("text", ["{not json", '{"a": 1}'])
+def test_import_rejects_invalid_content(text):
+    """Invalid content in the OLX raises instead of being replaced by the default."""
+    with pytest.raises(ValidationError):
+        ToyRuntime().parse_xml_string(f"<ideas_overview>{text}</ideas_overview>")
 
-    usage_id = runtime.parse_xml_string(
-        f'<ideas_overview display_name="Broken">{text}</ideas_overview>'
-    )
 
-    block = runtime.get_block(usage_id)
-    assert block.display_name == "Broken"
-    assert block.content == IdeasOverviewBlock.content.default
-    assert "Ignoring invalid content in OLX" in caplog.text
+def test_export_rejects_invalid_content():
+    """Invalid content is never written to the OLX."""
+    block = make_exportable_block(content={"a": 1})
+
+    with pytest.raises(ValidationError):
+        block.runtime.export_to_xml(block, BytesIO())

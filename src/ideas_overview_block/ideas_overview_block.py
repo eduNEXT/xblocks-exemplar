@@ -166,24 +166,23 @@ class IdeasOverviewBlock(StudioEditableXBlockMixin, XBlock):
         return {"result": "success"}
 
     def xml_text_content(self):
-        """Export the Dict ``content`` field as JSON text, since lxml only accepts strings."""
-        return json.dumps(self.content) if self.content else None
+        """Export ``content`` as JSON text, since lxml only accepts strings.
+
+        Raises a ``ValidationError`` rather than exporting invalid content.
+        """
+        return Content.model_validate(self.content).model_dump_json()
 
     @classmethod
     def parse_xml(cls, node, runtime, keys):
         """Restore ``content`` from the node's JSON text.
 
-        XBlock only does this for fields in ``Scope.content``.
+        XBlock only does this for fields in ``Scope.content``. Raises a
+        ``ValidationError`` if the text is invalid, like the fields of other blocks.
         """
         block = super().parse_xml(node, runtime, keys)
         text = (node.text or "").strip()
         if text:
-            try:
-                block.content = Content.model_validate_json(text).model_dump()
-            except ValidationError:
-                log.warning(
-                    "Ignoring invalid content in OLX for block %s", keys.usage_id
-                )
+            block.content = Content.model_validate_json(text).model_dump()
         return block
 
     def index_dictionary(self):
